@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPM Memory 最終アンケート</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0b0d; color: #f2f2f4; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.6; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 14px 60px; }
+  h1 { font-size: 21px; margin: 6px 0 4px; }
+  h1 .accent { color: #ff7a00; }
+  .intro { font-size: 14px; color: #c9c9cf; background: #141416; border: 1px solid #26272c; border-radius: 12px; padding: 12px 14px; white-space: pre-line; }
+  h2 { font-size: 16px; margin: 28px 0 10px; padding-left: 10px; border-left: 4px solid #ff7a00; }
+  .q { background: #141416; border: 1px solid #26272c; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .q.missing { border-color: #ff3b30; }
+  .qt { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .sub { font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: #c9c9cf; }
+  .req { color: #ff7a00; font-size: 12px; font-weight: 700; margin-left: 6px; }
+  .note { font-size: 12px; color: #a7a7ae; margin-top: 4px; }
+  .opt { display: block; border: 1px solid #33343c; border-radius: 10px; padding: 9px 12px; margin: 6px 0; font-size: 14px; cursor: pointer; background: #101114; }
+  .opt input { margin-right: 8px; accent-color: #ff7a00; }
+  .opt:has(input:checked) { border-color: #ff7a00; background: rgba(255,122,0,0.12); }
+  .scale { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scale .opt { flex: 1 1 30%; text-align: center; margin: 0; }
+  .scale10 { display: flex; flex-wrap: wrap; gap: 5px; }
+  .scale10 .opt { flex: 1 1 16%; text-align: center; margin: 0; padding: 9px 2px; }
+  .scale10 .opt input { margin-right: 2px; }
+  .scalelabels { display: flex; justify-content: space-between; font-size: 11px; color: #a7a7ae; margin-top: 4px; }
+  .gridwrap { overflow-x: auto; }
+  table.grid { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 12px; }
+  table.grid th, table.grid td { border: 1px solid #33343c; padding: 6px 4px; text-align: center; }
+  table.grid th { background: #101114; color: #c9c9cf; font-weight: 600; }
+  table.grid td:first-child, table.grid th:first-child { text-align: left; font-size: 13px; white-space: nowrap; }
+  table.grid input { accent-color: #ff7a00; width: 18px; height: 18px; }
+  input[type="text"], textarea { width: 100%; background: #101114; border: 1px solid #33343c; border-radius: 10px; color: #f2f2f4; font-size: 15px; padding: 10px 12px; }
+  .hidden { display: none; }
+  .closing { font-size: 14px; color: #c9c9cf; background: #141416; border: 1px solid #26272c; border-radius: 12px; padding: 12px 14px; white-space: pre-line; margin-top: 26px; }
+  #submitBtn { display: block; width: 100%; margin-top: 16px; background: #ff7a00; color: #141416; font-size: 17px; font-weight: 800; border: none; border-radius: 12px; padding: 15px; cursor: pointer; }
+  #submitBtn:disabled { opacity: .5; }
+  .err { color: #ff6b61; font-size: 13px; margin-top: 8px; }
+  #thanks { text-align: center; padding: 60px 10px; }
+  #thanks .big { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  #thanks .body { white-space: pre-line; font-size: 14px; color: #c9c9cf; }
+  #mailFallback { display: none; width: 100%; margin-top: 12px; background: #26272c; color: #f2f2f4; font-size: 15px; font-weight: 700; border: 1px solid #3a3b41; border-radius: 12px; padding: 13px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap" id="formWrap">
+  <h1><span class="accent">RPM Memory</span> 最終アンケート</h1>
+  <div class="intro">テストへのご協力、本当にありがとうございました！
+長い期間、付き合っていただいたおかげで、ここまで来ることができました。
+みなさんの声が、このアプリを育ててくれました。
+
+最後に、使ってみた感想を聞かせてもらえると嬉しいです。
+良かったところも、ちょっと気になったところも、気軽に書いてくださいね。
+
+・全16問（目安4〜5分）
+・途中で閉じても自動で保存されます。同じスマホ・ブラウザで開き直せば、続きから答えられます
+・このアンケートにご回答いただいた方には、製品版を無料で使えるプロモコードをお配りします。送付先確認のため、最後に X の名前（@ID）のご記入をお願いします</div>
+
+  <h2>全体の感想</h2>
+
+  <div class="q" data-q="Q1. 全体の感想" data-required="1">
+    <div class="qt">1. 全体を通して、使ってみた感想はいかがでしたか？<span class="req">必須</span></div>
+    <div class="scale">
+      <label class="opt"><input type="radio" name="q1" value="とても良かった">とても良かった</label>
+      <label class="opt"><input type="radio" name="q1" value="良かった">良かった</label>
+      <label class="opt"><input type="radio" name="q1" value="普通">普通</label>
+      <label class="opt"><input type="radio" name="q1" value="あまり良くなかった">あまり良くなかった</label>
+      <label class="opt"><input type="radio" name="q1" value="良くなかった">良くなかった</label>
+    </div>
+  </div>
+
+  <div class="q" data-q="Q2. 仲間に勧めたくなるか" data-required="1">
+    <div class="qt">2. ミニ四駆仲間の方にも「使ってみて」と声をかけたくなりますか？<span class="req">必須</span></div>
+    <div class="scale10" id="q2scale"></div>
+    <div class="scalelabels"><span>0＝全く思わない</span><span>10＝ぜひ声をかけたい</span></div>
+  </div>
+
+  <div class="q" data-q="Q3. 価格の感じ">
+    <div class="qt">3. 300円のアプリとして、価格の感じはいかがですか？</div>
+    <label class="opt"><input type="radio" name="q3" value="安く感じる">安く感じる</label>
+    <label class="opt"><input type="radio" name="q3" value="ちょうどいい">ちょうどいい</label>
+    <label class="opt"><input type="radio" name="q3" value="少し高く感じる">少し高く感じる</label>
+    <label class="opt"><input type="radio" name="q3" value="高く感じる">高く感じる</label>
+  </div>
+
+  <h2>そろそろお届けできそうか</h2>
+
+  <div class="q" data-q="Q4. お届けしても大丈夫そうか" data-required="1">
+    <div class="qt">4. 今の感じで、みなさんにお届けしても大丈夫そうですか？<span class="req">必須</span></div>
+    <label class="opt"><input type="radio" name="q4" value="このまま大丈夫そう">このまま大丈夫そう</label>
+    <label class="opt"><input type="radio" name="q4" value="小さな直しはあっても大丈夫そう">小さな直しはあっても大丈夫そう</label>
+    <label class="opt"><input type="radio" name="q4" value="もう少し整えてからが良さそう">もう少し整えてからが良さそう</label>
+    <label class="opt"><input type="radio" name="q4" value="まだ様子を見た方が良さそう">まだ様子を見た方が良さそう</label>
+  </div>
+
+  <div class="q" data-q="Q5. 直ってから届くと安心な不具合" data-required="1">
+    <div class="qt">5. 使っていて「ここは直ってから届くと安心だな」と感じた不具合はありましたか？<span class="req">必須</span></div>
+    <label class="opt"><input type="radio" name="q5" value="あった">あった</label>
+    <label class="opt"><input type="radio" name="q5" value="特になかった">特になかった</label>
+    <div id="q5detail" class="hidden" style="margin-top:8px">
+      <div class="note">よければ、どんな不具合だったか教えてください</div>
+      <textarea id="q5text" rows="2" placeholder="気軽にどうぞ"></textarea>
+    </div>
+  </div>
+
+  <h2>前回、少し低めだった項目のその後</h2>
+
+  <div class="q" data-q="Q6. 操作の分かりやすさ">
+    <div class="qt">6. 操作は分かりやすかったですか？</div>
+    <div class="scale">
+      <label class="opt"><input type="radio" name="q6" value="とても分かりやすい">とても分かりやすい</label>
+      <label class="opt"><input type="radio" name="q6" value="分かりやすい">分かりやすい</label>
+      <label class="opt"><input type="radio" name="q6" value="普通">普通</label>
+      <label class="opt"><input type="radio" name="q6" value="分かりにくい">分かりにくい</label>
+      <label class="opt"><input type="radio" name="q6" value="とても分かりにくい">とても分かりにくい</label>
+    </div>
+  </div>
+
+  <div class="q" data-q="Q7. 使い方の説明の分かりやすさ">
+    <div class="qt">7. 「使い方」の説明は分かりやすかったですか？</div>
+    <label class="opt"><input type="radio" name="q7" value="とても分かりやすい">とても分かりやすい</label>
+    <label class="opt"><input type="radio" name="q7" value="分かりやすい">分かりやすい</label>
+    <label class="opt"><input type="radio" name="q7" value="普通">普通</label>
+    <label class="opt"><input type="radio" name="q7" value="分かりにくい">分かりにくい</label>
+    <label class="opt"><input type="radio" name="q7" value="とても分かりにくい">とても分かりにくい</label>
+    <label class="opt"><input type="radio" name="q7" value="見ていない">見ていない</label>
+  </div>
+
+  <div class="q" data-q="Q8. 前回からの改善">
+    <div class="qt">8. 前回のアンケートのあとで、操作と「使い方」の説明は分かりやすくなりましたか？</div>
+    <div class="note">前回のアンケートで、この2つが少し低めだったので、優先して改善しました。前回答えていない方は、右端の欄を選んでください。</div>
+    <div class="gridwrap"><table class="grid" id="grid8"></table></div>
+  </div>
+
+  <div class="q" data-q="Q9. 使っている間に起きたこと" data-required="check">
+    <div class="qt">9. 使っている間に、こんなことはありましたか？（当てはまるもの全部）<span class="req">必須</span></div>
+    <label class="opt"><input type="checkbox" name="q9" value="アプリが落ちた">アプリが落ちた</label>
+    <label class="opt"><input type="checkbox" name="q9" value="固まった">固まった</label>
+    <label class="opt"><input type="checkbox" name="q9" value="モーターの音が取れなかった">モーターの音が取れなかった</label>
+    <label class="opt"><input type="checkbox" name="q9" value="表示が崩れた">表示が崩れた</label>
+    <label class="opt"><input type="checkbox" name="q9" value="保存できなかった">保存できなかった</label>
+    <label class="opt"><input type="checkbox" name="q9" value="特にない">特にない</label>
+    <label class="opt"><input type="checkbox" name="q9" value="その他">その他</label>
+    <input type="text" id="q9other" placeholder="その他（具体的に）" style="margin-top:6px">
+  </div>
+
+  <h2>回転数とモーターについて</h2>
+
+  <div class="q" data-q="Q10. 回転数の計測">
+    <div class="qt">10. モーターの音から、回転数は測れましたか？</div>
+    <label class="opt"><input type="radio" name="q10a" value="すぐ測れた">すぐ測れた</label>
+    <label class="opt"><input type="radio" name="q10a" value="何回か試して測れた">何回か試して測れた</label>
+    <label class="opt"><input type="radio" name="q10a" value="なかなか測れなかった">なかなか測れなかった</label>
+    <label class="opt"><input type="radio" name="q10a" value="測れなかった">測れなかった</label>
+    <label class="opt"><input type="radio" name="q10a" value="使っていない">使っていない</label>
+    <div class="sub">表示された数字にも納得感はありましたか？</div>
+    <div class="scale">
+      <label class="opt"><input type="radio" name="q10b" value="とてもある">とてもある</label>
+      <label class="opt"><input type="radio" name="q10b" value="ある">ある</label>
+      <label class="opt"><input type="radio" name="q10b" value="普通">普通</label>
+      <label class="opt"><input type="radio" name="q10b" value="あまりない">あまりない</label>
+      <label class="opt"><input type="radio" name="q10b" value="全くない">全くない</label>
+    </div>
+  </div>
+
+  <h2>モジュール全体</h2>
+
+  <div class="q" data-q="Q11. 使用頻度">
+    <div class="qt">11. どのモジュールをどれくらい使いましたか？</div>
+    <div class="gridwrap"><table class="grid" id="grid11"></table></div>
+  </div>
+
+  <div class="q" data-q="Q12. よく使ったところの満足度">
+    <div class="qt">12. よく使ったところの満足度を教えてください</div>
+    <div class="note">使っていない・あまり使っていないものは、空欄のままで大丈夫です。</div>
+    <div class="gridwrap"><table class="grid" id="grid12"></table></div>
+  </div>
+
+  <div class="q" data-q="Q13. あまり使わないと感じたモジュール">
+    <div class="qt">13. 正直「これはあまり使わないかな」と感じたモジュールはありましたか？（当てはまるもの全部）</div>
+    <div id="q13opts"></div>
+    <label class="opt"><input type="checkbox" name="q13" value="特にない">特にない</label>
+  </div>
+
+  <h2>自由記述（任意・気軽にどうぞ）</h2>
+  <div class="q" data-q="Q14. 良かったところ">
+    <div class="qt">14. 使ってみて「ここは良かったな」というところがあれば教えてください</div>
+    <textarea name="q14" rows="2"></textarea>
+  </div>
+  <div class="q" data-q="Q15. 良くなると嬉しいところ">
+    <div class="qt">15. もし1つだけ「ここが良くなると嬉しいな」というところがあれば教えてください</div>
+    <textarea name="q15" rows="2"></textarea>
+  </div>
+  <div class="q" data-q="Q16. あったらいい機能・その他">
+    <div class="qt">16. 「こんな機能があったらいいな」「その他、気づいたこと」など、何でも気軽にどうぞ</div>
+    <textarea name="q16" rows="2"></textarea>
+  </div>
+
+  <h2>あなたについて</h2>
+  <div class="q" data-q="付帯. ミニ四駆歴">
+    <div class="qt">ミニ四駆歴はどれくらいですか？</div>
+    <label class="opt"><input type="radio" name="exp" value="1年未満">1年未満</label>
+    <label class="opt"><input type="radio" name="exp" value="1〜3年">1〜3年</label>
+    <label class="opt"><input type="radio" name="exp" value="3〜10年">3〜10年</label>
+    <label class="opt"><input type="radio" name="exp" value="10年以上">10年以上</label>
+  </div>
+  <div class="q" data-q="付帯. Xの名前" data-required="text">
+    <div class="qt">X の名前（@ID）<span class="req">必須</span></div>
+    <div class="note">製品版を無料で使えるプロモコードをお送りするために使います。コードは X の DM 等でお届けする予定です。</div>
+    <input type="text" id="xid" placeholder="@example">
+  </div>
+
+  <div class="closing">ここまで答えてくださって、ありがとうございました！
+テスト期間を通して付き合っていただいたおかげで、ここまで来ることができました。
+いただいた感想は、正式リリースと、その後の改善に大切に使わせていただきます。</div>
+
+  <button id="submitBtn" type="button">回答を送信する</button>
+  <div class="err" id="formErr"></div>
+  <button id="mailFallback" type="button">うまく送れない場合はこちら（メールで送る）</button>
+</div>
+
+<div class="wrap hidden" id="thanks">
+  <div class="big">ありがとうございました！</div>
+  <div class="body">回答を受け付けました。
+長いテスト期間、本当にありがとうございました。
+みなさんの声が、このアプリを育ててくれました。
+正式リリースまで、もう少しだけお待ちください！
+
+プロモコードは、回答を確認でき次第、X 経由でお送りします。</div>
+</div>
+<script>
+var MODULES = ['RPM計測','モーター台帳','マシン台帳','タイヤ台帳','ストップウォッチ','走行記録','コース作成','解析','カレンダー','地図','写真','設定'];
+var MODKEYS = ['rpm','ledger','machine','tire','sw','runs','course','analysis','cal','map','photos','settings'];
+
+(function () {
+var box = document.getElementById('q2scale');
+var h = '';
+for (var i = 0; i <= 10; i++) h += '<label class="opt"><input type="radio" name="q2" value="' + i + '">' + i + '</label>';
+box.innerHTML = h;
+})();
+// Q8 improvement grid
+(function () {
+var rows = [['操作の分かりやすさ','op'],['使い方の説明の分かりやすさ','guide']];
+var cols = ['とても分かりやすくなった','少し分かりやすくなった','変わらない','分かりにくくなった','前回は答えていない／当時は使っていない'];
+var h = '<tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
+rows.forEach(function (r) {
+h += '<tr><td>' + r[0] + '</td>' + cols.map(function (c) {
+return '<td><input type="radio" name="q8_' + r[1] + '" value="' + c + '" data-label="Q8. 前回からの改善（' + r[0] + '）"></td>';
+}).join('') + '</tr>';
+});
+document.getElementById('grid8').innerHTML = h;
+})();
+// Q11 grid
+(function () {
+var cols = ['よく使った','少し使った','開いていない'];
+var h = '<tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
+MODULES.forEach(function (m, i) {
+h += '<tr><td>' + m + '</td>' + cols.map(function (c) {
+return '<td><input type="radio" name="q11_' + MODKEYS[i] + '" value="' + c + '" data-label="Q11. 使用頻度（' + m + '）"></td>';
+}).join('') + '</tr>';
+});
+document.getElementById('grid11').innerHTML = h;
+})();
+// Q12 grid
+(function () {
+var cols = ['とても満足','満足','普通','不満','とても不満'];
+var h = '<tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
+MODULES.forEach(function (m, i) {
+h += '<tr><td>' + m + '</td>' + cols.map(function (c) {
+return '<td><input type="radio" name="q12_' + MODKEYS[i] + '" value="' + c + '" data-label="Q12. 満足度（' + m + '）"></td>';
+}).join('') + '</tr>';
+});
+document.getElementById('grid12').innerHTML = h;
+})();
+// Q13 options
+(function () {
+document.getElementById('q13opts').innerHTML = MODULES.map(function (m) {
+return '<label class="opt"><input type="checkbox" name="q13" value="' + m + '">' + m + '</label>';
+}).join('');
+})();
+// Q5 detail toggle
+document.querySelectorAll('input[name="q5"]').forEach(function (r) {
+r.addEventListener('change', function () {
+var v = document.querySelector('input[name="q5"]:checked');
+document.getElementById('q5detail').classList.toggle('hidden',!(v && v.value === 'あった'));
+});
+});
+
+// Autosave
+var DRAFT_KEY = 'rpmSurveyFinalDraftV1';
+var draftDone = false;
+function saveDraft() {
+if (draftDone) return;
+try {
+var d = { radio: {}, check: {}, text: {}};
+document.querySelectorAll('input[type="radio"]:checked').forEach(function (r) { d.radio[r.name] = r.value;});
+document.querySelectorAll('input[type="checkbox"]:checked').forEach(function (c) { (d.check[c.name] = d.check[c.name] || []).push(c.value);});
+document.querySelectorAll('textarea, input[type="text"]').forEach(function (t) { if (t.value) d.text[t.id || t.name] = t.value;});
+localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+} catch (e) {}
+}
+function restoreDraft() {
+var d;
+try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+if (!d) return;
+Object.keys(d.radio || {}).forEach(function (n) {
+var el = document.querySelector('input[type="radio"][name="' + n + '"][value="' + CSS.escape(d.radio[n]) + '"]');
+if (el) { el.checked = true; el.dispatchEvent(new Event('change')); }
+});
+Object.keys(d.check || {}).forEach(function (n) {
+d.check[n].forEach(function (v) {
+document.querySelectorAll('input[type="checkbox"][name="' + n + '"]').forEach(function (el) { if (el.value === v) el.checked = true; });
+});
+});
+Object.keys(d.text || {}).forEach(function (k) {
+var el = document.getElementById(k) || document.querySelector('[name="' + k + '"]');
+if (el) el.value = d.text[k];
+});
+}
+var saveTimer = null;
+document.getElementById('formWrap').addEventListener('change', saveDraft);
+document.getElementById('formWrap').addEventListener('input', function () {
+clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 400);
+});
+restoreDraft();
+
+function collect() {
+var data = {}, missing = [];
+document.querySelectorAll('.q').forEach(function (q) {
+var label = q.getAttribute('data-q');
+var req = q.getAttribute('data-required');
+q.classList.remove('missing');
+if (req === 'check') {
+var checks = q.querySelectorAll('input[type="checkbox"]:checked');
+var vals = Array.prototype.map.call(checks, function (c) { return c.value; });
+var other = document.getElementById('q9other');
+if (other && other.value.trim() && vals.indexOf('その他') >= 0) vals.push('その他：' + other.value.trim());
+if (vals.length) data[label] = vals.join('、');
+else if (req) missing.push(q);
+return;
+}
+if (req === 'text') {
+var xid = document.getElementById('xid');
+if (xid && xid.value.trim()) data[label] = xid.value.trim();
+else missing.push(q);
+return;
+}
+var ta = q.querySelector('textarea[name]');
+if (ta) { if (ta.value.trim()) data[label] = ta.value.trim(); return; }
+var radios = q.querySelectorAll('input[type="radio"]');
+if (radios.length) {
+var groups = {};
+radios.forEach(function (r) { (groups[r.name] = groups[r.name] || []).push(r); });
+var names = Object.keys(groups);
+if (names.length > 1) {
+names.forEach(function (n) {
+var sel = q.querySelector('input[name="' + n + '"]:checked');
+if (sel) data[sel.getAttribute('data-label') || (label + '（' + n + '）')] = sel.value;
+});
+return;
+}
+var sel2 = q.querySelector('input[type="radio"]:checked');
+if (sel2) data[label] = sel2.value;
+else if (req) missing.push(q);
+}
+});
+// Q5 detail and Q13 checkboxes are handled outside the generic paths above
+var q5 = document.querySelector('input[name="q5"]:checked');
+var q5text = document.getElementById('q5text');
+if (q5 && q5.value === 'あった' && q5text && q5text.value.trim()) data['Q5. 不具合の内容'] = q5text.value.trim();
+var q13 = document.querySelectorAll('input[name="q13"]:checked');
+if (q13.length) data['Q13. あまり使わないと感じたモジュール'] = Array.prototype.map.call(q13, function (c) { return c.value; }).join('、');
+return { data: data, missing: missing };
+}
+
+var lastData = null;
+document.getElementById('submitBtn').addEventListener('click', function () {
+var res = collect();
+var err = document.getElementById('formErr');
+if (res.missing.length) {
+res.missing.forEach(function (q) { q.classList.add('missing'); });
+err.textContent = '必須の質問（赤枠）が未回答です。確認してください。';
+res.missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+return;
+}
+err.textContent = '';
+lastData = res.data;
+var btn = document.getElementById('submitBtn');
+btn.disabled = true; btn.textContent = '送信中…';
+var payload = { _subject: '最終アンケート回答', _template: 'table', _captcha: 'false' };
+Object.keys(res.data).forEach(function (k) { payload[k] = res.data[k]; });
+fetch('https://formsubmit.co/ajax/enginerace.setup.notes@gmail.com', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+}).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+if (j && (j.success === true || j.success === 'true')) {
+draftDone = true; clearTimeout(saveTimer);
+try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+document.getElementById('formWrap').classList.add('hidden');
+document.getElementById('thanks').classList.remove('hidden');
+window.scrollTo(0, 0);
+} else { throw new Error('not success'); }
+}).catch(function () {
+btn.disabled = false; btn.textContent = '回答を送信する';
+err.textContent = '送信できませんでした。通信環境を確認するか、下のボタンからメールで送ってください。';
+document.getElementById('mailFallback').style.display = 'block';
+});
+});
+
+document.getElementById('mailFallback').addEventListener('click', function () {
+var res = lastData ? { data: lastData } : collect();
+var lines = Object.keys(res.data).map(function (k) { return k + '：' + res.data[k]; });
+var url = 'mailto:enginerace.setup.notes@gmail.com?subject=' + encodeURIComponent('最終アンケート回答') + '&body=' + encodeURIComponent(lines.join('\n'));
+location.href = url;
+});
+</script>
+</body>
+</html>
