@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コース投稿フォーム — RPM Memory mini図書館</title>
+<style>
+  body { margin:0; background:#101114; color:#f2f3f5; font-family:-apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:20px; margin:8px 0 4px; }
+  .lead { font-size:13.5px; color:#c9ccd2; line-height:1.7; margin:0 0 18px; }
+  .q { background:#1d2026; border:1px solid #2c2f36; border-radius:12px; padding:14px; margin-bottom:12px; }
+  .q.missing { border-color:#ff6961; }
+  .qlabel { font-size:14px; font-weight:700; margin-bottom:8px; }
+  .qnote { font-size:12px; color:#9a9ea6; line-height:1.6; margin-top:6px; }
+  input[type="text"], textarea { width:100%; box-sizing:border-box; background:#101114; color:#fff; border:1px solid #3a3f47; border-radius:9px; padding:10px; font-size:14px; }
+  textarea { min-height:84px; font-family:ui-monospace, Menlo, Consolas, monospace; word-break:break-all; }
+  textarea.free { min-height:64px; font-family:inherit; word-break:normal; }
+  .radio { display:flex; gap:8px; flex-wrap:wrap; }
+  .radio label { display:flex; align-items:center; gap:6px; background:#23262d; border:1px solid #3a3f47; border-radius:9px; padding:9px 12px; font-size:13.5px; cursor:pointer; }
+  #submitBtn { display:block; width:100%; margin-top:16px; padding:13px; border-radius:10px; border:1px solid #ff7a00; background:#ff7a00; color:#14161a; font-weight:800; font-size:15px; cursor:pointer; }
+  #submitBtn[disabled] { opacity:.55; }
+  .err { color:#ff6961; font-size:13px; margin-top:10px; line-height:1.6; }
+  .hidden { display:none; }
+  #mailFallback { display:none; width:100%; margin-top:10px; padding:11px; border-radius:9px; border:1px solid #3a3f47; background:#23262d; color:#fff; font-size:13.5px; cursor:pointer; }
+  .thanks { text-align:center; padding-top:56px; }
+  .thanks .big { font-size:20px; font-weight:800; margin-bottom:12px; }
+  .thanks p { font-size:14px; color:#c9ccd2; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="wrap" id="formWrap">
+  <h1>コース投稿フォーム</h1>
+  <p class="lead">RPM Memory の mini図書館に載せるコースの投稿フォームです。<br>
+  送られたコースは管理者が内容を確認し、採用されたものだけが図書館に載ります（自動では載りません）。</p>
+
+  <div class="q" id="qName">
+    <div class="qlabel">コース名</div>
+    <input type="text" id="fName" autocomplete="off" placeholder="例：○○カップ決勝コース">
+  </div>
+
+  <div class="q" id="qCode">
+    <div class="qlabel">共有コード</div>
+    <textarea id="fCode" placeholder="RPMC1- で始まる共有コードを貼り付け"></textarea>
+    <div class="qnote">アプリのコース詳細で「共有コード」を押すと出てくるコードです。そのまま貼ってください。</div>
+  </div>
+
+  <div class="q" id="qCredit">
+    <div class="qlabel">図書館に載るときの名前（クレジット）</div>
+    <div class="radio">
+      <label><input type="radio" name="credit" value="名前を載せる"> 名前を載せる</label>
+      <label><input type="radio" name="credit" value="名前を載せない" checked> 名前を載せない</label>
+    </div>
+    <div style="height:10px"></div>
+    <input type="text" id="fCreditName" autocomplete="off" placeholder="載せる名前（例：X の名前）" disabled>
+    <div class="qnote">「名前を載せる」を選ぶと、図書館のコース紹介にその名前が出ます。選ぶのは任意です。</div>
+  </div>
+
+  <div class="q">
+    <div class="qlabel">ひとこと（任意）</div>
+    <textarea class="free" id="fComment" placeholder="コースの特徴や、走らせた感想など"></textarea>
+  </div>
+
+  <button type="button" id="submitBtn">このコースを投稿する</button>
+  <div class="err" id="formErr"></div>
+  <button type="button" id="mailFallback">メールで送る</button>
+</div>
+
+<div class="wrap thanks hidden" id="thanks">
+  <div class="big">投稿ありがとうございました</div>
+  <p>コースを受け付けました。<br>管理者が内容を確認し、採用された場合は mini図書館に載ります。<br>このページは閉じて大丈夫です。</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var fName = document.getElementById('fName');
+  var fCode = document.getElementById('fCode');
+  var fCreditName = document.getElementById('fCreditName');
+  var fComment = document.getElementById('fComment');
+  /* the app hands the course over in the URL: ?code=RPMC1-...&name=... */
+  if (params.get('code')) fCode.value = params.get('code');
+  if (params.get('name')) fName.value = params.get('name');
+
+  function creditChoice() {
+    var sel = document.querySelector('input[name="credit"]:checked');
+    return sel ? sel.value : '名前を載せない';
+  }
+  document.querySelectorAll('input[name="credit"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      fCreditName.disabled = creditChoice() !== '名前を載せる';
+      if (!fCreditName.disabled) fCreditName.focus();
+    });
+  });
+
+  var lastData = null;
+  document.getElementById('submitBtn').addEventListener('click', function () {
+    var err = document.getElementById('formErr');
+    var missing = [];
+    document.querySelectorAll('.q.missing').forEach(function (q) { q.classList.remove('missing'); });
+    if (!fName.value.trim()) missing.push(document.getElementById('qName'));
+    if (!/^RPMC1-/.test(fCode.value.trim())) missing.push(document.getElementById('qCode'));
+    if (creditChoice() === '名前を載せる' && !fCreditName.value.trim()) missing.push(document.getElementById('qCredit'));
+    if (missing.length) {
+      missing.forEach(function (q) { q.classList.add('missing'); });
+      err.textContent = '赤枠の項目を確認してください（共有コードは RPMC1- で始まるものを貼ってください）。';
+      missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    err.textContent = '';
+    var data = {
+      'コース名': fName.value.trim(),
+      '共有コード': fCode.value.trim(),
+      'クレジット': creditChoice() === '名前を載せる' ? ('名前を載せる：' + fCreditName.value.trim()) : '名前を載せない'
+    };
+    if (fComment.value.trim()) data['ひとこと'] = fComment.value.trim();
+    lastData = data;
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = '送信中…';
+    var payload = { _subject: 'コース投稿', _template: 'table', _captcha: 'false' };
+    Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+    fetch('https://formsubmit.co/ajax/enginerace.setup.notes@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+      if (j && (j.success === true || j.success === 'true')) {
+        document.getElementById('formWrap').classList.add('hidden');
+        document.getElementById('thanks').classList.remove('hidden');
+        window.scrollTo(0, 0);
+      } else { throw new Error('not success'); }
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'このコースを投稿する';
+      err.textContent = '送信できませんでした。通信環境を確認するか、下のボタンからメールで送ってください。';
+      document.getElementById('mailFallback').style.display = 'block';
+    });
+  });
+
+  document.getElementById('mailFallback').addEventListener('click', function () {
+    if (!lastData) return;
+    var lines = Object.keys(lastData).map(function (k) { return k + '：' + lastData[k]; });
+    location.href = 'mailto:enginerace.setup.notes@gmail.com?subject=' +
+      encodeURIComponent('コース投稿') + '&body=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
+</body>
+</html>
