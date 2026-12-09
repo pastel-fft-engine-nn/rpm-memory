@@ -1,0 +1,61 @@
+{
+ "format": 1,
+ "updated": "2026-12-09",
+ "courses": [
+  {
+   "id": "stachare-2026",
+   "name": "ステチャレ2026風",
+   "lengthM": 52.6,
+   "pieces": 116,
+   "laps": 3,
+   "lanes": 3,
+   "kind": "ステチャレ",
+   "note": "ステーションチャンピオン決定戦2026の再現コース",
+   "file": "stachare-2026.json"
+  },
+  {
+   "id": "stachare-2025",
+   "name": "ステチャレ2025風",
+   "lengthM": 48.32,
+   "pieces": 104,
+   "laps": 3,
+   "lanes": 3,
+   "kind": "ステチャレ",
+   "note": "ステチャレ2025の再現コース",
+   "file": "stachare-2025.json"
+  },
+  {
+   "id": "stachare-2024",
+   "name": "ステチャレ2024風",
+   "lengthM": 54.42,
+   "pieces": 117,
+   "laps": 3,
+   "lanes": 3,
+   "kind": "ステチャレ",
+   "note": "ステチャレ2024の再現コース",
+   "file": "stachare-2024.json"
+  },
+  {
+   "id": "kojima-fu",
+   "name": "コジマ風コース",
+   "lengthM": 37.93,
+   "pieces": 76,
+   "laps": 3,
+   "lanes": 3,
+   "kind": "コジマ",
+   "note": "コジマのレイアウトを再現したコース",
+   "file": "kojima-fu.json"
+  },
+  {
+   "id": "stachare-2022",
+   "name": "ステチャレ2022風",
+   "lengthM": 56.14,
+   "pieces": 121,
+   "laps": 3,
+   "lanes": 3,
+   "kind": "ステチャレ",
+   "note": "ステチャレ2022の再現コース",
+   "file": "stachare-2022.json"
+  }
+ ]
+}
