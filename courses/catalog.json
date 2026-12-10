@@ -1,6 +1,6 @@
 {
  "format": 1,
-  "updated": "2026-12-10",
+ "updated": "2026-12-10",
  "courses": [
   {
    "id": "stachare-2026",
@@ -16,8 +16,8 @@
   {
    "id": "stachare-2025",
    "name": "ステチャレ2025風",
-  "lengthM": 48.46,
-     "pieces": 106,
+   "lengthM": 48.46,
+   "pieces": 106,
    "laps": 3,
    "lanes": 3,
    "kind": "ステチャレ",
@@ -25,10 +25,10 @@
    "file": "stachare-2025.json"
   },
   {
-   "id": "stachare-2024,
+   "id": "stachare-2024",
    "name": "ステチャレ2024風",
    "lengthM": 54.42,
-   "pieces": 117
+   "pieces": 117,
    "laps": 3,
    "lanes": 3,
    "kind": "ステチャレ",
@@ -56,6 +56,17 @@
    "kind": "ステチャレ",
    "note": "ステチャレ2022の再現コース",
    "file": "stachare-2022.json"
+  },
+  {
+   "id": "nagai-oval",
+   "name": "長いオーバル",
+   "lengthM": 41.22,
+   "pieces": 76,
+   "laps": 3,
+   "lanes": 3,
+   "kind": "その他",
+   "note": "投稿された長いオーバルのコース。長い直線が主体で、レーンチェンジが1つ入る",
+   "file": "nagai-oval.json"
   }
  ]
 }
