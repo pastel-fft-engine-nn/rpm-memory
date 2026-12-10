@@ -8,10 +8,7 @@
  "lanes": 3,
  "rot": 4,
  "pieces": [
-  {
-   "t": "straightHalf"
-  },
-  {
+ {
    "t": "straight"
   },
   {
@@ -327,6 +324,15 @@
   },
   {
    "t": "straight"
-  }
+  },
+    {
+        "t": "straightQuarter"
+    },
+    {
+        "t": "straightQuarter"
+    },
+    {
+        "t": "straightQuarter"
+    }
  ]
 }
