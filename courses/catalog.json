@@ -1,6 +1,6 @@
 {
  "format": 1,
- "updated": "2026-12-09",
+  "updated": "2026-12-10",
  "courses": [
   {
    "id": "stachare-2026",
@@ -16,8 +16,8 @@
   {
    "id": "stachare-2025",
    "name": "ステチャレ2025風",
-   "lengthM": 48.32,
-   "pieces": 104,
+  "lengthM": 48.46,
+     "pieces": 106,
    "laps": 3,
    "lanes": 3,
    "kind": "ステチャレ",
@@ -25,10 +25,10 @@
    "file": "stachare-2025.json"
   },
   {
-   "id": "stachare-2024",
+   "id": "stachare-2024,
    "name": "ステチャレ2024風",
    "lengthM": 54.42,
-   "pieces": 117,
+   "pieces": 117
    "laps": 3,
    "lanes": 3,
    "kind": "ステチャレ",
