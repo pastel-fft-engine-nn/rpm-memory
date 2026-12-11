@@ -1,6 +1,6 @@
 {
  "format": 1,
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "courses": [
   {
    "id": "stachare-2026",
@@ -67,6 +67,17 @@
    "kind": "その他",
    "note": "投稿された長いオーバルのコース。長い直線が主体で、レーンチェンジが1つ入る",
    "file": "nagai-oval.json"
+  },
+  {
+   "id": "edion-yokohama-fu",
+   "name": "エディオン横浜風コース",
+   "lengthM": 47.07,
+   "pieces": 98,
+   "laps": 3,
+   "lanes": 3,
+   "kind": "その他",
+   "note": "エディオン横浜の3レーンコースを再現したコース",
+   "file": "edion-yokohama-fu.json"
   }
  ]
 }

@@ -1,0 +1,306 @@
+{
+ "format": 1,
+ "id": "edion-yokohama-fu",
+ "name": "エディオン横浜風コース",
+ "kind": "その他",
+ "note": "エディオン横浜の3レーンコースを再現したコース",
+ "laps": 3,
+ "lanes": 3,
+ "rot": 4,
+ "pieces": [
+  {
+   "t": "start"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "dragon"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "lcj"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "start"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "straight"
+  }
+ ]
+}
