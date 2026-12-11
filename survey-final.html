@@ -244,7 +244,7 @@ box.innerHTML = h;
 // Q8 improvement grid
 (function () {
 var rows = [['操作の分かりやすさ','op'],['使い方の説明の分かりやすさ','guide']];
-var cols = ['とても分かりやすくなった','少し分かりやすくなった','変わらない','分かりにくくなった','前回は答えていない／当時は使っていない'];
+var cols = ['分かりやすくなった','見慣れてしまった','変わらない','前回未回答'];
 var h = '<tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
 rows.forEach(function (r) {
 h += '<tr><td>' + r[0] + '</td>' + cols.map(function (c) {
