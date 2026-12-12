@@ -21,6 +21,7 @@
   #submitBtn { display:block; width:100%; margin-top:16px; padding:13px; border-radius:10px; border:1px solid #ff7a00; background:#ff7a00; color:#14161a; font-weight:800; font-size:15px; cursor:pointer; }
   #submitBtn[disabled] { opacity:.55; }
   .err { color:#ff6961; font-size:13px; margin-top:10px; line-height:1.6; }
+  .sendnote { font-size:13px; color:#c9ccd2; line-height:1.7; margin-top:10px; }
   .hidden { display:none; }
   #mailFallback { display:none; width:100%; margin-top:10px; padding:11px; border-radius:9px; border:1px solid #3a3f47; background:#23262d; color:#fff; font-size:13.5px; cursor:pointer; }
   .thanks { text-align:center; padding-top:56px; }
@@ -62,6 +63,7 @@
   </div>
 
   <button type="button" id="submitBtn">このコースを投稿する</button>
+  <div class="sendnote hidden" id="sendNote">送信しています。最大1分ほどかかることがあります。そのままお待ちください。</div>
   <div class="err" id="formErr"></div>
   <button type="button" id="mailFallback">メールで送る</button>
 </div>
@@ -118,6 +120,7 @@
     lastData = data;
     var btn = document.getElementById('submitBtn');
     btn.disabled = true; btn.textContent = '送信中…';
+    document.getElementById('sendNote').classList.remove('hidden');
     var payload = { _subject: 'コース投稿', _template: 'table', _captcha: 'false' };
     Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
     fetch('https://formsubmit.co/ajax/enginerace.setup.notes@gmail.com', {
@@ -132,6 +135,7 @@
       } else { throw new Error('not success'); }
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'このコースを投稿する';
+      document.getElementById('sendNote').classList.add('hidden');
       err.textContent = '送信できませんでした。通信環境を確認するか、下のボタンからメールで送ってください。';
       document.getElementById('mailFallback').style.display = 'block';
     });
