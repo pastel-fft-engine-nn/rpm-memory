@@ -65906,4 +65906,236 @@ try {
   tick();
 })();
 </script>
+<script>
+/* ===== tidy6 (2026-12-14): the 4 approved detail items =====
+   Designs follow the Space tidy1 細部モック exactly; the user
+   approved the 対応方法 of all four on 2026-12-14.
+   1. Four plain-navigation body entrances are removed (hidden):
+      the stopwatch history button （走行記録で見る）, the stopwatch
+      button that opens the video lap timer, and the video lap
+      link card's 写真で見る / 走行記録で見る buttons. Every one of
+      those destinations stays reachable from the header icons
+      on the same screen. Nothing else is removed.
+   2. Settings entrances unified: at the END of the common
+      settings overlay, two rows open the RPM measurement
+      settings and the stopwatch settings. No settings contents
+      or order change anywhere; the RPM screen's own settings
+      button and the stopwatch screen's own settings button
+      keep working as they are.
+   3. Pseudo-run origin label (mock option A): directly under
+      the machine selector, one line names the machine ledger
+      as the source of the loaded values. Shown only while a
+      machine is selected. No calculation changes.
+   4. English button names unified per mock 4's table (11
+      names): in English mode, the same buttons tidy1 renames
+      in Japanese mode receive the proposed English names. */
+(function () {
+  'use strict';
+  var en = function () { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } };
+
+  var css = [
+    '#swHistoryBtn{display:none!important}',
+    '#vlLinkPhotos238{display:none!important}',
+    '#vlLinkRuns238{display:none!important}',
+    '.stopwatch-panel button[onclick="vlOpen()"]{display:none!important}',
+    '.tidy-origin6 .tidy-origin-label6{font-weight:700;color:#ffd9ae}',
+    ['home', 'sw', 'ledger', 'runs', 'analysis', 'calendar', 'photos', 'map', 'machine', 'tire'].map(function (s) {
+      return 'body.shell-at-' + s + '.tidy-rpms6 > #settingsModalBackdrop:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn){display:flex!important;z-index:9500!important}';
+    }).join('')
+  ].join('\n');
+  var st = document.createElement('style');
+  st.id = 'tidy6Css';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  /* ---------- item 1: collapse the emptied stopwatch row ---------- */
+  function collapseSwVlRow() {
+    var vb = document.querySelector('.stopwatch-panel button[onclick="vlOpen()"]');
+    if (!vb) return;
+    var row = vb.parentNode;
+    if (row && row.classList && row.classList.contains('stopwatch-btns') && row.children.length === 1) {
+      row.style.display = 'none';
+    }
+  }
+
+  /* ---------- item 2: two rows at the end of common settings ---------- */
+  function openRpmSettings6() {
+    var ov = document.getElementById('shellOverlay29');
+    if (ov) ov.remove();
+    document.body.classList.add('tidy-rpms6');
+    var sb = document.getElementById('settingsBtn');
+    if (sb) sb.click();
+    setTimeout(function () {
+      var bd = document.getElementById('settingsModalBackdrop');
+      if (!bd || !bd.style.display || bd.style.display === 'none') document.body.classList.remove('tidy-rpms6');
+    }, 80);
+  }
+  function openSwSettings6() {
+    var ov = document.getElementById('shellOverlay29');
+    if (ov) ov.remove();
+    try { if (typeof shellGo === 'function') shellGo('sw'); } catch (e) {}
+    setTimeout(function () { try { if (typeof swOpenSettings === 'function') swOpenSettings(); } catch (e) {} }, 150);
+  }
+  function insertSetRows() {
+    var ov = document.getElementById('shellOverlay29');
+    if (!ov) return;
+    var card = ov.querySelector('.shell-wn-card');
+    if (!card || card.querySelector('#tidySetRows6')) return;
+    var head = card.querySelector('h3');
+    if (!head || head.textContent.indexOf('設定') < 0 && head.textContent.indexOf('Settings') < 0) return;
+    var box = document.createElement('div');
+    box.id = 'tidySetRows6';
+    box.innerHTML =
+      '<div class="shell-set-row29"><button type="button" class="shell-set-btn29" id="tidySetRowRpm6">' + (en() ? 'Open RPM Measurement Settings' : 'RPM の測定設定を開く') + '</button></div>' +
+      '<div class="shell-set-row29"><button type="button" class="shell-set-btn29" id="tidySetRowSw6">' + (en() ? 'Open Stopwatch Settings' : '計時の設定を開く') + '</button></div>';
+    var close = card.querySelector('.shell-wn-close');
+    if (close) card.insertBefore(box, close); else card.appendChild(box);
+    var b1 = box.querySelector('#tidySetRowRpm6');
+    var b2 = box.querySelector('#tidySetRowSw6');
+    if (b1) b1.addEventListener('click', openRpmSettings6);
+    if (b2) b2.addEventListener('click', openSwSettings6);
+  }
+  if (typeof window.shellOpenSettings29 === 'function' && !window.shellOpenSettings29.__tidy6Wrapped) {
+    var prevSet = window.shellOpenSettings29;
+    var wset = function () {
+      var r = prevSet.apply(this, arguments);
+      [0, 150, 400, 900].forEach(function (ms) { setTimeout(insertSetRows, ms); });
+      return r;
+    };
+    wset.__tidy6Wrapped = true;
+    window.shellOpenSettings29 = wset;
+  }
+  var bdEl = document.getElementById('settingsModalBackdrop');
+  if (bdEl) {
+    new MutationObserver(function () {
+      if (bdEl.style.display === 'none') document.body.classList.remove('tidy-rpms6');
+    }).observe(bdEl, { attributes: true, attributeFilter: ['style'] });
+  }
+
+  /* ---------- item 3: pseudo-run origin label (mock option A) ---------- */
+  var ORIGIN_JA = 'マシン台帳から読み込み：車重・重心の高さ・スラスト角・モーター・ギヤ・タイヤ';
+  var ORIGIN_EN = 'Loaded from the Machine Ledger: weight, centre-of-gravity height, thrust angle, motor, gear, tires';
+  function originTxt() { return en() ? ORIGIN_EN : ORIGIN_JA; }
+  if (typeof csSimHtml === 'function' && !csSimHtml.__tidy6Wrapped) {
+    var origSim = csSimHtml;
+    var wsim = function (c) {
+      var h = origSim.apply(this, arguments);
+      try {
+        var cid = (c && c.id) || '';
+        var mem = window.__physP1MachSel || {};
+        var rid = mem[cid];
+        if (rid && h.indexOf('cs-sim-machine') >= 0) {
+          var ok = true;
+          if (typeof machRecordByIdP1 === 'function') ok = !!machRecordByIdP1(rid);
+          if (ok) {
+            var mi = h.indexOf('cs-sim-machine');
+            var end = h.indexOf('</div>', mi);
+            if (end >= 0) {
+              var label = '<div class="cs-simrow tidy-origin6"><span class="cs-sim-note tidy-origin-label6">' + originTxt() + '</span></div>';
+              h = h.slice(0, end + 6) + label + h.slice(end + 6);
+            }
+          }
+        }
+      } catch (e) {}
+      return h;
+    };
+    wsim.__tidy6Wrapped = true;
+    csSimHtml = wsim;
+  }
+  function syncOrigin(id) {
+    var box = document.querySelector('[data-sim="' + id + '"]');
+    if (!box) return;
+    var ms = box.querySelector('.cs-sim-machine');
+    if (!ms) return;
+    var ex = box.querySelector('.tidy-origin6');
+    if (ms.value) {
+      var row = ms.closest ? ms.closest('.cs-simrow') : null;
+      if (!row) return;
+      if (!ex) {
+        var d = document.createElement('div');
+        d.className = 'cs-simrow tidy-origin6';
+        d.innerHTML = '<span class="cs-sim-note tidy-origin-label6"></span>';
+        row.parentNode.insertBefore(d, row.nextSibling);
+        ex = d;
+      }
+      var sp = ex.querySelector('.tidy-origin-label6');
+      if (sp && sp.textContent !== originTxt()) sp.textContent = originTxt();
+    } else if (ex) {
+      ex.remove();
+    }
+  }
+  if (typeof window.__physP1MachinePick === 'function' && !window.__physP1MachinePick.__tidy6Wrapped) {
+    var origPick = window.__physP1MachinePick;
+    var wpick = function (id, sel) {
+      var r = origPick.apply(this, arguments);
+      try { syncOrigin(id); } catch (e) {}
+      return r;
+    };
+    wpick.__tidy6Wrapped = true;
+    window.__physP1MachinePick = wpick;
+  }
+
+  /* ---------- item 4: unified English button names (mock 4) ---------- */
+  function rename(el, txt) { if (el && el.textContent !== txt) el.textContent = txt; }
+  function applyEnNames() {
+    var hb = document.getElementById('swHistoryBtn');
+    if (hb) rename(hb, 'View in Run Records');
+    var sb = document.getElementById('swSettingsBtn');
+    if (sb && /設定|settings/i.test(sb.textContent)) rename(sb, '⚙️ Stopwatch Settings');
+    var stt = document.querySelector('[data-i18n="settingsTitle"]');
+    if (stt && /測定設定|MEASUREMENT|Settings/.test(stt.textContent)) rename(stt, 'RPM Measurement Settings');
+    var h3 = document.querySelector('#shellOverlay29 .shell-wn-card h3');
+    if (h3 && h3.textContent.trim() === 'Settings (all modules)') rename(h3, 'Settings (All Modules)');
+    document.querySelectorAll('.cs-runs-tidy').forEach(function (b) { rename(b, 'Runs on This Course'); });
+    document.querySelectorAll('.cs-measure138').forEach(function (b) {
+      var t = b.textContent.trim();
+      if (/で測る/.test(t) && /コース|Course/.test(t)) rename(b, 'Measure on This Course');
+    });
+    document.querySelectorAll('button[onclick], a[onclick]').forEach(function (el) {
+      var oc = el.getAttribute('onclick') || '';
+      var txt = (el.textContent || '').trim();
+      if (txt.length > 40) return;
+      if (oc.indexOf('runsOpenLedger') >= 0 || oc.indexOf('rpmHistGoLedger138') >= 0 || oc.indexOf('anGoLedger138') >= 0) rename(el, 'View in Motor Ledger');
+      else if (oc.indexOf("lgGoUnit('runs'") >= 0) rename(el, 'View in Run Records');
+      else if (oc.indexOf("lgGoUnit('sw'") >= 0) rename(el, 'View in Stopwatch');
+      else if (oc.indexOf("lgGoUnit('analysis'") >= 0) rename(el, 'View in Analysis');
+      else if (oc.indexOf("phGo138('unit'") >= 0) rename(el, 'View in Motor Ledger');
+      else if (oc.indexOf("phGo138('run'") >= 0) rename(el, 'View in Run Records');
+      else if (oc.indexOf("phGo138('course'") >= 0) rename(el, 'View in Courses');
+      else if (oc.indexOf("phGo138('machine'") >= 0) rename(el, 'View in Machine Ledger');
+      else if (oc.indexOf('shellMachineOpen150') >= 0) rename(el, 'View in Machine Ledger');
+      else if (oc.indexOf('calJumpCourse46') >= 0 && el.tagName === 'BUTTON') rename(el, 'View in Courses');
+    });
+  }
+
+  /* the photos module re-renders its detail view on its own
+     sync cadence, which would restore the base 見る labels
+     between tidy ticks; rename again right after each render */
+  if (typeof window.renderPhotos45 === 'function' && !window.renderPhotos45.__tidy6Wrapped) {
+    var prevPh = window.renderPhotos45;
+    var wph = function () {
+      var r = prevPh.apply(this, arguments);
+      try { if (en()) applyEnNames(); } catch (e) {}
+      return r;
+    };
+    wph.__tidy6Wrapped = true;
+    window.renderPhotos45 = wph;
+  }
+
+  function tidy6Tick() {
+    try { collapseSwVlRow(); } catch (e) {}
+    try { if (en()) applyEnNames(); } catch (e) {}
+    try {
+      document.querySelectorAll('[data-sim]').forEach(function (box) {
+        var id = box.getAttribute('data-sim');
+        if (id) syncOrigin(id);
+      });
+    } catch (e) {}
+  }
+  tidy6Tick();
+  setInterval(tidy6Tick, 700);
+  window.__tidy6Tick = tidy6Tick;
+  window.__tidy6 = { insertSetRows: insertSetRows, syncOrigin: syncOrigin, applyEnNames: applyEnNames };
+})();
+</script>
 </html>
