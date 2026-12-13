@@ -60169,7 +60169,8 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     rpmHistGoLedger138: 'ledger', anGoLedger138: 'ledger', anGoLedgerCmp138: 'ledger',
     mapGoRuns60: 'runs', mapGoCal62: 'calendar', csGoSw138: 'sw',
     rnJumpCourse138: 'course', vlLinkPhotos238: 'photos', vlLinkRuns238: 'runs',
-    shellMachineOpen150: 'machine', lgUsedGoMachine217: 'machine', lgUsedGoRun217: 'runs'
+    shellMachineOpen150: 'machine', lgUsedGoMachine217: 'machine', lgUsedGoRun217: 'runs',
+    phOpenPhoto45: 'photos'
   };
   Object.keys(FIXED).forEach(function (n) { wrapJump(n, function () { return FIXED[n]; }); });
   wrapJump('lgGoUnit', function (a) { return a[0] || null; });
@@ -60178,7 +60179,67 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     return m[a[0]] || null;
   });
   /* functions may be (re)defined later by other blocks; re-wrap on the tidy tick */
-  function rewrap() { Object.keys(FIXED).forEach(function (n) { wrapJump(n, function () { return FIXED[n]; }); }); }
+  function rewrap() {
+    Object.keys(FIXED).forEach(function (n) { wrapJump(n, function () { return FIXED[n]; }); });
+    try { wrapGuideHelp(); } catch (e) {}
+    try { wrapRpmHelp(); } catch (e) {}
+  }
+
+  /* ---------- settings -> RPM help: make it bidirectional (user decision, 2026-12-14) ----------
+     The settings overlay has three entries into the RPM help, and all of
+     them used to be one-way:
+       (1) the guide list's くわしい使い方 button -> shellGuideOpenHelp65()
+       (2) #settingsHelpBtn inside the overlay (proto172 capture guard)
+       (3) #shellRpmHelp186 inside the settings 使い方 fold (proto186)
+     All three remove #shellOverlay29, shellGo('rpm') and open the RPM
+     help about 300ms later. Route (1) is wrapped directly. For (2) and
+     (3) there is no single function to wrap, so the tidy tick arms a
+     short window when the shared overlay disappears and, if the RPM
+     help opens inside that window while the RPM screen is current, the
+     same settings origin is recorded. The return itself reuses the
+     origin stack above: the return bar pops {from:'settings'} and
+     tidyGo('settings') reopens the settings overlay. */
+  function pushSettingsOrigin() {
+    var top = stack[stack.length - 1];
+    if (top && top.from === 'settings' && top.to === 'rpm') return;
+    stack.push({ from: 'settings', to: 'rpm', calDate: null });
+    if (stack.length > 6) stack.shift();
+  }
+  function wrapGuideHelp() {
+    var orig = window.shellGuideOpenHelp65;
+    if (typeof orig !== 'function' || orig.__tidyWrapped) return;
+    var w = function () {
+      try { pushSettingsOrigin(); } catch (e) {}
+      return orig.apply(this, arguments);
+    };
+    w.__tidyWrapped = true;
+    window.shellGuideOpenHelp65 = w;
+  }
+  var settingsArmedAt = 0;
+  var ovWasPresent = !!document.getElementById('shellOverlay29');
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    var smo = new MutationObserver(function () {
+      var now = !!document.getElementById('shellOverlay29');
+      if (ovWasPresent && !now) settingsArmedAt = Date.now();
+      ovWasPresent = now;
+    });
+    smo.observe(document.body, { childList: true });
+  }
+  function wrapRpmHelp() {
+    var orig = window.openRpmHelp;
+    if (typeof orig !== 'function' || orig.__tidyWrapped) return;
+    var w = function () {
+      try {
+        if (settingsArmedAt && (Date.now() - settingsArmedAt) < 1600 && tidyCurrent() === 'rpm') {
+          settingsArmedAt = 0;
+          pushSettingsOrigin();
+        }
+      } catch (e) {}
+      return orig.apply(this, arguments);
+    };
+    w.__tidyWrapped = true;
+    window.openRpmHelp = w;
+  }
 
   /* drawer / home navigation clears the origin stack */
   document.addEventListener('click', function (e) {
@@ -60198,6 +60259,14 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     var ctx = stack.pop();
     hideBar();
     if (!ctx) return;
+    if (ctx.from === 'settings') {
+      /* returning from the RPM help: close the help modal first so it
+         does not linger behind the reopened settings overlay */
+      var hm = document.getElementById('helpModalBackdrop');
+      if (hm) hm.style.display = 'none';
+      tidyGo('settings');
+      return;
+    }
     if (ctx.from === 'calendar' && ctx.calDate) {
       tidyGo('calendar');
       var d = ctx.calDate;
@@ -60346,6 +60415,133 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
   window.__tidyTick = tidyTick;
 })();
 
+</script>
+<script>
+/* ===== tidy5: course card -> that course's runs (user decision, 2026-12-14) =====
+   Adds ONE entrance to each saved-course card: このコースの走行記録.
+   It opens the runs list filtered to that course only. The course
+   view stays a view inside the runs module; nothing about the
+   entity changes. The filter follows the existing rnLocFilter138
+   style (a banner naming the active filter with a 解除 button),
+   and the trip is recorded on tidy1's origin stack so the return
+   bar brings the user back to the course screen. */
+(function () {
+  'use strict';
+
+  /* ---------- course filter for the runs list ---------- */
+  window.rnCourseFilterTidy = null;
+  window.rnCourseBannerHtmlTidy = function () {
+    if (!window.rnCourseFilterTidy) return '';
+    return '<div class="rn-unitfilter"><span>コース「' + rnEsc(window.rnCourseFilterTidy.name || '') + '」の走行記録を表示中</span><button type="button" onclick="rnClearCourseFilterTidy()">解除</button></div>';
+  };
+  window.rnClearCourseFilterTidy = function () {
+    window.rnCourseFilterTidy = null;
+    if (typeof renderRuns === 'function') renderRuns();
+  };
+
+  /* apply the filter by narrowing rnSwHistory only for the duration
+     of a renderRuns() call, then add the banner (and a course-specific
+     empty message) to what the original renderer produced */
+  if (typeof window.renderRuns === 'function' && !window.renderRuns.__tidyCourse) {
+    var origRenderRunsTidy = window.renderRuns;
+    var wrappedRenderRunsTidy = function () {
+      if (!window.rnCourseFilterTidy) return origRenderRunsTidy.apply(this, arguments);
+      var cid = window.rnCourseFilterTidy.id;
+      var origHist = window.rnSwHistory;
+      window.rnSwHistory = function () {
+        return origHist.apply(this, arguments).filter(function (r) { return String((r && r.courseId) || '') === String(cid); });
+      };
+      var r;
+      try { r = origRenderRunsTidy.apply(this, arguments); }
+      finally { window.rnSwHistory = origHist; }
+      try {
+        var box = document.getElementById('rnList');
+        if (box) {
+          if (!box.querySelector('.rn-coursefilter-tidy')) {
+            var holder = document.createElement('div');
+            holder.innerHTML = window.rnCourseBannerHtmlTidy();
+            var banner = holder.firstChild;
+            if (banner) { banner.classList.add('rn-coursefilter-tidy'); box.insertBefore(banner, box.firstChild); }
+          }
+          var cards = box.querySelectorAll('.rn-card, .rn-daybody, .rn-dayhead');
+          var empty = box.querySelector('.rn-empty');
+          if (empty && !cards.length) empty.innerHTML = 'このコースの走行記録はまだありません。';
+        }
+      } catch (e) {}
+      return r;
+    };
+    wrappedRenderRunsTidy.__tidyCourse = true;
+    window.renderRuns = wrappedRenderRunsTidy;
+  }
+
+  /* ---------- origin recording (mirrors the header strip's) ---------- */
+  function curModTidy() {
+    var cl = document.body.classList;
+    if (cl.contains('vl-open')) return 'vlap';
+    var mods = ['rpm', 'sw', 'ledger', 'runs', 'analysis', 'calendar', 'photos', 'map', 'machine', 'tire'];
+    for (var i = 0; i < mods.length; i++) if (cl.contains('shell-at-' + mods[i])) {
+      if (mods[i] === 'runs') {
+        var cv = document.getElementById('rnCourseView');
+        if (cv && cv.style.display !== 'none' && cv.getClientRects().length) return 'course';
+        var ch = document.getElementById('csHome281');
+        if (ch && ch.style.display !== 'none' && ch.getClientRects().length) return 'course';
+      }
+      return mods[i];
+    }
+    return '';
+  }
+  function pushOriginTidy(to) {
+    var from = curModTidy();
+    if (!from || from === to) return;
+    var stack = window.__tidyStack;
+    if (!Array.isArray(stack)) return;
+    var ctx = { from: from, to: to, calDate: null };
+    var top = stack[stack.length - 1];
+    if (top && top.from === ctx.from && top.to === ctx.to && top.calDate === ctx.calDate) return;
+    stack.push(ctx);
+    if (stack.length > 6) stack.shift();
+  }
+
+  window.csGoRunsTidy = function (cid) {
+    if (!cid) return;
+    var c = (typeof csCourseById === 'function') ? csCourseById(cid) : null;
+    window.rnCourseFilterTidy = { id: cid, name: c ? (c.name || '') : '' };
+    pushOriginTidy('runs');
+    if (typeof shellGoRuns === 'function') shellGoRuns();
+    else if (typeof shellGo === 'function') shellGo('runs');
+    if (typeof renderRuns === 'function') renderRuns();
+  };
+
+  /* ---------- the card button, decorated like csCardDecorate138 ---------- */
+  function csCardDecorateTidy() {
+    document.querySelectorAll('.cs-card').forEach(function (card) {
+      var row = card.querySelector('.cs-btnrow'); if (!row || row.querySelector('.cs-runs-tidy')) return;
+      var cid = card.getAttribute('data-cid') || '';
+      if (!cid) { var eb = row.querySelector('button'); var m = eb && /csEditCourse\('([^']+)'\)/.exec(eb.getAttribute('onclick') || ''); if (m) cid = m[1]; }
+      if (!cid) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cs-btn cs-runs-tidy'; b.textContent = 'このコースの走行記録';
+      b.setAttribute('data-cid', cid);
+      b.addEventListener('click', function () { window.csGoRunsTidy(cid); });
+      var measure = row.querySelector('.cs-measure138');
+      if (measure && measure.nextSibling) row.insertBefore(b, measure.nextSibling);
+      else if (measure) row.appendChild(b);
+      else row.insertBefore(b, row.firstChild);
+    });
+  }
+  if (typeof window.renderCourses === 'function' && !window.renderCourses.__tidyCourse) {
+    var origRenderCoursesTidy = window.renderCourses;
+    var wrappedRenderCoursesTidy = function () {
+      var r = origRenderCoursesTidy.apply(this, arguments);
+      try { csCardDecorateTidy(); } catch (e) {}
+      return r;
+    };
+    wrappedRenderCoursesTidy.__tidyCourse = true;
+    window.renderCourses = wrappedRenderCoursesTidy;
+  }
+  /* cards may already be on screen if this block loads after a render */
+  try { csCardDecorateTidy(); } catch (e) {}
+})();
 </script>
 <script>
 /* ===== tidy1 header connection icons — fixed strip + hint (2026-12-14) =====
