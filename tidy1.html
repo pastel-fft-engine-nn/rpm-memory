@@ -60377,6 +60377,15 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
      single-line rules, plus a MutationObserver that re-inserts it
      in the same frame if a panel re-render ever wipes it.
    - Settings gets no icons: it is an overlay, not a module screen.
+   - Round 3 (user review 2, 2026-12-14): the strip now sits flush
+     at the safe-area top (top offset 0, was +4px) so its bottom
+     edge lines up with the shell module button's bottom edge, the
+     reserved band shrinks 48px -> 46px, and the stopwatch panel's
+     top padding drops from 3vh to safe-area + 6px so that screen
+     starts higher too. The strip still ends 110px short of the
+     right edge, so it can never cover the app title (left, on the
+     RPM screen, which carries no strip at all) or any module
+     title — titles live below the reserved band on strip screens.
    - First time only, a small hint bubble explains the icons; it is
      dismissed by its close button, by tapping it, or after 6
      seconds, and a localStorage flag keeps it from ever reappearing
@@ -60494,7 +60503,7 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
   var css = document.createElement('style');
   css.id = 'tidyHdrCss';
   css.textContent =
-    '#tidyHdrStrip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:10px;right:110px;height:44px;display:none;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:9000;pointer-events:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
+    '#tidyHdrStrip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 0px);left:10px;right:110px;height:44px;display:none;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:9000;pointer-events:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
     '#tidyHdrStrip::-webkit-scrollbar{display:none}' +
     STRIP_MODS.map(function (s) {
       return 'body.shell-at-' + s + ' > #tidyHdrStrip:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn){display:flex!important}';
@@ -60502,7 +60511,13 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     '#tidyHdrStrip .hdr-icn{pointer-events:auto}' +
     /* the strip band is reserved from the start on the fixed module
        wraps (their content used to start at the very top) */
-    '#shellLedgerWrap,#shellRunsWrap,#shellAnalysisWrap,#shellMachineWrap150,#shellTireWrap214{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 48px)}' +
+    '#shellLedgerWrap,#shellRunsWrap,#shellAnalysisWrap,#shellMachineWrap150,#shellTireWrap214{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 46px)}' +
+    /* stopwatch panel: start higher (round 3) — the panel's own
+       3vh top padding left a dead band above the in-panel strip;
+       the in-panel strip also keeps 110px clear on the right so it
+       can never run under the shell's top-right buttons */
+    '.stopwatch-panel{padding-top:calc(env(safe-area-inset-top,0px) + 6px)!important}' +
+    '.tidy-hdr-inline{padding-right:110px;box-sizing:border-box}' +
     /* video lap's original stopwatch header icon: hidden per the
        2026-12-14 decision (!important beats proto165's inline
        display:flex restyle on every vlOpen) */
@@ -60512,7 +60527,7 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     '.tidy-hdr-inline::-webkit-scrollbar{display:none}' +
     /* first-run hint bubble: below the strip band, left side only, so
        it never covers an icon or a shell button */
-    '#tidyHdrHint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:12px;max-width:302px;z-index:9001;background:rgba(24,24,28,.97);border:1.5px solid #ff7a00;border-radius:12px;padding:10px 34px 10px 12px;color:#f2f2f4;font-size:13px;line-height:1.65;box-shadow:0 8px 24px rgba(0,0,0,.45);display:none;box-sizing:border-box}' +
+    '#tidyHdrHint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);left:12px;max-width:302px;z-index:9001;background:rgba(24,24,28,.97);border:1.5px solid #ff7a00;border-radius:12px;padding:10px 34px 10px 12px;color:#f2f2f4;font-size:13px;line-height:1.65;box-shadow:0 8px 24px rgba(0,0,0,.45);display:none;box-sizing:border-box}' +
     '#tidyHdrHint .th-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:999px;background:#26272c;border:1px solid #3a3b41;color:#c9c9cf;font-size:14px;cursor:pointer;line-height:1;padding:0}' +
     STRIP_MODS.concat(['sw']).map(function (s) {
       return 'body.shell-at-' + s + ' > #tidyHdrHint.on:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn){display:block!important}';
@@ -60648,6 +60663,116 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
   window.__hdrTick = hdrTick;
   window.__hdrLinks = LINKS;
   window.__hdrStripMod = function () { return stripMod; };
+})();
+</script>
+
+<style id="tidy4Style">
+/* ===== tidy round 4 (device review additions, 2026-12-14) =====
+   Add 2: the EN / bell / share buttons scroll with the page like
+   Easy/Standard. In the base build, block86's 700ms interval keeps
+   re-translating #shareBtn so it stays glued to the fixed module
+   button row while the page scrolls (the bell and the EN button copy
+   the transform through MutationObservers) -- that re-pinning every
+   700ms is the laggy follow the user reported. Pinning the transform
+   off lets all three sit in the brand bar and scroll naturally.
+   Their natural spots (measured) do not overlap the pill or the
+   module button. */
+#shareBtn, #shellNoticeBtn151, #shellLangBtn171 { transform: none !important; }
+/* Add 1: the motor-ledger explanation box leaves the body; its full
+   text moves into the round ? button beside the guide button. */
+#lgNote59 { display: none !important; }
+/* the ? button takes room at the strip's right end on the ledger */
+body.shell-at-ledger > #tidyHdrStrip { right: 148px; }
+#tidyLedgerQ { position: fixed; z-index: 9998; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(28,28,34,.88); color: #fff; font-size: 17px; font-weight: 700; display: none; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+#tidyLedgerQ.on { display: flex; }
+/* the base build hides every non-whitelisted body child on module
+   screens (body.shell-at-ledger > :not(...) display:none !important);
+   the header strip beats it with an equally specific rule, and the
+   ? button and its panel need the same treatment. */
+body.shell-at-ledger > #tidyLedgerQ.on:not(#shellLedgerWrap):not(#shellHomeBtn):not(#shellModBtn) { display: flex !important; }
+body.shell-at-ledger > #tidyLedgerQPop.on:not(#shellLedgerWrap):not(#shellHomeBtn):not(#shellModBtn) { display: block !important; }
+#tidyLedgerQPop { position: fixed; z-index: 9999; right: 12px; width: min(330px, calc(100vw - 24px)); box-sizing: border-box; background: rgba(22,22,27,.97); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; color: #f2f2f2; padding: 13px 15px; font-size: 14px; line-height: 1.7; display: none; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+#tidyLedgerQPop.on { display: block; }
+#tidyLedgerQPop .tq-close { float: right; margin: -4px -6px 4px 10px; width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: none; color: #fff; font-size: 14px; cursor: pointer; }
+/* Add 3a: photos landing shake. proto270's quad sync hides the two
+   add bars (their buttons live in the quad row; the bars remain as
+   hidden holders), but proto268's sync keeps re-showing the emptied
+   video bar (display:'') on its own timers, and proto270 hides it
+   again on its own -- the alternation shoves everything below the
+   bar up and down after landing. The bars' intended end state is
+   hidden; pin it (portrait only, so the landscape rail CSS that
+   targets #phAdd59 keeps whatever behaviour it has in the base). */
+@media (orientation: portrait) {
+  #shellPhotosWrap45 > #vlAddVid268, #shellPhotosWrap45 > #phAdd59 { display: none !important; }
+}
+/* Add 3b: strip-to-header distance unified to the runs screen's
+   measured value (first content element top = strip bottom 44 + 2).
+   Ledger / runs / analysis / machine / tire already sit at 46; the
+   photos wrap was the outlier at 48. */
+#shellPhotosWrap45 { padding-top: calc(env(safe-area-inset-top, 0px) + 46px) !important; }
+</style>
+<script>
+/* ===== tidy round 4: ledger ? button beside the guide button =====
+   The guide button is #helpPill86 (the book-icon button at the top
+   right, positioned by block86 from the module button's rect). The
+   round ? mirrors its round shape and follows it: shown only on the
+   motor-ledger top screen while the guide button itself is shown,
+   8px to its left, same top. Tapping it toggles a panel carrying the
+   FULL ledger explanation text (the sentence that used to sit in a
+   box at the top of the ledger body, #lgNote59, hidden above). */
+(function () {
+  'use strict';
+  var NOTE_JA = 'モーターの種類ごとに登録できます。履歴から出てきたモーターも、種類を選んで個体を登録できます。';
+  var NOTE_EN = 'Register units by motor type. Motors that show up from your history can also be registered as units once you pick their type.';
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.id = 'tidyLedgerQ'; btn.textContent = '?';
+  btn.setAttribute('aria-label', 'モーター台帳の説明');
+  document.body.appendChild(btn);
+  var pop = document.createElement('div');
+  pop.id = 'tidyLedgerQPop';
+  pop.innerHTML = '<button type="button" class="tq-close" aria-label="閉じる">×</button><span class="tq-text"></span>';
+  document.body.appendChild(pop);
+  function isEn() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  btn.addEventListener('click', function () {
+    if (pop.classList.contains('on')) { pop.classList.remove('on'); return; }
+    pop.querySelector('.tq-text').textContent = isEn() ? NOTE_EN : NOTE_JA;
+    pop.classList.add('on');
+  });
+  pop.querySelector('.tq-close').addEventListener('click', function () { pop.classList.remove('on'); });
+  document.addEventListener('click', function (e) {
+    if (!pop.classList.contains('on')) return;
+    if (e.target === btn || pop.contains(e.target)) return;
+    pop.classList.remove('on');
+  }, true);
+  function modalOpen() {
+    if (document.getElementById('shellOverlay29') || document.getElementById('shellOverlay27')) return true;
+    var backs = document.querySelectorAll('.modal-backdrop, .modal-backdrop-base');
+    for (var i = 0; i < backs.length; i++) {
+      var r = backs[i].getBoundingClientRect();
+      if (r.height > 0 && window.getComputedStyle(backs[i]).display !== 'none') return true;
+    }
+    return false;
+  }
+  function sync() {
+    var pill = document.getElementById('helpPill86');
+    var show = false, pr = null;
+    if (document.body.classList.contains('shell-at-ledger') && pill && pill.classList.contains('on86') && !modalOpen()) {
+      pr = pill.getBoundingClientRect();
+      if (pr.width > 0) show = true;
+    }
+    if (show && pr) {
+      btn.style.top = pr.top + 'px';
+      btn.style.right = (window.innerWidth - pr.left + 8) + 'px';
+      pop.style.top = (pr.bottom + 8) + 'px';
+      btn.classList.add('on');
+    } else {
+      btn.classList.remove('on');
+      pop.classList.remove('on');
+    }
+  }
+  setInterval(sync, 300);
+  sync();
+  window.__tidyLedgerQ = { btn: btn, pop: pop, sync: sync };
 })();
 </script>
 
@@ -65323,14 +65448,19 @@ try {
    行と同じく独立した箱として見えるよう、白背景に計測開始と同色の
    オレンジ #ff973d（.primary-btn.blue の background: var(--ice)）の
    2px 枠を付ける。角の扱いは .secondary-btn のテーマ規則に任せる
-   （シャープ=四角 / 丸み=12px）。 */
+   （シャープ=四角 / 丸み=12px）。
+   v3 (2026-12-14 実機フィードバック第2ラウンド): 白背景の固定を
+   やめ、塗りと文字色はテーマ側の .secondary-btn.gray 規則に任せる。
+   ロック/保存ボタンと全く同じクラス構成なので、塗りは全テーマ・
+   ダークモード時もロック/保存と一致する。枠のオレンジ 2px と
+   高さ46px（.secondary-btn の共有規則）はそのまま。 */
 (function () {
   'use strict';
   var css = [
     '.mag3-row { display: none; }',
     'body.theme-sharp .g76.mag3 > .mag3-row, body.theme-classic .g76.mag3 > .mag3-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 8px; box-sizing: border-box; }',
     'body.theme-sharp .g76.mag3 > .g76-bar, body.theme-classic .g76.mag3 > .g76-bar { display: none; }',
-    '.mag3-row .mag3-btn { width: 100%; white-space: nowrap; overflow: hidden; background: #ffffff !important; color: #161616 !important; border: 2px solid #ff973d !important; }'
+    '.mag3-row .mag3-btn { width: 100%; white-space: nowrap; overflow: hidden; border: 2px solid #ff973d !important; }'
   ].join('\n');
   var st = document.createElement('style');
   st.id = 'mag3Css';
@@ -65389,6 +65519,179 @@ try {
     if (document.querySelector('.g76') || tries301 > 30) clearInterval(iv301);
   }, 400);
   decorate301();
+})();
+</script>
+<script>
+/* ===== tidy3 (2026-12-14, user device review round 2) =====
+   Three changes, all inside this block plus two small CSS edits
+   elsewhere (header strip position in the tidyHdr block, mag3
+   fill in the mag301 block):
+
+   1. Map default view: the first time the map module opens, the
+      Leaflet view is fitted to the whole of Japan — bounds
+      south 23.9 / west 122.8 to north 45.7 / east 146.0, which
+      covers Hokkaido's north cape (45.52) down to Hateruma,
+      Okinawa (24.05), Yonaguni in the west (122.95) and Nosappu
+      in the east (145.82), with a small margin. The base build
+      has no reset/default-view control for the map (checked:
+      only fly-to-pin and layer toggles), so the fit is applied
+      on first open only; after that the user's own zoom and pan
+      are never fought — later opens keep whatever the base
+      build does. window.__tidyMapFit exposes { fitted, bounds }
+      for the probe.
+
+   2. Module top titles: the machine ledger (.ml-title) and the
+      tire ledger (.tl214-title) were the only module top screens
+      still showing a name heading. Both are hidden here, so no
+      module top screen shows a name. Their list screens keep
+      everything else (the add button follows the heading).
+
+   3. Fade name (the user's proposal, trialled here): whenever a
+      module is freshly opened — drawer, bottom tab, side tab or
+      header icon all funnel into a body shell-at-* change — the
+      module's name appears big and faint in the centre of the
+      screen and fades away, mirroring the RPM screen's
+      Easy/Standard mode OSD (#modeOsd232: 1.45s animation, class
+      cleared at 1650ms, pointer-events:none, auto-fit font) with
+      a somewhat higher peak opacity: .38 here vs .22 there.
+      Scope limits, by design:
+      - Only module CHANGES show it (re-tapping the current
+        module in the drawer does not re-flash).
+      - The tidy return flow does NOT show it: a click on
+        #tidyReturnBtn suppresses the next landing's flash, so
+        going back and forth never strobes. Closing the video
+        lap back to the stopwatch is a return too and is skipped.
+      - The very first landing is skipped when it is the RPM
+        screen, because the mode OSD already announces Easy /
+        Standard there at startup; a first landing on any other
+        module does show its name.
+      window.__tidyModOsd exposes { el, count, last, show }. */
+(function () {
+  'use strict';
+
+  var css = [
+    '#shellMachineWrap150 .ml-title{display:none!important}',
+    '#shellTireWrap214 .tl214-title{display:none!important}',
+    '#tidyModOsd{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:99998;margin:0;padding:0;text-align:center;font-weight:900;letter-spacing:.03em;line-height:1;color:#ff7a00;opacity:0;pointer-events:none;white-space:nowrap}',
+    '#tidyModOsd.showT3{animation:tidyModOsdFade 1.45s ease-out forwards}',
+    '@keyframes tidyModOsdFade{0%{opacity:0}14%{opacity:.38}52%{opacity:.38}100%{opacity:0}}'
+  ].join('\n');
+  var st = document.createElement('style');
+  st.id = 'tidy3Css';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  /* ---------- 1. map: fit the whole of Japan on first open ---------- */
+  var JAPAN_BOUNDS = [[23.9, 122.8], [45.7, 146.0]];
+  var mapFit = { fitted: false, bounds: JAPAN_BOUNDS };
+  window.__tidyMapFit = mapFit;
+  function tryFitMap() {
+    if (mapFit.fitted) return;
+    var m = window.__mapInst60;
+    if (!m || typeof m.fitBounds !== 'function') return;
+    try {
+      m.invalidateSize();
+      m.fitBounds(JAPAN_BOUNDS, { padding: [6, 6] });
+      mapFit.fitted = true;
+    } catch (e) {}
+  }
+  if (typeof window.shellGoMap60 === 'function') {
+    var origGoMap = window.shellGoMap60;
+    window.shellGoMap60 = function () {
+      var r = origGoMap.apply(this, arguments);
+      if (!mapFit.fitted) {
+        var tries = 0;
+        var iv = setInterval(function () {
+          tries++;
+          tryFitMap();
+          if (mapFit.fitted || tries > 12) clearInterval(iv);
+        }, 200);
+      }
+      return r;
+    };
+  }
+
+  /* ---------- 3. fade name ---------- */
+  var NAME = { rpm: 'RPM', calendar: 'カレンダー', ledger: 'モーター台帳', machine: 'マシン台帳', tire: 'タイヤ台帳', runs: '走行記録', course: 'コース作成', sw: 'ストップウォッチ', vlap: '動画ラップタイマー', photos: '写真', map: '地図', analysis: '解析' };
+  var osd = document.createElement('div');
+  osd.id = 'tidyModOsd';
+  osd.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(osd);
+  var api = { el: osd, count: 0, last: null, show: null };
+  function fitOsd() {
+    var w = window.innerWidth || document.documentElement.clientWidth || 390;
+    osd.style.fontSize = '100px';
+    var sw = osd.scrollWidth;
+    if (sw > 0) osd.style.fontSize = Math.max(30, Math.min(170, Math.floor(100 * w * 0.94 / sw))) + 'px';
+  }
+  var osdTimer = 0;
+  function showOsd(name) {
+    osd.textContent = name;
+    fitOsd();
+    api.count++;
+    api.last = name;
+    osd.classList.remove('showT3');
+    void osd.offsetWidth;
+    osd.classList.add('showT3');
+    if (osdTimer) clearTimeout(osdTimer);
+    osdTimer = setTimeout(function () { osd.classList.remove('showT3'); }, 1650);
+  }
+  api.show = showOsd;
+  window.__tidyModOsd = api;
+
+  function curMod() {
+    var cl = document.body.classList;
+    if (cl.contains('vl-open')) return 'vlap';
+    var mods = ['rpm', 'sw', 'ledger', 'runs', 'analysis', 'calendar', 'photos', 'map', 'machine', 'tire'];
+    for (var i = 0; i < mods.length; i++) if (cl.contains('shell-at-' + mods[i])) {
+      if (mods[i] === 'runs') {
+        var cv = document.getElementById('rnCourseView');
+        if (cv && cv.style.display !== 'none' && cv.getClientRects().length) return 'course';
+        var ch = document.getElementById('csHome281');
+        if (ch && ch.style.display !== 'none' && ch.getClientRects().length) return 'course';
+      }
+      return mods[i];
+    }
+    return '';
+  }
+
+  var lastMod = null;
+  var firstSeen = true;
+  var suppressUntil = 0;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#tidyReturnBtn')) suppressUntil = Date.now() + 1600;
+  }, true);
+
+  function tick() {
+    var mod = curMod();
+    if (!mod) return;
+    if (lastMod === null) {
+      lastMod = mod;
+      if (firstSeen) {
+        firstSeen = false;
+        if (mod !== 'rpm') showOsd(NAME[mod]);
+      }
+      return;
+    }
+    if (mod === lastMod) return;
+    var prev = lastMod;
+    lastMod = mod;
+    if (Date.now() < suppressUntil) { suppressUntil = 0; return; }
+    if (prev === 'vlap' && mod === 'sw') return; /* video-lap close = a return */
+    var modeOsd = document.getElementById('modeOsd232');
+    if (modeOsd && modeOsd.classList.contains('show232')) {
+      var target = mod;
+      setTimeout(function () { if (curMod() === target) showOsd(NAME[target]); }, 900);
+      return;
+    }
+    showOsd(NAME[mod]);
+  }
+  try {
+    new MutationObserver(tick).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+  setInterval(tick, 300);
+  tick();
 })();
 </script>
 </html>
