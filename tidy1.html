@@ -2417,11 +2417,6 @@ body:not(.dark-mode) .cal-none39 { color: #6a6e75; }
 #tidyReturnBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 118px);z-index:1200;display:flex;gap:6px;align-items:center;background:rgba(20,20,22,.94);border:1.5px solid #ff7a00;border-radius:999px;padding:5px 6px 5px 12px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:92vw}
 #tidyReturnBtn{background:none;border:none;color:#ffab4d;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;padding:4px 2px}
 #tidyReturnX{background:#26272c;border:1px solid #3a3b41;color:#c9c9cf;border-radius:999px;width:26px;height:26px;font-size:14px;cursor:pointer;flex:none}
-.tidy-linkbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;margin:0 0 8px;background:rgba(255,122,0,.08);border:1px solid rgba(255,122,0,.45);border-radius:10px}
-.tidy-linkbar-lab{font-size:11.5px;font-weight:800;color:#ff7a00}
-.tidy-linkbar button{background:#26272c;color:#f2f2f4;border:1px solid #ff7a00;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
-.tidy-note{font-size:12px;color:#ffab4d;padding:6px 4px 2px;font-weight:700}
-.tidy-dr-sub{display:block;font-size:10.5px;font-weight:400;color:#a7a7ae;margin-left:34px}
 .tidy-dr-group{font-size:11px;font-weight:800;color:#ff7a00;padding:10px 14px 2px;letter-spacing:.06em}
 </style>
 
@@ -60231,58 +60226,7 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     bar.style.setProperty('display', 'flex', 'important');
   }
 
-  /* ---------- per-screen link bars (isolated modules + axis shortcuts) ---------- */
-  var BARS = [
-    { wrap: 'shellTireWrap214', links: [['machine', 'マシン台帳で見る'], ['ledger', 'モーター台帳で見る'], ['calendar', 'カレンダーで見る']] },
-    { wrap: 'shellMachineWrap150', links: [['ledger', 'モーター台帳で見る'], ['tire', 'タイヤ台帳で見る'], ['calendar', 'カレンダーで見る']] },
-    { wrap: 'shellAnalysisWrap', links: [['ledger', 'モーター台帳で見る'], ['calendar', 'カレンダーで見る']] },
-    { wrap: 'shellRunsWrap', links: [['map', '地図で見る'], ['sw', 'ストップウォッチで見る'], ['calendar', 'カレンダーで見る']] },
-    { wrap: 'shellCalendarWrap', links: [['map', '地図で見る'], ['rpm', 'RPMで見る']] },
-    { wrap: 'shellLedgerWrap', links: [['machine', 'マシン台帳で見る'], ['calendar', 'カレンダーで見る']] }
-  ];
-  function injectBars() {
-    BARS.forEach(function (b, bi) {
-      var wrap = document.getElementById(b.wrap);
-      if (!wrap) return;
-      var id = 'tidyBar' + bi;
-      if (document.getElementById(id)) return;
-      var div = document.createElement('div');
-      div.className = 'tidy-linkbar';
-      div.id = id;
-      div.innerHTML = '<span class="tidy-linkbar-lab">つながり</span>' + b.links.map(function (l) {
-        return '<button type="button" data-tidygo="' + l[0] + '">' + l[1] + '</button>';
-      }).join('');
-      wrap.insertBefore(div, wrap.firstChild);
-    });
-  }
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (t && t.getAttribute && t.getAttribute('data-tidygo')) {
-      stack.length = 0; hideBar();
-      tidyGo(t.getAttribute('data-tidygo'));
-    }
-  });
-
-  /* ---------- course view positioning note (inside runs) ---------- */
-  function courseNote() {
-    var cv = document.getElementById('rnCourseView');
-    if (!cv || document.getElementById('tidyCourseNote')) return;
-    var d = document.createElement('div');
-    d.className = 'tidy-note';
-    d.id = 'tidyCourseNote';
-    d.textContent = 'コース作成は走行記録の一部です';
-    cv.insertBefore(d, cv.firstChild);
-  }
-  /* video lap positioning note (child of stopwatch) */
-  function vlapNote() {
-    var sub = document.querySelector('#shellVlapWrap .vl-sub');
-    if (!sub || sub.getAttribute('data-tidy-note')) return;
-    sub.setAttribute('data-tidy-note', '1');
-    sub.textContent = (sub.textContent || '') + ' ストップウォッチの一部です。';
-  }
-
-  /* ---------- drawer: positioning captions + two-axis grouping ---------- */
-  var SUB = { course: '走行記録の一部', vlap: 'ストップウォッチの一部', settings: '画面ではなく重ね表示' };
+  /* ---------- drawer: two-axis grouping (captions removed 2026-12-14) ---------- */
   var GROUP = { rpm: 'RPMの軸', ledger: 'RPMの軸', machine: 'RPMの軸', tire: 'RPMの軸', analysis: 'RPMの軸', calendar: 'カレンダーの軸', runs: 'カレンダーの軸', photos: 'カレンダーの軸', map: 'カレンダーの軸', sw: '計測', vlap: '計測', course: '計測', settings: 'その他' };
   var drawerSig = '';
   function enhanceDrawer() {
@@ -60290,38 +60234,70 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     if (!list) return;
     var rows = list.querySelectorAll('[data-dr113]');
     if (!rows.length) return;
-    rows.forEach(function (r) {
-      var k = r.getAttribute('data-dr113');
-      if (SUB[k] && !r.querySelector('.tidy-dr-sub')) {
-        var s = document.createElement('span');
-        s.className = 'tidy-dr-sub';
-        s.textContent = SUB[k];
-        r.appendChild(s);
-      }
-    });
     var RANK = { 'RPMの軸': 0, 'カレンダーの軸': 1, '計測': 2, 'その他': 3 };
-    var sig = Array.prototype.map.call(rows, function (r) { return r.getAttribute('data-dr113'); }).join('|');
-    if (sig === drawerSig) return;
-    drawerSig = sig;
-    Array.prototype.slice.call(list.querySelectorAll('.tidy-dr-group')).forEach(function (g) { g.remove(); });
     var sorted = Array.prototype.slice.call(rows).map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) {
       var ga = RANK[GROUP[a.r.getAttribute('data-dr113')] || 'その他'] || 0;
       var gb = RANK[GROUP[b.r.getAttribute('data-dr113')] || 'その他'] || 0;
       return (ga - gb) || (a.i - b.i);
     });
+    /* desired child sequence: group heading + its rows, in group order;
+       foreign children (proto256's tab-switch wrap etc.) stay last */
+    var desired = [];
     var last = null;
     sorted.forEach(function (o) {
-      var g = GROUP[o.r.getAttribute('data-dr113')];
-      if (g && g !== last) {
+      var g = GROUP[o.r.getAttribute('data-dr113')] || 'その他';
+      if (g !== last) { desired.push('H:' + g); last = g; }
+      desired.push('R:' + o.r.getAttribute('data-dr113'));
+    });
+    var sig = desired.join('|');
+    if (sig === drawerSig) {
+      /* already enhanced and stable: verify DOM matches, else fall through */
+      var cur = [];
+      Array.prototype.forEach.call(list.children, function (c) {
+        if (c.classList && c.classList.contains('tidy-dr-group')) cur.push('H:' + c.textContent);
+        else if (c.getAttribute && c.getAttribute('data-dr113')) cur.push('R:' + c.getAttribute('data-dr113'));
+      });
+      if (cur.join('|') === sig) return;
+    }
+    drawerSig = sig;
+    Array.prototype.slice.call(list.querySelectorAll('.tidy-dr-group')).forEach(function (g) { g.remove(); });
+    var lastG = null;
+    sorted.forEach(function (o) {
+      var g = GROUP[o.r.getAttribute('data-dr113')] || 'その他';
+      if (g !== lastG) {
         var h = document.createElement('div');
         h.className = 'tidy-dr-group';
         h.textContent = g;
         list.appendChild(h);
       }
-      last = g;
+      lastG = g;
       list.appendChild(o.r);
     });
+    /* keep foreign children (the tab-switch button wrap) at the very end,
+       where proto256 expects them */
+    var sw256 = document.getElementById('navDrawerSwWrap256');
+    if (sw256 && sw256.parentNode === list) list.appendChild(sw256);
   }
+  /* run the enhancement synchronously as part of opening, so the drawer
+     list is already in its final shape before the slide-in animation
+     starts (the 700ms tick remains only as an idempotent backstop) */
+  if (typeof window.shellOpenDrawer113 === 'function' && !window.shellOpenDrawer113.__tidyWrapped) {
+    var prevOpen = window.shellOpenDrawer113;
+    var wo = function () { var r = prevOpen.apply(this, arguments); try { enhanceDrawer(); } catch (e) {} return r; };
+    wo.__tidyWrapped = true;
+    window.shellOpenDrawer113 = wo;
+  }
+  /* the module button calls drOpen() directly (not via the window
+     wrapper), so hook its tap in the capture phase: the rAF callback
+     runs after drBuild but before the slide-in transition progresses */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#shellModBtn') || t.closest('#shellHomeBtn')) {
+      requestAnimationFrame(function () { try { enhanceDrawer(); } catch (err) {} });
+      setTimeout(function () { try { enhanceDrawer(); } catch (err) {} }, 40);
+    }
+  }, true);
 
   /* ---------- button name unification + settings names ---------- */
   function renameBtn(el, txt) { if (el && el.textContent !== txt) el.textContent = txt; }
@@ -60361,9 +60337,6 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
 
   function tidyTick() {
     try { rewrap(); } catch (e) {}
-    try { injectBars(); } catch (e) {}
-    try { courseNote(); } catch (e) {}
-    try { vlapNote(); } catch (e) {}
     try { enhanceDrawer(); } catch (e) {}
     try { unifyNames(); } catch (e) {}
     try { updateBar(); } catch (e) {}
@@ -60375,22 +60348,39 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
 
 </script>
 <script>
-/* ===== tidy1 header connection icons (2026-12-13) =====
-   Generalises the video-lap header pattern (proto164/165: round
-   emoji-only buttons, sized to #shellModBtn, at the left of the
-   header) to every module screen. One icon per module that has a
-   DIRECT screen connection to the current module.
-   Connection sets = outgoing screen_edges in
-   correlation-diagram-2026-12-13/nodes-edges.json, plus tidy1's own
-   added link bars (tire/machine/analysis/runs/calendar/ledger), plus
-   the reverse of each of those edges, because tidy1's origin stack
-   (window.__tidyStack) makes the return trip a real path and every
-   icon tap below pushes its origin onto that same stack, so the
-   existing tidy return bar brings the user back. No second return
-   system is built here.
-   Settings gets no icons: it is an overlay, not a module screen, and
-   its only edge (help -> RPM help) is not a screen-to-screen link.
-   Common drawer/tab navigation is NOT shown as icons. */
+/* ===== tidy1 header connection icons — fixed strip + hint (2026-12-14) =====
+   Generalises the video-lap header pattern (round emoji-only buttons)
+   to every module screen. One icon per module that has a DIRECT
+   screen connection to the current module (connection sets =
+   outgoing screen_edges in correlation-diagram-2026-12-13/
+   nodes-edges.json, plus tidy1's own added links, plus the reverse
+   of each edge — tidy1's origin stack makes the return a real path).
+
+   Layout (user review fixes, 2026-12-14):
+   - The strip is ONE body-level element, position:fixed in the same
+     top band as the shell buttons, so module re-renders can never
+     wipe it and opening the drawer never touches it.
+   - Single line, fixed 44px height, horizontally scrollable when
+     icons overflow (calendar has 9); it never wraps to two rows.
+   - Its band is reserved on every module screen: fixed-position
+     module wraps get a constant top padding of the same height, so
+     content never gets pushed down when icons appear and does not
+     shift between modules with many vs few icons.
+   - right:110px keeps the strip clear of the shell's top-right
+     buttons (help pill at right:58, module button at right:12);
+     the container is pointer-events:none and only the icon buttons
+     take taps, so the strip can never make a header button
+     unpressable. z-index 9000 sits below the shell buttons (9999),
+     the bottom tab bar (9400) and the drawer (10001+).
+   - The stopwatch screen is a fixed full-screen panel, so its strip
+     lives inside the panel top with the same fixed-height,
+     single-line rules, plus a MutationObserver that re-inserts it
+     in the same frame if a panel re-render ever wipes it.
+   - Settings gets no icons: it is an overlay, not a module screen.
+   - First time only, a small hint bubble explains the icons; it is
+     dismissed by its close button, by tapping it, or after 6
+     seconds, and a localStorage flag keeps it from ever reappearing
+     on the same device. */
 (function () {
   'use strict';
   var ICON = { rpm: '📈', calendar: '📅', ledger: '📋', machine: '🏎️', tire: '🛞', runs: '🏁', course: '🧩', sw: '⏱️', vlap: '🎬', photos: '🖼️', map: '🗾', analysis: '📊' };
@@ -60409,23 +60399,29 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     map: ['calendar', 'runs'],
     analysis: ['ledger', 'calendar']
   };
-  /* anchors: the header area of each screen. Two exceptions —
-     sw: its screen is a fixed full-screen panel (.stopwatch-panel)
-     inside the wrap, so the cluster goes at the top of the panel;
-     course: its landing is the course home (#csHome281) and its list
-     is #rnCourseView, so the cluster goes in both. */
-  var ANCHOR = {
-    rpm: '.app-shell', sw: '.stopwatch-panel', ledger: '#shellLedgerWrap',
-    runs: '#rnRunsView', course: ['#csHome281', '#rnCourseView'], analysis: '#shellAnalysisWrap',
-    calendar: '#shellCalendarWrap', photos: '#shellPhotosWrap45', map: '#shellMapWrap',
-    machine: '#shellMachineWrap150', tire: '#shellTireWrap214'
-  };
   var BTN = 'margin:0;padding:0;flex:0 0 auto;border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;background:#26272c;color:#f2f2f4;border:1px solid #3a3b41;cursor:pointer;font-family:inherit;';
 
   function modSize() {
     var mb = document.getElementById('shellModBtn');
     if (mb && mb.offsetWidth) return [mb.offsetWidth, mb.offsetHeight];
     return [44, 44];
+  }
+  function sizeBtn(b) {
+    var s = modSize();
+    b.style.width = s[0] + 'px';
+    b.style.height = s[1] + 'px';
+  }
+  function makeBtn(dest) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hdr-icn';
+    b.setAttribute('data-hdrgo', dest);
+    b.setAttribute('aria-label', NAME[dest]);
+    b.title = NAME[dest];
+    b.textContent = ICON[dest];
+    b.style.cssText = BTN;
+    sizeBtn(b);
+    return b;
   }
   function curMod() {
     var cl = document.body.classList;
@@ -60472,39 +60468,69 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     if (typeof window.__tidyGo === 'function') window.__tidyGo(dest);
   }, true);
 
-  function sizeBtn(b) {
-    var s = modSize();
-    b.style.width = s[0] + 'px';
-    b.style.height = s[1] + 'px';
+  /* ---------- styles ---------- */
+  var STRIP_MODS = ['rpm', 'ledger', 'runs', 'analysis', 'calendar', 'photos', 'map', 'machine', 'tire'];
+  var css = document.createElement('style');
+  css.id = 'tidyHdrCss';
+  css.textContent =
+    '#tidyHdrStrip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:10px;right:110px;height:44px;display:none;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;z-index:9000;pointer-events:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
+    '#tidyHdrStrip::-webkit-scrollbar{display:none}' +
+    STRIP_MODS.map(function (s) {
+      return 'body.shell-at-' + s + ' > #tidyHdrStrip:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn){display:flex!important}';
+    }).join('') +
+    '#tidyHdrStrip .hdr-icn{pointer-events:auto}' +
+    /* the strip band is reserved from the start on the fixed module
+       wraps (their content used to start at the very top) */
+    '#shellLedgerWrap,#shellRunsWrap,#shellAnalysisWrap,#shellMachineWrap150,#shellTireWrap214{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 48px)}' +
+    '.app-shell{padding-top:48px}' +
+    /* stopwatch in-panel strip: same fixed height, single line */
+    '.tidy-hdr-inline{display:flex;gap:8px;margin:0 0 8px;flex-wrap:nowrap;align-items:center;height:44px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
+    '.tidy-hdr-inline::-webkit-scrollbar{display:none}' +
+    /* first-run hint bubble: below the strip band, left side only, so
+       it never covers an icon or a shell button */
+    '#tidyHdrHint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:12px;max-width:302px;z-index:9001;background:rgba(24,24,28,.97);border:1.5px solid #ff7a00;border-radius:12px;padding:10px 34px 10px 12px;color:#f2f2f4;font-size:13px;line-height:1.65;box-shadow:0 8px 24px rgba(0,0,0,.45);display:none;box-sizing:border-box}' +
+    '#tidyHdrHint .th-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:999px;background:#26272c;border:1px solid #3a3b41;color:#c9c9cf;font-size:14px;cursor:pointer;line-height:1;padding:0}' +
+    STRIP_MODS.concat(['sw']).map(function (s) {
+      return 'body.shell-at-' + s + ' > #tidyHdrHint.on:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn){display:block!important}';
+    }).join('');
+  document.head.appendChild(css);
+
+  /* ---------- the one body-level strip ---------- */
+  var strip = document.createElement('div');
+  strip.id = 'tidyHdrStrip';
+  document.body.appendChild(strip);
+  var stripMod = '__none__';
+  function buildStrip(key) {
+    strip.innerHTML = '';
+    (LINKS[key] || []).forEach(function (dest) { strip.appendChild(makeBtn(dest)); });
+    strip.scrollLeft = 0;
+    stripMod = key;
   }
-  function injectOne(key, sel, id) {
-    var host = document.querySelector(sel);
-    if (!host) return;
-    var row = document.getElementById(id);
+
+  /* ---------- stopwatch: strip inside the fixed panel ---------- */
+  function buildSwStrip() {
+    var panel = document.querySelector('.stopwatch-panel');
+    if (!panel) return;
+    var row = document.getElementById('hdrIcns-sw');
     if (row) { row.querySelectorAll('.hdr-icn').forEach(sizeBtn); return; }
     row = document.createElement('div');
-    row.className = 'hdr-icns';
-    row.id = id;
-    row.style.cssText = 'display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap;align-items:center;';
-    LINKS[key].forEach(function (dest) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'hdr-icn';
-      b.setAttribute('data-hdrgo', dest);
-      b.setAttribute('aria-label', NAME[dest]);
-      b.title = NAME[dest];
-      b.textContent = ICON[dest];
-      b.style.cssText = BTN;
-      sizeBtn(b);
-      row.appendChild(b);
-    });
-    host.insertBefore(row, host.firstChild);
+    row.className = 'tidy-hdr-inline';
+    row.id = 'hdrIcns-sw';
+    LINKS.sw.forEach(function (dest) { row.appendChild(makeBtn(dest)); });
+    panel.insertBefore(row, panel.firstChild);
   }
-  function inject(key) {
-    var a = ANCHOR[key];
-    if (Array.isArray(a)) a.forEach(function (sel, i) { injectOne(key, sel, 'hdrIcns-' + key + (i ? '-' + i : '')); });
-    else injectOne(key, a, 'hdrIcns-' + key);
+  var swObs = null;
+  function watchSwPanel() {
+    var panel = document.querySelector('.stopwatch-panel');
+    if (!panel || swObs) return;
+    try {
+      swObs = new MutationObserver(function () {
+        if (!document.getElementById('hdrIcns-sw')) buildSwStrip();
+      });
+      swObs.observe(panel, { childList: true });
+    } catch (e) {}
   }
+
   /* video lap: keep proto164/165's own row and buttons untouched; the
      data shows one direct connection it does not display — runs */
   function vlapRuns() {
@@ -60524,14 +60550,47 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     sizeBtn(b);
     row.appendChild(b);
   }
+
+  /* ---------- first-run hint bubble ---------- */
+  var HINT_KEY = 'tidy1HdrHintSeen';
+  function hintSeen() { try { return !!localStorage.getItem(HINT_KEY); } catch (e) { return true; } }
+  var hint = document.createElement('div');
+  hint.id = 'tidyHdrHint';
+  hint.innerHTML = '<div>ヘッダーのアイコンは、この画面とつながりが強いページです。</div>' +
+    '<div>アイコンの数は画面ごとに違います。つながりの強いページの数そのものです。</div>' +
+    '<div>アイコンを押すとそのページへ移り、戻るボタンで戻れます。</div>' +
+    '<button type="button" class="th-x" aria-label="close">×</button>';
+  document.body.appendChild(hint);
+  var hintArmed = false, hintTimer = null;
+  function hideHint() {
+    hint.classList.remove('on');
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+    try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+  }
+  hint.addEventListener('click', hideHint);
+  function hintTick(key) {
+    if (hintArmed || hintSeen()) return;
+    if (!key || key === 'vlap' || !LINKS[key] || !LINKS[key].length) return;
+    hintArmed = true;
+    setTimeout(function () {
+      if (hintSeen()) return;
+      hint.classList.add('on');
+      hintTimer = setTimeout(hideHint, 6000);
+    }, 600);
+  }
+
   function hdrTick() {
-    Object.keys(LINKS).forEach(function (k) { try { inject(k); } catch (e) {} });
+    var key = curMod();
+    if (key && key !== 'vlap' && key !== 'sw' && LINKS[key] && key !== stripMod) buildStrip(key);
+    if (key === 'sw') { try { buildSwStrip(); } catch (e) {} try { watchSwPanel(); } catch (e) {} }
     try { vlapRuns(); } catch (e) {}
+    try { hintTick(key); } catch (e) {}
   }
   hdrTick();
-  setInterval(hdrTick, 700);
+  setInterval(hdrTick, 300);
   window.__hdrTick = hdrTick;
   window.__hdrLinks = LINKS;
+  window.__hdrStripMod = function () { return stripMod; };
 })();
 </script>
 
