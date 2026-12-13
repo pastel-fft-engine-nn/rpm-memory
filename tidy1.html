@@ -60380,24 +60380,45 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
    - First time only, a small hint bubble explains the icons; it is
      dismissed by its close button, by tapping it, or after 6
      seconds, and a localStorage flag keeps it from ever reappearing
-     on the same device. */
+     on the same device.
+
+   Scope decisions (user, 2026-12-14, second round):
+   - The RPM screen and the Calendar screen carry NO strip at all:
+     in the user's words they are the starting points, so they do
+     not display connection icons. Their reserved strip band is
+     removed too (the .app-shell 48px rule below is gone; the
+     calendar's top padding was always the base build's own and is
+     untouched). The hint bubble never appears on those two screens
+     either. Navigation FROM them keeps working through their
+     in-body record links and the tidy return system, and returning
+     TO the calendar (calendar-day return) is unchanged.
+   - In every remaining module's strip, the icons for Calendar,
+     stopwatch, analysis and course creation are removed. Icons for
+     the other destinations stay exactly as they were.
+   - Video lap's original proto164/165 header row: its ⏱ button is
+     a pure navigation icon to the stopwatch, the same kind the
+     decision removes, so it is hidden (see vlapSwOff below). The
+     🖼 photos button is a kept destination and stays, as does the
+     tidy-added runs icon. */
 (function () {
   'use strict';
   var ICON = { rpm: '📈', calendar: '📅', ledger: '📋', machine: '🏎️', tire: '🛞', runs: '🏁', course: '🧩', sw: '⏱️', vlap: '🎬', photos: '🖼️', map: '🗾', analysis: '📊' };
   var NAME = { rpm: 'RPM', calendar: 'カレンダー', ledger: 'モーター台帳', machine: 'マシン台帳', tire: 'タイヤ台帳', runs: '走行記録', course: 'コース作成', sw: 'ストップウォッチ', vlap: '動画ラップタイマー', photos: '写真', map: '地図', analysis: '解析' };
-  /* axes first (rpm, calendar), then the rest in module order */
+  /* Destination scope after the user's 2026-12-14 decisions:
+     RPM and Calendar screens have no strip (no LINKS entry), and no
+     strip anywhere carries Calendar, stopwatch, analysis or course
+     destinations. Remaining destinations keep their module order,
+     RPM first where present. */
   var LINKS = {
-    rpm: ['calendar', 'ledger'],
-    calendar: ['rpm', 'ledger', 'machine', 'tire', 'runs', 'course', 'photos', 'map', 'analysis'],
-    ledger: ['rpm', 'calendar', 'machine', 'tire', 'runs', 'sw', 'photos', 'analysis'],
-    machine: ['calendar', 'ledger', 'tire', 'photos'],
-    tire: ['calendar', 'ledger', 'machine'],
-    runs: ['calendar', 'ledger', 'course', 'sw', 'vlap', 'photos', 'map'],
-    course: ['calendar', 'runs', 'photos', 'sw'],
-    sw: ['ledger', 'runs', 'course', 'vlap', 'photos'],
-    photos: ['calendar', 'ledger', 'machine', 'runs', 'course', 'sw', 'vlap'],
-    map: ['calendar', 'runs'],
-    analysis: ['ledger', 'calendar']
+    ledger: ['rpm', 'machine', 'tire', 'runs', 'photos'],
+    machine: ['ledger', 'tire', 'photos'],
+    tire: ['ledger', 'machine'],
+    runs: ['ledger', 'vlap', 'photos', 'map'],
+    course: ['runs', 'photos'],
+    sw: ['ledger', 'runs', 'vlap', 'photos'],
+    photos: ['ledger', 'machine', 'runs', 'vlap'],
+    map: ['runs'],
+    analysis: ['ledger']
   };
   var BTN = 'margin:0;padding:0;flex:0 0 auto;border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;background:#26272c;color:#f2f2f4;border:1px solid #3a3b41;cursor:pointer;font-family:inherit;';
 
@@ -60469,7 +60490,7 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
   }, true);
 
   /* ---------- styles ---------- */
-  var STRIP_MODS = ['rpm', 'ledger', 'runs', 'analysis', 'calendar', 'photos', 'map', 'machine', 'tire'];
+  var STRIP_MODS = ['ledger', 'runs', 'analysis', 'photos', 'map', 'machine', 'tire'];
   var css = document.createElement('style');
   css.id = 'tidyHdrCss';
   css.textContent =
@@ -60482,7 +60503,10 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     /* the strip band is reserved from the start on the fixed module
        wraps (their content used to start at the very top) */
     '#shellLedgerWrap,#shellRunsWrap,#shellAnalysisWrap,#shellMachineWrap150,#shellTireWrap214{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) + 48px)}' +
-    '.app-shell{padding-top:48px}' +
+    /* video lap's original stopwatch header icon: hidden per the
+       2026-12-14 decision (!important beats proto165's inline
+       display:flex restyle on every vlOpen) */
+    '#vlBackRow164 .tidy-vlsw-off{display:none!important}' +
     /* stopwatch in-panel strip: same fixed height, single line */
     '.tidy-hdr-inline{display:flex;gap:8px;margin:0 0 8px;flex-wrap:nowrap;align-items:center;height:44px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
     '.tidy-hdr-inline::-webkit-scrollbar{display:none}' +
@@ -60551,6 +60575,33 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     row.appendChild(b);
   }
 
+  /* video lap's ORIGINAL proto164/165 header buttons: the ⏱ button
+     is a pure navigation icon to the stopwatch — the same kind the
+     user's 2026-12-14 decision removes from headers — so it is
+     tagged and hidden by the !important rule above. It stays in the
+     DOM as the row's first button on purpose: proto165 re-styles
+     the first two buttons on every vlOpen and assigns emoji by
+     index (⏱ then 🖼), so removing the node would shift the 🖼
+     photos button into the ⏱ slot. The photos button and the
+     tidy-added runs icon are kept destinations and stay visible. */
+  function vlapSwOff() {
+    var row = document.getElementById('vlBackRow164');
+    if (!row) return;
+    var bs = row.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i];
+      if (b.getAttribute('data-hdrgo')) continue;
+      var tx = (b.textContent || '');
+      if (tx.trim() === '⏱' || tx.indexOf('ストップウォッチ') >= 0) {
+        if (!b.classList.contains('tidy-vlsw-off')) {
+          b.classList.add('tidy-vlsw-off');
+          b.setAttribute('aria-hidden', 'true');
+          b.tabIndex = -1;
+        }
+      }
+    }
+  }
+
   /* ---------- first-run hint bubble ---------- */
   var HINT_KEY = 'tidy1HdrHintSeen';
   function hintSeen() { try { return !!localStorage.getItem(HINT_KEY); } catch (e) { return true; } }
@@ -60581,9 +60632,15 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
 
   function hdrTick() {
     var key = curMod();
-    if (key && key !== 'vlap' && key !== 'sw' && LINKS[key] && key !== stripMod) buildStrip(key);
+    /* RPM and Calendar are the starting points: no strip there.
+       The display rules already hide the strip on those screens;
+       clearing the content as well keeps no icons in the DOM. */
+    if (key === 'rpm' || key === 'calendar') {
+      if (stripMod !== key) { strip.innerHTML = ''; stripMod = key; }
+    } else if (key && key !== 'vlap' && key !== 'sw' && LINKS[key] && key !== stripMod) buildStrip(key);
     if (key === 'sw') { try { buildSwStrip(); } catch (e) {} try { watchSwPanel(); } catch (e) {} }
     try { vlapRuns(); } catch (e) {}
+    try { vlapSwOff(); } catch (e) {}
     try { hintTick(key); } catch (e) {}
   }
   hdrTick();
