@@ -60374,6 +60374,167 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
 })();
 
 </script>
+<script>
+/* ===== tidy1 header connection icons (2026-12-13) =====
+   Generalises the video-lap header pattern (proto164/165: round
+   emoji-only buttons, sized to #shellModBtn, at the left of the
+   header) to every module screen. One icon per module that has a
+   DIRECT screen connection to the current module.
+   Connection sets = outgoing screen_edges in
+   correlation-diagram-2026-12-13/nodes-edges.json, plus tidy1's own
+   added link bars (tire/machine/analysis/runs/calendar/ledger), plus
+   the reverse of each of those edges, because tidy1's origin stack
+   (window.__tidyStack) makes the return trip a real path and every
+   icon tap below pushes its origin onto that same stack, so the
+   existing tidy return bar brings the user back. No second return
+   system is built here.
+   Settings gets no icons: it is an overlay, not a module screen, and
+   its only edge (help -> RPM help) is not a screen-to-screen link.
+   Common drawer/tab navigation is NOT shown as icons. */
+(function () {
+  'use strict';
+  var ICON = { rpm: '📈', calendar: '📅', ledger: '📋', machine: '🏎️', tire: '🛞', runs: '🏁', course: '🧩', sw: '⏱️', vlap: '🎬', photos: '🖼️', map: '🗾', analysis: '📊' };
+  var NAME = { rpm: 'RPM', calendar: 'カレンダー', ledger: 'モーター台帳', machine: 'マシン台帳', tire: 'タイヤ台帳', runs: '走行記録', course: 'コース作成', sw: 'ストップウォッチ', vlap: '動画ラップタイマー', photos: '写真', map: '地図', analysis: '解析' };
+  /* axes first (rpm, calendar), then the rest in module order */
+  var LINKS = {
+    rpm: ['calendar', 'ledger'],
+    calendar: ['rpm', 'ledger', 'machine', 'tire', 'runs', 'course', 'photos', 'map', 'analysis'],
+    ledger: ['rpm', 'calendar', 'machine', 'tire', 'runs', 'sw', 'photos', 'analysis'],
+    machine: ['calendar', 'ledger', 'tire', 'photos'],
+    tire: ['calendar', 'ledger', 'machine'],
+    runs: ['calendar', 'ledger', 'course', 'sw', 'vlap', 'photos', 'map'],
+    course: ['calendar', 'runs', 'photos', 'sw'],
+    sw: ['ledger', 'runs', 'course', 'vlap', 'photos'],
+    photos: ['calendar', 'ledger', 'machine', 'runs', 'course', 'sw', 'vlap'],
+    map: ['calendar', 'runs'],
+    analysis: ['ledger', 'calendar']
+  };
+  /* anchors: the header area of each screen. Two exceptions —
+     sw: its screen is a fixed full-screen panel (.stopwatch-panel)
+     inside the wrap, so the cluster goes at the top of the panel;
+     course: its landing is the course home (#csHome281) and its list
+     is #rnCourseView, so the cluster goes in both. */
+  var ANCHOR = {
+    rpm: '.app-shell', sw: '.stopwatch-panel', ledger: '#shellLedgerWrap',
+    runs: '#rnRunsView', course: ['#csHome281', '#rnCourseView'], analysis: '#shellAnalysisWrap',
+    calendar: '#shellCalendarWrap', photos: '#shellPhotosWrap45', map: '#shellMapWrap',
+    machine: '#shellMachineWrap150', tire: '#shellTireWrap214'
+  };
+  var BTN = 'margin:0;padding:0;flex:0 0 auto;border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;background:#26272c;color:#f2f2f4;border:1px solid #3a3b41;cursor:pointer;font-family:inherit;';
+
+  function modSize() {
+    var mb = document.getElementById('shellModBtn');
+    if (mb && mb.offsetWidth) return [mb.offsetWidth, mb.offsetHeight];
+    return [44, 44];
+  }
+  function curMod() {
+    var cl = document.body.classList;
+    /* the video-lap overlay sits on top of the stopwatch screen, so
+       while it is open the current module is vlap, not sw */
+    if (cl.contains('vl-open')) return 'vlap';
+    var mods = ['rpm', 'sw', 'ledger', 'runs', 'analysis', 'calendar', 'photos', 'map', 'machine', 'tire'];
+    for (var i = 0; i < mods.length; i++) if (cl.contains('shell-at-' + mods[i])) {
+      if (mods[i] === 'runs') {
+        var cv = document.getElementById('rnCourseView');
+        if (cv && cv.style.display !== 'none' && cv.getClientRects().length) return 'course';
+        var ch = document.getElementById('csHome281');
+        if (ch && ch.style.display !== 'none' && ch.getClientRects().length) return 'course';
+      }
+      return mods[i];
+    }
+    return '';
+  }
+  /* push onto tidy1's existing origin stack (window.__tidyStack) so the
+     existing tidy return bar handles the trip back */
+  function pushOrigin(to) {
+    var from = curMod();
+    if (!from || from === to) return;
+    var stack = window.__tidyStack;
+    if (!Array.isArray(stack)) return;
+    var ctx = { from: from, to: to, calDate: null };
+    if (from === 'calendar') {
+      try { if (typeof calSel39 !== 'undefined' && calSel39) ctx.calDate = calSel39; } catch (e) {}
+    }
+    var top = stack[stack.length - 1];
+    if (top && top.from === ctx.from && top.to === ctx.to && top.calDate === ctx.calDate) return;
+    stack.push(ctx);
+    if (stack.length > 6) stack.shift();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-hdrgo]');
+    if (!b) return;
+    var dest = b.getAttribute('data-hdrgo');
+    var from = curMod();
+    pushOrigin(dest);
+    if (from === 'vlap' && dest !== 'vlap') { try { if (typeof window.vlClose === 'function') window.vlClose(); } catch (err) {} }
+    if (typeof window.__tidyGo === 'function') window.__tidyGo(dest);
+  }, true);
+
+  function sizeBtn(b) {
+    var s = modSize();
+    b.style.width = s[0] + 'px';
+    b.style.height = s[1] + 'px';
+  }
+  function injectOne(key, sel, id) {
+    var host = document.querySelector(sel);
+    if (!host) return;
+    var row = document.getElementById(id);
+    if (row) { row.querySelectorAll('.hdr-icn').forEach(sizeBtn); return; }
+    row = document.createElement('div');
+    row.className = 'hdr-icns';
+    row.id = id;
+    row.style.cssText = 'display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap;align-items:center;';
+    LINKS[key].forEach(function (dest) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hdr-icn';
+      b.setAttribute('data-hdrgo', dest);
+      b.setAttribute('aria-label', NAME[dest]);
+      b.title = NAME[dest];
+      b.textContent = ICON[dest];
+      b.style.cssText = BTN;
+      sizeBtn(b);
+      row.appendChild(b);
+    });
+    host.insertBefore(row, host.firstChild);
+  }
+  function inject(key) {
+    var a = ANCHOR[key];
+    if (Array.isArray(a)) a.forEach(function (sel, i) { injectOne(key, sel, 'hdrIcns-' + key + (i ? '-' + i : '')); });
+    else injectOne(key, a, 'hdrIcns-' + key);
+  }
+  /* video lap: keep proto164/165's own row and buttons untouched; the
+     data shows one direct connection it does not display — runs */
+  function vlapRuns() {
+    var row = document.getElementById('vlBackRow164');
+    if (!row) return;
+    var b = document.getElementById('hdrIcnVlapRuns');
+    if (b) { sizeBtn(b); return; }
+    b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'hdrIcnVlapRuns';
+    b.className = 'vl-back';
+    b.setAttribute('data-hdrgo', 'runs');
+    b.setAttribute('aria-label', NAME.runs);
+    b.title = NAME.runs;
+    b.textContent = ICON.runs;
+    b.style.cssText = BTN;
+    sizeBtn(b);
+    row.appendChild(b);
+  }
+  function hdrTick() {
+    Object.keys(LINKS).forEach(function (k) { try { inject(k); } catch (e) {} });
+    try { vlapRuns(); } catch (e) {}
+  }
+  hdrTick();
+  setInterval(hdrTick, 700);
+  window.__hdrTick = hdrTick;
+  window.__hdrLinks = LINKS;
+})();
+</script>
+
 </body>
 <script>
 /* ==== protoP1exp: pseudo-run physics P1 (EXPERIMENT BUILD — not in mainline) ====
