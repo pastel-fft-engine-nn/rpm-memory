@@ -60406,7 +60406,12 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
 
   function tidyTick() {
     try { rewrap(); } catch (e) {}
-    try { enhanceDrawer(); } catch (e) {}
+    /* while the drawer is open, never rebuild its list from the
+       periodic tick: on touch devices, moving a row node between
+       touchstart and touchend cancels the tap's click, which
+       reads as "picking a module does nothing". The grouping
+       already ran synchronously when the drawer opened. */
+    try { if (!(window.__shellDrawer113IsOpen && window.__shellDrawer113IsOpen())) enhanceDrawer(); } catch (e) {}
     try { unifyNames(); } catch (e) {}
     try { updateBar(); } catch (e) {}
   }
@@ -65768,7 +65773,18 @@ try {
   var css = [
     '#shellMachineWrap150 .ml-title{display:none!important}',
     '#shellTireWrap214 .tl214-title{display:none!important}',
-    '#tidyModOsd{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:99998;margin:0;padding:0;text-align:center;font-weight:900;letter-spacing:.03em;line-height:1;color:#ff7a00;opacity:0;pointer-events:none;white-space:nowrap}',
+    '#tidyModOsd{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:99998;margin:0;padding:0;text-align:center;font-weight:900;letter-spacing:.03em;line-height:1;color:#ff7a00;opacity:0;pointer-events:none!important;white-space:nowrap}',
+    /* FIX (2026-12-14, user device report): the shell's blanket
+       rules body.shell-at-X > *:not(#wrap):not(#shellHomeBtn)
+       :not(#shellModBtn){display:none!important} hid the OSD on
+       EVERY module screen except RPM (which has no blanket rule),
+       so the fade name could never be seen where it matters.
+       Beat them with the same specificity pattern the header
+       strip / hint / ledger ? button use. At rest the OSD is
+       opacity:0, so display:block is invisible and harmless. */
+    ['home', 'sw', 'ledger', 'runs', 'analysis', 'calendar', 'photos', 'map', 'machine', 'tire'].map(function (s) {
+      return 'body.shell-at-' + s + ' > #tidyModOsd:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn){display:block!important}';
+    }).join(''),
     '#tidyModOsd.showT3{animation:tidyModOsdFade 1.45s ease-out forwards}',
     '@keyframes tidyModOsdFade{0%{opacity:0}14%{opacity:.38}52%{opacity:.38}100%{opacity:0}}'
   ].join('\n');
