@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>磁力測定 | RPM Memory</title>
+<style>
+  :root { --accent:#ff6600; --ink:#1a1a1a; --sub:#666; --line:#ddd; --warn:#d40000; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 12px 20px; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .headRow { display:flex; align-items:center; gap:8px; }
+  .headRow h1 { font-size:19px; margin:0; flex:1; text-align:center; }
+  .backBtn { padding:7px 10px; font-size:14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  .helpBtn { width:38px; height:38px; border-radius:50%; border:2px solid var(--accent); background:#fff; color:var(--accent); font-size:19px; font-weight:700; line-height:1; padding:0; flex:0 0 auto; }
+  #sourceInfo { margin:8px 0 0; padding:5px 9px; border:1px solid var(--line); border-radius:8px; font-size:12.5px; color:var(--sub); background:#fafafa; line-height:1.55; }
+  #sourceInfo b { color:var(--accent); }
+  #announceWrap { position:relative; margin:10px 0 0; border:2px solid var(--accent); border-radius:10px; background:#fff8f2; padding:16px 12px 10px; }
+  #announceLabel { position:absolute; top:-9px; left:10px; background:#fff; padding:0 6px; font-size:12px; font-weight:700; color:var(--accent); }
+  #announce { font-size:16.5px; font-weight:700; line-height:1.55; }
+  #satWarn { display:none; margin:10px 0 0; padding:10px 12px; border-radius:8px; background:#ffecec; color:var(--warn); font-weight:700; font-size:14px; line-height:1.5; }
+  button { padding:10px 8px; font-size:15px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  button:disabled { opacity:.4; }
+  .stepOn { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .secTitle { font-size:15px; font-weight:700; margin:0 0 6px; }
+  .note { font-size:12.5px; color:var(--sub); line-height:1.55; margin:4px 0 0; }
+  .section { border-top:1px solid var(--line); padding:10px 0 2px; margin-top:10px; }
+  .btnRow { display:flex; gap:8px; }
+  .btnRow button { flex:1; }
+  .smallLink { font-size:12.5px; color:var(--sub); background:none; border:none; text-decoration:underline; padding:4px 0; }
+  /* センサー探し */
+  #searchSection { display:none; margin-top:8px; padding:10px; border:1px solid var(--accent); border-radius:10px; background:#fff8f2; }
+  #searchValue { font-family:ui-monospace,Menlo,monospace; font-size:32px; font-weight:700; text-align:center; margin:4px 0; }
+  #searchUnit { text-align:center; font-size:13px; color:var(--sub); margin-top:-2px; }
+  #searchNote.noteBlink { animation:tourTextBlink 1s ease-in-out infinite; }
+  @keyframes tourTextBlink { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+  /* ガイド（電話の輪郭とオレンジの四角） */
+  .guideFlex { display:flex; gap:12px; align-items:flex-start; }
+  #phoneOutline { position:relative; width:170px; flex:0 0 auto; aspect-ratio:9/19; border:2px solid #999; border-radius:30px; background:#fafafa; touch-action:none; }
+  #phoneOutline .backLabel { position:absolute; top:8px; left:0; right:0; text-align:center; font-size:11px; color:#999; }
+  #guideMarker { position:absolute; width:52px; height:34px; border:2px solid var(--accent); background:rgba(255,102,0,.18); border-radius:9px; transform:translate(-50%,-50%); touch-action:none; cursor:grab; animation:markerBlink 1.5s ease-in-out infinite; }
+  @keyframes markerBlink { 0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(255,102,0,.45); } 50% { opacity:.55; box-shadow:0 0 12px 4px rgba(255,102,0,.40); } }
+  .guideSide { flex:1; min-width:0; }
+  .arrowRow { display:flex; gap:6px; margin:6px 0; }
+  .arrowRow button { flex:1; padding:9px 0; font-size:17px; }
+  .stepRow { display:flex; gap:6px; margin:6px 0; align-items:center; }
+  .stepRow button { flex:1; padding:8px 0; font-size:14px; }
+  #guideMsg { font-size:13px; color:var(--accent); font-weight:700; min-height:18px; margin-top:4px; }
+  /* 測定 */
+  table { width:100%; border-collapse:collapse; margin:8px 0; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 4px; font-size:14px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  td.num { font-family:ui-monospace,Menlo,monospace; font-size:16px; }
+  .axisName { font-weight:700; }
+  tr.locked td { background:#fff3e8; }
+  #lockInfo, #liveLine { font-size:14px; line-height:1.6; margin:4px 0 0; }
+  #liveVal { font-family:ui-monospace,Menlo,monospace; font-weight:700; }
+  .peaks { display:flex; gap:8px; margin:10px 0 0; }
+  .peakBox { flex:1; border:1px solid var(--line); border-radius:8px; padding:10px; text-align:center; }
+  .peakBox .label { font-size:12px; color:var(--sub); }
+  .peakBox .value { font-family:ui-monospace,Menlo,monospace; font-size:24px; font-weight:700; margin-top:2px; }
+  .peakBox .mark { display:none; font-size:13px; font-weight:700; color:var(--accent); margin-top:2px; }
+  .peakBox.captured { border-color:var(--accent); background:#fff3e8; }
+  /* 結果 */
+  .resGrid { display:flex; gap:8px; margin:10px 0; }
+  .resBox { flex:1; border:1px solid var(--line); border-radius:8px; padding:10px; text-align:center; }
+  .resBox .label { font-size:12px; color:var(--sub); }
+  .resBox .value { font-size:19px; font-weight:700; margin-top:2px; }
+  .resBox .sub2 { font-size:12px; color:var(--sub); margin-top:2px; }
+  .toggleRow { display:flex; align-items:center; gap:8px; margin:12px 0 4px; font-size:14px; }
+  .toggleRow input { width:22px; height:22px; }
+  #setNote { display:none; margin:10px 0 0; padding:10px 12px; border:1px solid var(--accent); border-radius:8px; background:#fff8f2; font-size:14px; line-height:1.6; }
+  #formMsg { font-size:14px; color:var(--accent); font-weight:700; min-height:20px; margin:6px 0 0; }
+  label.fld { display:block; font-size:13px; color:var(--sub); margin:10px 0 4px; }
+  input[type="text"], select { width:100%; padding:10px; font-size:15px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); margin:4px 0 8px; }
+  /* 記録 */
+  .recRow { display:flex; align-items:center; gap:8px; padding:9px 4px; border-bottom:1px solid var(--line); }
+  .recMain { flex:1; font-size:14px; line-height:1.5; }
+  .recSub { font-size:12px; color:var(--sub); }
+  .delBtn { flex:0 0 auto; min-width:64px; padding:8px 6px; font-size:13px; color:var(--warn); border-color:#e5b4b4; }
+  /* 使い方ガイド（吹き出しツアー） */
+  #tourBubble { position:absolute; z-index:60; width:280px; max-width:calc(100vw - 20px); background:#fff; border:2px solid var(--accent); border-radius:12px; padding:10px 12px; box-shadow:0 4px 16px rgba(0,0,0,.18); font-size:14.5px; line-height:1.6; }
+  .tourBtnRow { display:flex; align-items:center; justify-content:space-between; margin-top:6px; min-height:30px; }
+  #btnTourClose { padding:7px 16px; font-size:14px; }
+  #tourTail { position:absolute; width:15px; height:15px; background:#fff; transform:rotate(45deg); }
+  #tourBubble.tailUp #tourTail { top:-9px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
+  #tourBubble.tailDown #tourTail { bottom:-9px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
+  #tourBubble.tailLeft #tourTail { left:-9px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); }
+  .tourTarget { outline:3px solid var(--accent) !important; outline-offset:2px; animation:tourPulse 1.2s ease-in-out infinite; }
+  .section, #guideSection, #searchArea { transition: box-shadow .25s ease; }
+  .tourSection { border-radius:10px; box-shadow: inset 0 0 0 3px var(--accent), 0 0 0 2px rgba(255,102,0,.45), 0 0 16px 5px rgba(255,102,0,.40); }
+  @keyframes tourPulse { 0%,100% { box-shadow:0 0 0 3px rgba(255,102,0,.35); } 50% { box-shadow:0 0 0 10px rgba(255,102,0,.10); } }
+  /* 説明書 */
+  .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:50; overflow-y:auto; }
+  .overlay.show { display:block; }
+  .manualCard { background:#fff; margin:0; min-height:100%; padding:16px 16px 28px; }
+  .manualCard h2 { font-size:21px; margin:2px 0 10px; }
+  .manualCard h3 { font-size:18px; margin:18px 0 6px; border-left:5px solid var(--accent); padding-left:8px; }
+  .manualCard p, .manualCard li { font-size:17px; line-height:1.75; }
+  .manualCard ul { padding-left:20px; margin:6px 0; }
+  .figBox { text-align:center; margin:8px 0; }
+  .figCap { font-size:13.5px; color:var(--sub); margin-top:2px; }
+  .satSample { background:#ffecec; color:var(--warn); font-weight:700; border-radius:8px; padding:8px 10px; font-size:15.5px; margin:6px 0; }
+  .closeRow { display:flex; gap:8px; margin:10px 0; }
+  .closeRow button { flex:1; }
+</style>
+</head>
+<body>
+
+<div class="headRow">
+  <a class="backBtn" href="tidy1.html">アプリに戻る</a>
+  <h1>磁力測定</h1>
+  <button class="helpBtn" id="btnManual" aria-label="説明書を開く">？</button>
+</div>
+
+<div id="sourceInfo">センサーの接続先を確認しています…</div>
+
+<div id="announceWrap">
+  <span id="announceLabel">案内</span>
+  <div id="announce">手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。</div>
+</div>
+<div id="satWarn">振り切れ警告：モーターが近すぎます。少し離してください（センサーの上限、約±4900µTに近い値です）。</div>
+
+<p class="note">モーターを端末の裏側の、オレンジの四角で示した場所に当て、ゆっくり1周回すと、N極とS極の磁束密度（µT）を符号つきで測れます。他のモーターや金属は遠ざけてください。ケースは付けたまま測る場合は、毎回同じケースで測ってください。</p>
+
+<button class="smallLink" id="btnTourAgain">使い方ガイドをもう一度見る</button>
+
+<div class="section" id="placeSection">
+  <p class="secTitle">センサーの場所</p>
+  <div id="searchArea">
+    <div class="btnRow" id="searchBtnRow">
+      <button id="btnSearch" class="primary">センサーの場所を探す</button>
+    </div>
+    <div id="searchSection">
+      <p class="note" id="searchNote" style="margin-top:0">スマホの裏側にモーターを当ててゆっくり動かし、今の値が一番大きくなる場所を探します。モーターを回すのは裏側です。</p>
+      <div id="searchValue">—</div>
+      <div id="searchUnit">µT（磁界の大きさ）</div>
+      <div class="btnRow">
+        <button id="btnDecidePos" class="primary">この場所に決める</button>
+      </div>
+      <p class="note">一番大きくなる場所に、点滅しているオレンジの四角を合わせてから押してください。これが場所の保存です。</p>
+    </div>
+  </div>
+
+  <div id="guideSection" style="margin-top:10px">
+    <div class="guideFlex">
+      <div>
+        <div id="phoneOutline">
+          <div class="backLabel">裏側の絵</div>
+          <div id="guideMarker"></div>
+        </div>
+        <p class="note" id="guidePosText" style="text-align:center;">現在の位置： 横 50% ／ 縦 30%</p>
+      </div>
+      <div class="guideSide">
+        <p class="note" style="margin-top:0">点滅しているオレンジの四角は、裏側でモーターを当てる場所の目安です。ドラッグでも、矢印のボタンでも動かせます。</p>
+        <div class="arrowRow">
+          <button id="btnLeft" aria-label="左へ">←</button>
+          <button id="btnUp" aria-label="上へ">↑</button>
+          <button id="btnDown" aria-label="下へ">↓</button>
+          <button id="btnRight" aria-label="右へ">→</button>
+        </div>
+        <div class="stepRow">
+          <button id="btnStepSmall" class="stepBtn stepOn">1mm相当</button>
+          <button id="btnStepLarge" class="stepBtn">5mm相当</button>
+        </div>
+        <div class="btnRow">
+          <button id="btnGuideSave">場所を保存する</button>
+          <button id="btnGuideReset">保存した場所に戻す</button>
+        </div>
+        <div id="guideMsg"></div>
+        <p class="note">動かしただけでは保存されません。場所が決まったら、場所を保存するを押してください。</p>
+        <p class="note" id="guideFirstNote" style="display:none;">まだ場所が保存されていません。初回はセンサーの場所を探すで一番強い場所を探してください。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="measureSection">
+  <p class="secTitle">測定</p>
+  <div class="btnRow">
+    <button id="btnZero" class="primary">ゼロ合わせ（1秒）</button>
+    <button id="btnFinish" disabled>測定終了</button>
+  </div>
+  <div class="btnRow" style="margin-top:8px">
+    <button id="btnRemeasure" disabled>測り直す</button>
+    <button id="btnRezero" disabled>ゼロ合わせをやり直す</button>
+  </div>
+
+  <table>
+    <tr><th>軸</th><th>生値（µT）</th><th>⊿ ゼロ合わせ後（µT）</th></tr>
+    <tr id="rowX"><td class="axisName">X</td><td class="num" id="rawX">—</td><td class="num" id="deltaX">—</td></tr>
+    <tr id="rowY"><td class="axisName">Y</td><td class="num" id="rawY">—</td><td class="num" id="deltaY">—</td></tr>
+    <tr id="rowZ"><td class="axisName">Z</td><td class="num" id="rawZ">—</td><td class="num" id="deltaZ">—</td></tr>
+  </table>
+  <p id="lockInfo">ロック軸： 未確定（いずれかの軸の⊿が150µTを超えると、その軸に固定されます）</p>
+  <p id="liveLine">現在の値： <span id="liveVal">—</span></p>
+
+  <div class="peaks" id="peakRow">
+    <div class="peakBox" id="peakPlusBox"><div class="label">＋ピーク（<span id="peakPlusPole">N極</span>）</div><div class="value" id="peakPlusVal">—</div><div class="mark" id="peakPlusMark">✓ 取れました</div></div>
+    <div class="peakBox" id="peakMinusBox"><div class="label">−ピーク（<span id="peakMinusPole">S極</span>）</div><div class="value" id="peakMinusVal">—</div><div class="mark" id="peakMinusMark">✓ 取れました</div></div>
+  </div>
+  <p class="note">ピークの箱がオレンジに変われば、その極が取れた合図です。</p>
+</div>
+
+<div id="resultSection" style="display:none;">
+  <div class="section">
+    <p class="secTitle">結果</p>
+    <div class="resGrid">
+      <div class="resBox"><div class="label">N極</div><div class="value" id="resN">—</div><div class="sub2" id="resNG">—</div></div>
+      <div class="resBox"><div class="label">S極</div><div class="value" id="resS">—</div><div class="sub2" id="resSG">—</div></div>
+      <div class="resBox"><div class="label">差</div><div class="value" id="resDiff">—</div><div class="sub2" id="resDiffG">—</div></div>
+    </div>
+
+    <div class="toggleRow">
+      <input type="checkbox" id="swapNS">
+      <label for="swapNS">N/S入れ替え（＋側と−側の極名を入れ替える）</label>
+    </div>
+    <p class="note">極の名前（どちらがN極か）は、校正の時にエノモトのガウスメーターと照合して確認します。Gの表示は端末のセンサー位置での値を換算した参考値で、エノモトの値と一致するとは限りません。</p>
+  </div>
+
+  <div class="section" id="saveSection">
+    <p class="secTitle">結果の保存</p>
+    <label class="fld" for="existingSelect">過去のモーターから選ぶ（名前と種類が入ります）</label>
+    <select id="existingSelect"><option value="">過去のモーターから選ぶ</option></select>
+    <label class="fld" for="motorName">モーター名</label>
+    <input type="text" id="motorName" placeholder="例：ハイパー1号">
+    <label class="fld" for="typeSel">種類</label>
+    <select id="typeSel">
+      <option value="ノーマル">ノーマル</option>
+      <option value="トルクチューン">トルクチューン</option>
+      <option value="レブチューン">レブチューン</option>
+      <option value="アトミックチューン">アトミックチューン</option>
+      <option value="ライトダッシュ">ライトダッシュ</option>
+      <option value="ハイパーダッシュ">ハイパーダッシュ</option>
+      <option value="マッハダッシュ">マッハダッシュ</option>
+      <option value="その他">その他</option>
+    </select>
+    <div id="otherTypeWrap" style="display:none;">
+      <label class="fld" for="otherType">種類（その他の場合に記入）</label>
+      <input type="text" id="otherType" placeholder="種類を入力">
+    </div>
+    <p id="formMsg"></p>
+    <div class="btnRow">
+      <button id="btnSaveOnly" class="primary">結果を保存する</button>
+      <button id="btnSaveSet">回転数も測ってセット保存</button>
+    </div>
+    <div id="setNote">磁力の結果を仮保存しました。このあとアプリに戻ります。アプリ側で回転数を測ると、磁力と回転数がセットで保存されます。</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="secTitle">保存した記録</p>
+  <div id="recordsList"></div>
+</div>
+
+<!-- 使い方ガイド（吹き出しツアー） -->
+<div id="tourBubble" style="display:none">
+  <div id="tourBubbleText"></div>
+  <div class="tourBtnRow">
+    <button class="smallLink" id="btnTourQuit">やめる</button>
+    <button id="btnTourClose" class="primary" style="display:none">閉じる</button>
+  </div>
+  <div id="tourTail"></div>
+</div>
+
+<!-- 説明書 -->
+<div class="overlay" id="manualOverlay">
+  <div class="manualCard">
+    <div class="closeRow">
+      <button id="btnManualCloseTop" class="primary">説明書を閉じる</button>
+    </div>
+    <h2>磁力測定の説明書</h2>
+    <p>モーターを回すのは、スマホの裏側です。画面の、点滅しているオレンジの四角は、裏側でモーターを当てる場所の目安です。</p>
+
+    <h3>使い方の順番</h3>
+    <p>1. センサーの確認<br>画面の上の表示で、センサーが使える状態かを確認します。使えない時は、案内の所に理由が出ます。</p>
+    <p>2. 初回だけ、センサーの場所探し<br>センサーの場所を探すボタンを押します。スマホの裏側にモーターを当ててゆっくり動かし、今の値の数字が一番大きくなる場所を見つけます。その場所に、点滅しているオレンジの四角を合わせて、この場所に決めるボタンを押します。これが場所の保存です。</p>
+    <div class="figBox">
+      <svg width="200" height="240" viewBox="0 0 200 240" role="img" aria-label="裏側にモーターを当てる図">
+        <rect x="45" y="10" width="110" height="220" rx="18" fill="#fafafa" stroke="#999" stroke-width="2"/>
+        <text x="100" y="34" text-anchor="middle" font-size="13" fill="#666">裏側</text>
+        <rect x="82" y="60" width="36" height="110" rx="10" fill="#eee" stroke="#555" stroke-width="2"/>
+        <rect x="95" y="48" width="10" height="14" fill="#ccc" stroke="#555"/>
+        <circle cx="100" cy="115" r="13" fill="rgba(255,102,0,.25)" stroke="#ff6600" stroke-width="2"/>
+        <line x1="140" y1="70" x2="140" y2="160" stroke="#ff6600" stroke-width="2.5"/>
+        <path d="M140 62 l-6 12 h12 z" fill="#ff6600"/>
+        <path d="M140 168 l-6 -12 h12 z" fill="#ff6600"/>
+      </svg>
+      <div class="figCap">裏側でモーターを動かして、一番大きくなる場所を探す</div>
+    </div>
+    <p>3. ゼロ合わせ<br>モーターをスマホから離して、ゼロ合わせのボタンを押します。1秒待って、案内の文字が次の手順に切り替われば成功です。</p>
+    <p>4. 裏側にモーターを当てる<br>モーターを回すのは、スマホの裏側です。モーターの軸をスマホの上下の向きにそろえて、裏側に寝かせて当てます。画面は見えないので、オレンジの四角で示した場所と手の感覚が頼りです。</p>
+    <div class="figBox">
+      <svg width="200" height="240" viewBox="0 0 200 240" role="img" aria-label="裏側にモーターを当てる図">
+        <rect x="45" y="10" width="110" height="220" rx="18" fill="#fafafa" stroke="#999" stroke-width="2"/>
+        <text x="100" y="34" text-anchor="middle" font-size="13" fill="#666">裏側</text>
+        <rect x="82" y="60" width="36" height="110" rx="10" fill="#eee" stroke="#555" stroke-width="2"/>
+        <rect x="95" y="48" width="10" height="14" fill="#ccc" stroke="#555"/>
+        <circle cx="100" cy="115" r="13" fill="rgba(255,102,0,.25)" stroke="#ff6600" stroke-width="2"/>
+        <line x1="100" y1="52" x2="100" y2="180" stroke="#ff6600" stroke-width="2" stroke-dasharray="5 4"/>
+      </svg>
+      <div class="figCap">モーターの軸は、スマホの上下の向きにそろえる</div>
+    </div>
+    <p>5. ゆっくり1周回す<br>軸を中心に、ゆっくり1周回します。プラスピークとマイナスピークの箱がオレンジに変われば、その極が取れた合図です。画面の上の方に赤い帯が出たら振り切れです。その測定は保存せず、測り直してください。</p>
+    <div class="figBox">
+      <svg width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="モーターを回す図">
+        <rect x="82" y="25" width="36" height="120" rx="10" fill="#eee" stroke="#555" stroke-width="2"/>
+        <rect x="95" y="13" width="10" height="14" fill="#ccc" stroke="#555"/>
+        <line x1="100" y1="20" x2="100" y2="150" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M 38 85 A 62 20 0 0 1 150 66" fill="none" stroke="#ff6600" stroke-width="2.5"/>
+        <path d="M158 62 l-14 2 6 12 z" fill="#ff6600"/>
+        <path d="M 162 85 A 62 20 0 0 1 50 104" fill="none" stroke="#ff6600" stroke-width="2.5"/>
+        <path d="M42 108 l14 -2 -6 -12 z" fill="#ff6600"/>
+      </svg>
+      <div class="figCap">軸を中心に、ゆっくり1周回す</div>
+    </div>
+    <p>6. 結果を見る<br>両極が取れてモーターを離すと、自動で終わります。スマホを表に戻して、N極とS極の値と、その差を見ます。ガウスの数字は参考値です。</p>
+    <p>7. 結果を保存する<br>名前と種類を入れて、結果を保存するボタンを押します。回転数も続けて測る時は、回転数も測ってセット保存のボタンです。場所の保存とは別のボタンなので、間違えないでください。</p>
+
+    <h3>表示の説明</h3>
+    <ul>
+      <li>案内：画面の上の方にある、オレンジの枠の所です。今やることが大きな文字で出ます。</li>
+      <li>今の値：センサーが今感じている磁力の大きさです。場所探しの時に見ます。</li>
+      <li>点滅しているオレンジの四角：センサーの場所を示す印です。この四角の場所が、裏側でモーターを当てる場所です。</li>
+      <li>プラスピークとマイナスピークの箱：回している間に取れた一番大きな値です。オレンジに変われば、その極が取れた合図です。</li>
+      <li>振り切れの赤い帯：画面の上の方に出ます。当て方が近すぎて、測れる範囲を超えた時に出ます。その測定は保存せず、測り直してください。</li>
+    </ul>
+    <div class="satSample">振り切れています。当て方を離して、測り直してください。</div>
+    <ul>
+      <li>N極とS極と差：結果の所に出ます。N極とS極の値と、その差です。</li>
+      <li>ガウスの数字：参考値です。エノモトのガウスメーターと並べて測る校正が終わるまで、本当の磁力とは限りません。</li>
+    </ul>
+
+    <h3>ボタンの説明</h3>
+    <p>場所の保存に関わるボタンは、この3つです。</p>
+    <ul>
+      <li>センサーの場所を探す：場所探しの画面を開きます。</li>
+      <li>この場所に決める：場所探しの中で、オレンジの四角の場所をセンサーの場所として決めます。</li>
+      <li>場所を保存する：オレンジの四角を動かした後に、その場所を保存します。</li>
+      <li>保存した場所に戻す：保存した後の動きを取り消して、オレンジの四角を保存した場所へ戻します。</li>
+      <li>場所を調整する：場所探しの後に現れるボタンです。オレンジの四角の調整の所へ画面が移ります。</li>
+    </ul>
+    <p>結果の保存に関わるボタンは、この2つです。場所の保存とは別です。</p>
+    <ul>
+      <li>結果を保存する：測った結果だけを保存します。</li>
+      <li>回転数も測ってセット保存：結果を置いておいて、回転数の測定へ移ります。回転数と磁力を1セットで保存します。</li>
+    </ul>
+    <p>測定に関わるボタンです。</p>
+    <ul>
+      <li>ゼロ合わせ（1秒）：モーターを離した状態で押します。測る前の基準を取ります。</li>
+      <li>測定終了：両極が取れる前に、測定を終わらせます。</li>
+      <li>測り直す：ピークを取り直します。</li>
+      <li>ゼロ合わせをやり直す：ゼロ合わせから全部やり直します。</li>
+    </ul>
+
+    <div class="closeRow">
+      <button id="btnManualCloseBottom" class="primary">説明書を閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ---------- 定数 ----------
+var SAT_LIMIT = 4500;          // µT。生値の絶対値がこれ以上で振り切れ警告
+var LOCK_THRESHOLD = 150;      // µT。軸ロックのしきい値
+var CAPTURE_THRESHOLD = 300; // µT。ピークがこれを超えたら「取れた」とする
+var QUIET_LIMIT = 100;         // µT。自動終了の静止判定
+var QUIET_MS = 1500;           // 自動終了までの静止時間（ミリ秒）
+var GUIDE_KEY = 'rpmMagGuide';
+var SWAP_KEY = 'rpmMagSwapNS';
+var RECORDS_KEY = 'rpmMagRecords';
+var PENDING_KEY = 'rpmMagPendingSet';
+var TOUR_KEY = 'rpmMagTourDone';
+var GUIDE_DEFAULT = { x: 50, y: 30 };   // 既定位置：中央やや上
+// ガイド移動の幅。電話の輪郭に対する割合（%）。1mm相当=1.5%、5mm相当=7%とした。
+var STEP_SMALL = 1.5;
+var STEP_LARGE = 7;
+
+// ---------- 状態 ----------
+var running = false;
+var activeSource = null;       // 'capacitor' | 'bridge' | 'generic'
+var capListenerHandle = null;
+var genericSensor = null;
+var capPluginCache = null;
+var baseline = null;           // {x,y,z} ゼロ合わせ値。nullなら未実施
+var zeroCollect = null;        // {samples:[], startedAt} 収集中のみ
+var lockedAxis = null;         // 'x' | 'y' | 'z'
+var peakPlus = null;
+var peakMinus = null;
+var lastPeakAt = 0;
+var quietStart = null;
+var plusAnnounced = false;
+var minusAnnounced = false;
+var bothAnnounced = false;
+var phase = 'start';           // 'start' | 'zeroing' | 'measure' | 'done'
+var searchActive = false;
+var guidePos = loadGuide();
+var guideSavedPos = { x: guidePos.x, y: guidePos.y };  // 最後に保存した位置（戻すボタンの戻り先）
+var guideStep = STEP_SMALL;   // 矢印ボタンで動かす幅（既定は1mm相当）
+var swapNS = loadSwap();
+var currentResult = null;      // {n, s, diff} µT（大きさ）
+
+var el = function (id) { return document.getElementById(id); };
+
+function fmt(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(1); }
+function fmtMag(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : v.toFixed(1); }
+function round1(v) { return Math.round(v * 10) / 10; }
+function clampNum(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function setAnnounce(text) { el('announce').textContent = text; }
+
+// ---------- 保存データの読み書き ----------
+function loadGuide() {
+  try {
+    var raw = localStorage.getItem(GUIDE_KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && typeof p.x === 'number' && typeof p.y === 'number') {
+        return { x: clampNum(p.x, 4, 96), y: clampNum(p.y, 4, 96), saved: true };
+      }
+    }
+  } catch (e) {}
+  return { x: GUIDE_DEFAULT.x, y: GUIDE_DEFAULT.y, saved: false };
+}
+function saveGuide() {
+  guidePos.saved = true;
+  guideSavedPos = { x: guidePos.x, y: guidePos.y };
+  try { localStorage.setItem(GUIDE_KEY, JSON.stringify({ x: guidePos.x, y: guidePos.y })); } catch (e) {}
+  el('guideFirstNote').style.display = 'none';
+}
+function loadSwap() {
+  try { return localStorage.getItem(SWAP_KEY) === '1'; } catch (e) { return false; }
+}
+function loadRecords() {
+  try {
+    var raw = localStorage.getItem(RECORDS_KEY);
+    if (raw) { var arr = JSON.parse(raw); if (Object.prototype.toString.call(arr) === '[object Array]') return arr; }
+  } catch (e) {}
+  return [];
+}
+function saveRecords(arr) {
+  try { localStorage.setItem(RECORDS_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+
+// ---------- Android WebView ブリッジの受け口 ----------
+// ブリッジ(Kotlin)は window.__magnetometerPush(x,y,z) を呼ぶ。
+window.__magnetometerPush = function (x, y, z) { onSample(x, y, z); };
+
+// ---------- 取得元の検出（テストページと同じ方式） ----------
+function getCapPlugin() {
+  if (capPluginCache) return capPluginCache;
+  if (!window.Capacitor) return null;
+  if (window.Capacitor.Plugins && window.Capacitor.Plugins.Magnetometer) {
+    capPluginCache = window.Capacitor.Plugins.Magnetometer;
+    return capPluginCache;
+  }
+  // Capacitor.Plugins に自動で載らない場合の保険：registerPlugin で明示登録する
+  if (typeof window.Capacitor.registerPlugin === 'function') {
+    try {
+      capPluginCache = window.Capacitor.registerPlugin('Magnetometer');
+      return capPluginCache;
+    } catch (e) { /* 登録できなければ null のまま */ }
+  }
+  return null;
+}
+
+function diagText() {
+  var lines = [];
+  if (!window.Capacitor) { lines.push('診断： Capacitor 自体が見えません'); return lines.join('<br>'); }
+  var headers = window.Capacitor.PluginHeaders || [];
+  var names = [];
+  for (var i = 0; i < headers.length; i++) names.push(headers[i].name);
+  lines.push('診断： ネイティブ側プラグイン一覧 = ' + (names.length ? names.join(', ') : '（なし）'));
+  var keys = [];
+  try { keys = Object.keys(window.Capacitor.Plugins || {}); } catch (e) {}
+  lines.push('診断： Capacitor.Plugins = ' + (keys.length ? keys.join(', ') : '（なし）'));
+  return lines.join('<br>');
+}
+
+function detectSources() {
+  var found = [];
+  if (getCapPlugin()) {
+    found.push({ id: 'capacitor', label: 'Capacitor プラグイン' });
+  }
+  if (window.MagnetometerBridge && typeof window.MagnetometerBridge.start === 'function') {
+    found.push({ id: 'bridge', label: 'Android WebView ブリッジ' });
+  }
+  if (typeof window.Magnetometer === 'function') {
+    found.push({ id: 'generic', label: 'Generic Sensor API（Android Chrome）' });
+  }
+  return found;
+}
+
+function checkSource() {
+  var found = detectSources();
+  if (found.length === 0) {
+    el('sourceInfo').innerHTML = '利用できる磁気センサーの接続先がありません。このページをアプリの中で開いてください。<br>' + diagText();
+    return false;
+  }
+  el('sourceInfo').innerHTML = '接続先： <b>' + found.map(function (f) { return f.label; }).join(' / ') + '</b>';
+  return true;
+}
+
+// ---------- センサーの開始 / 停止 ----------
+async function ensureSensor() {
+  if (running) return true;
+  var found = detectSources();
+  if (!found.length) { checkSource(); return false; }
+  var source = found[0].id;
+  try {
+    if (source === 'capacitor') {
+      var plugin = getCapPlugin();
+      capListenerHandle = await plugin.addListener('magnetometer', function (r) { onSample(r.x, r.y, r.z); });
+      await plugin.start();
+    } else if (source === 'bridge') {
+      window.MagnetometerBridge.start();
+    } else if (source === 'generic') {
+      genericSensor = new window.Magnetometer({ frequency: 60 });
+      genericSensor.addEventListener('reading', function () { onSample(genericSensor.x, genericSensor.y, genericSensor.z); });
+      genericSensor.addEventListener('error', function (e) {
+        el('sourceInfo').textContent = 'Generic Sensor API でエラーが発生しました： ' + (e.error && e.error.name ? e.error.name : '不明なエラー');
+      });
+      genericSensor.start();
+    }
+  } catch (err) {
+    el('sourceInfo').textContent = 'センサーを開始できませんでした： ' + (err && err.message ? err.message : err);
+    return false;
+  }
+  activeSource = source;
+  running = true;
+  return true;
+}
+
+async function stopSensor() {
+  if (!running) return;
+  running = false;
+  try {
+    if (activeSource === 'capacitor' && getCapPlugin()) {
+      await getCapPlugin().stop();
+      if (capListenerHandle) { await capListenerHandle.remove(); capListenerHandle = null; }
+    } else if (activeSource === 'bridge' && window.MagnetometerBridge) {
+      window.MagnetometerBridge.stop();
+    } else if (activeSource === 'generic' && genericSensor) {
+      genericSensor.stop();
+      genericSensor = null;
+    }
+  } catch (err) { /* 停止時のエラーは無視する */ }
+  activeSource = null;
+}
+
+// ---------- サンプル処理 ----------
+function onSample(x, y, z) {
+  if (!running) return;
+  var now = performance.now();
+
+  // ゼロ合わせ収集中なら貯めるだけ
+  if (zeroCollect) {
+    zeroCollect.samples.push({ x: x, y: y, z: z });
+    if (now - zeroCollect.startedAt >= 1000) finishZero();
+    return;
+  }
+
+  var raw = { x: x, y: y, z: z };
+  var base = baseline || { x: 0, y: 0, z: 0 };
+  var delta = { x: x - base.x, y: y - base.y, z: z - base.z };
+
+  el('rawX').textContent = fmt(raw.x);
+  el('rawY').textContent = fmt(raw.y);
+  el('rawZ').textContent = fmt(raw.z);
+  el('deltaX').textContent = baseline ? fmt(delta.x) : '（未実施）';
+  el('deltaY').textContent = baseline ? fmt(delta.y) : '（未実施）';
+  el('deltaZ').textContent = baseline ? fmt(delta.z) : '（未実施）';
+
+  // 振り切れ警告（生値の絶対値で判定）
+  var saturated = Math.abs(raw.x) >= SAT_LIMIT || Math.abs(raw.y) >= SAT_LIMIT || Math.abs(raw.z) >= SAT_LIMIT;
+  el('satWarn').style.display = saturated ? 'block' : 'none';
+
+  // センサー探し中は磁界の大きさを大きく出す
+  if (searchActive) {
+    var mag = Math.sqrt(raw.x * raw.x + raw.y * raw.y + raw.z * raw.z);
+    el('searchValue').textContent = mag.toFixed(1);
+  }
+
+  if (!baseline) { el('liveVal').textContent = '—'; return; }
+
+  // 現在の値（ロック前は⊿の大きさ、ロック後はロック軸の符号つき⊿）
+  if (lockedAxis) {
+    el('liveVal').textContent = fmt(delta[lockedAxis]) + ' µT（' + lockedAxis.toUpperCase() + '軸）';
+  } else {
+    var dmag = Math.sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+    el('liveVal').textContent = dmag.toFixed(1) + ' µT';
+  }
+
+  if (phase !== 'measure') return;
+
+  // 軸ロック： いずれかの軸の⊿が初めて150µTを超えたら、その時点で最大の軸に固定
+  if (!lockedAxis) {
+    var axes = ['x', 'y', 'z'];
+    var maxAxis = null, maxAbs = 0;
+    for (var i = 0; i < axes.length; i++) {
+      var a = Math.abs(delta[axes[i]]);
+      if (a > maxAbs) { maxAbs = a; maxAxis = axes[i]; }
+    }
+    if (maxAbs > LOCK_THRESHOLD) {
+      lockedAxis = maxAxis;
+      el('lockInfo').innerHTML = 'ロック軸： <b>' + lockedAxis.toUpperCase() + '</b>（この軸の符号つき⊿でピークを取ります）';
+      el('row' + lockedAxis.toUpperCase()).className = 'locked';
+    }
+  }
+  if (!lockedAxis) return;
+
+  // ピーク保持
+  var v = delta[lockedAxis];
+  var changed = false;
+  if (peakPlus === null || v > peakPlus) { peakPlus = v; changed = true; }
+  if (peakMinus === null || v < peakMinus) { peakMinus = v; changed = true; }
+  if (changed) { lastPeakAt = now; quietStart = null; }
+  updatePeakUI();
+
+  var plusCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD;
+  var minusCap = peakMinus !== null && peakMinus < -CAPTURE_THRESHOLD;
+  if (plusCap && !plusAnnounced) {
+    plusAnnounced = true;
+    if (!minusCap) setAnnounce('＋ピークが取れました。そのまま回して、−ピークも取りましょう。');
+  }
+  if (minusCap && !minusAnnounced) {
+    minusAnnounced = true;
+    if (!plusCap) setAnnounce('−ピークが取れました。そのまま回して、＋ピークも取りましょう。');
+  }
+  if (plusCap && minusCap && !bothAnnounced) {
+    bothAnnounced = true;
+    setAnnounce('両方のピークが取れました。モーターを端末から離すと、自動で測定が終わります。');
+  }
+
+  // 自動終了： 両ピーク取得後、ロック軸の⊿が100µT未満のまま1.5秒続いたら終了
+  if (plusCap && minusCap) {
+    if (Math.abs(v) < QUIET_LIMIT) {
+      if (quietStart === null) { quietStart = now; }
+      else if (now - quietStart >= QUIET_MS) { finishMeasure(); }
+    } else {
+      quietStart = null;
+    }
+  }
+}
+
+function updatePeakUI() {
+  el('peakPlusVal').textContent = fmt(peakPlus);
+  el('peakMinusVal').textContent = fmt(peakMinus);
+  var plusCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD;
+  var minusCap = peakMinus !== null && peakMinus < -CAPTURE_THRESHOLD;
+  el('peakPlusBox').className = 'peakBox' + (plusCap ? ' captured' : '');
+  el('peakMinusBox').className = 'peakBox' + (minusCap ? ' captured' : '');
+  el('peakPlusMark').style.display = plusCap ? 'block' : 'none';
+  el('peakMinusMark').style.display = minusCap ? 'block' : 'none';
+  checkTourPeaks();
+}
+
+function updatePoleLabels() {
+  el('peakPlusPole').textContent = swapNS ? 'S極' : 'N極';
+  el('peakMinusPole').textContent = swapNS ? 'N極' : 'S極';
+}
+
+function resetPeaksOnly() {
+  peakPlus = null;
+  peakMinus = null;
+  lockedAxis = null;
+  lastPeakAt = 0;
+  quietStart = null;
+  plusAnnounced = false;
+  minusAnnounced = false;
+  bothAnnounced = false;
+  el('rowX').className = ''; el('rowY').className = ''; el('rowZ').className = '';
+  el('lockInfo').textContent = 'ロック軸： 未確定（いずれかの軸の⊿が150µTを超えると、その軸に固定されます）';
+  updatePeakUI();
+}
+
+function updateButtons() {
+  el('btnZero').disabled = phase !== 'start';
+  el('btnFinish').disabled = phase !== 'measure';
+  el('btnRemeasure').disabled = !(phase === 'measure' || phase === 'done');
+  el('btnRezero').disabled = !(phase === 'measure' || phase === 'done');
+}
+
+// ---------- ゼロ合わせ ----------
+function startZeroCollect() {
+  zeroCollect = { samples: [], startedAt: performance.now() };
+  phase = 'zeroing';
+  updateButtons();
+  setAnnounce('ゼロ合わせ中… モーターを端末から遠ざけたまま、1秒そのままにしてください。');
+}
+function finishZero() {
+  var s = zeroCollect.samples;
+  zeroCollect = null;
+  if (!s.length) {
+    phase = 'start';
+    updateButtons();
+    setAnnounce('ゼロ合わせに失敗しました。もう一度ゼロ合わせのボタンを押してください。');
+    return;
+  }
+  var sum = { x: 0, y: 0, z: 0 };
+  for (var i = 0; i < s.length; i++) { sum.x += s[i].x; sum.y += s[i].y; sum.z += s[i].z; }
+  baseline = { x: sum.x / s.length, y: sum.y / s.length, z: sum.z / s.length };
+  resetPeaksOnly();
+  phase = 'measure';
+  updateButtons();
+  setAnnounce('ゼロ合わせ完了。手順2：まず、オレンジの四角と、場所探しでピークが一番大きくなった位置が合っているか見てください。合っていたら、四角の真裏にモーターを当てて、ゆっくり1周回してください。');
+}
+
+// ---------- 測定の終了と結果 ----------
+function finishMeasure() {
+  if (phase !== 'measure') return;
+  phase = 'done';
+  stopSensor();
+  renderResult();
+  el('resultSection').style.display = 'block';
+  el('formMsg').textContent = '';
+  el('setNote').style.display = 'none';
+  updateButtons();
+  setAnnounce('測定が終わりました。結果を確認して、名前と種類を入れて保存してください。');
+  if (el('resultSection').scrollIntoView) el('resultSection').scrollIntoView();
+  if (tourStep === 4) advanceTour(5);
+}
+
+function renderResult() {
+  if (peakPlus === null || peakMinus === null) { currentResult = null; return; }
+  var plusMag = peakPlus;
+  var minusMag = Math.abs(peakMinus);
+  var nVal = swapNS ? minusMag : plusMag;
+  var sVal = swapNS ? plusMag : minusMag;
+  currentResult = { n: nVal, s: sVal, diff: Math.abs(nVal - sVal) };
+  el('resN').textContent = fmtMag(nVal) + ' µT';
+  el('resS').textContent = fmtMag(sVal) + ' µT';
+  el('resDiff').textContent = fmtMag(currentResult.diff) + ' µT';
+  el('resNG').textContent = fmtMag(nVal / 100) + ' G（参考値）';
+  el('resSG').textContent = fmtMag(sVal / 100) + ' G（参考値）';
+  el('resDiffG').textContent = fmtMag(currentResult.diff / 100) + ' G（参考値）';
+}
+
+// ---------- ガイド位置 ----------
+function applyGuide() {
+  el('guideMarker').style.left = guidePos.x + '%';
+  el('guideMarker').style.top = guidePos.y + '%';
+  el('guidePosText').textContent = '現在の位置： 横 ' + guidePos.x.toFixed(0) + '% ／ 縦 ' + guidePos.y.toFixed(0) + '%';
+  if (tourStep === 4 && tourBeat === 1) { positionBubble(); }
+}
+function moveGuide(dx, dy) {
+  guidePos.x = clampNum(guidePos.x + dx * guideStep, 4, 96);
+  guidePos.y = clampNum(guidePos.y + dy * guideStep, 4, 96);
+  applyGuide();
+  el('guideMsg').textContent = '';
+}
+function updateStepButtons() {
+  el('btnStepSmall').className = 'stepBtn' + (guideStep === STEP_SMALL ? ' stepOn' : '');
+  el('btnStepLarge').className = 'stepBtn' + (guideStep === STEP_LARGE ? ' stepOn' : '');
+}
+
+// ガイドのドラッグ操作（Pointer Events：指でもマウスでも動く）
+// 輪郭のどこを押しても、その点へ四角が移ってそのままドラッグが始まる。
+var guideDragging = false;
+function setGuideFromClientPoint(clientX, clientY) {
+  var rect = el('phoneOutline').getBoundingClientRect();
+  if (!rect || !rect.width || !rect.height) return;
+  guidePos.x = clampNum((clientX - rect.left) / rect.width * 100, 4, 96);
+  guidePos.y = clampNum((clientY - rect.top) / rect.height * 100, 4, 96);
+  applyGuide();
+}
+function onGuidePointerDown(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  guideDragging = true;
+  el('guideMsg').textContent = '';
+  var outline = el('phoneOutline');
+  if (outline.setPointerCapture && ev && ev.pointerId !== undefined && ev.pointerId !== null) {
+    try { outline.setPointerCapture(ev.pointerId); } catch (e) {}
+  }
+  setGuideFromClientPoint(ev.clientX, ev.clientY);
+}
+function onGuidePointerMove(ev) {
+  if (!guideDragging) return;
+  setGuideFromClientPoint(ev.clientX, ev.clientY);
+}
+function onGuidePointerUp(ev) {
+  if (!guideDragging) return;
+  guideDragging = false;
+}
+el('phoneOutline').addEventListener('pointerdown', onGuidePointerDown);
+el('phoneOutline').addEventListener('pointermove', onGuidePointerMove);
+el('phoneOutline').addEventListener('pointerup', onGuidePointerUp);
+el('phoneOutline').addEventListener('pointercancel', onGuidePointerUp);
+
+// ---------- 記録の表示 ----------
+function dateText(ts) {
+  try {
+    var d = new Date(ts);
+    if (!isNaN(d.getTime())) return d.toLocaleString('ja-JP');
+  } catch (e) {}
+  return String(ts || '');
+}
+function renderRecords() {
+  var recs = loadRecords();
+  if (!recs.length) {
+    el('recordsList').innerHTML = '<p class="note">まだ記録がありません。</p>';
+    return;
+  }
+  var html = '';
+  for (var i = recs.length - 1; i >= 0; i--) {
+    var r = recs[i];
+    html += '<div class="recRow"><div class="recMain"><b>' + esc(r.name) + '</b>　' + esc(r.type) +
+      '<br><span class="recSub">' + esc(dateText(r.ts)) +
+      ' / N ' + fmtMag(r.n) + ' µT / S ' + fmtMag(r.s) + ' µT / 差 ' + fmtMag(r.diff) + ' µT</span></div>' +
+      '<button class="delBtn" data-del="' + i + '">削除</button></div>';
+  }
+  el('recordsList').innerHTML = html;
+}
+function renderExisting() {
+  var recs = loadRecords();
+  var seen = {};
+  var order = [];
+  for (var i = 0; i < recs.length; i++) {
+    if (!seen.hasOwnProperty(recs[i].name)) order.push(recs[i].name);
+    seen[recs[i].name] = recs[i].type;
+  }
+  var html = '<option value="">過去のモーターから選ぶ</option>';
+  for (var j = order.length - 1; j >= 0; j--) {
+    html += '<option value="' + esc(order[j]) + '" data-type="' + esc(seen[order[j]]) + '">' + esc(order[j]) + '</option>';
+  }
+  el('existingSelect').innerHTML = html;
+}
+function setTypeValue(tp) {
+  var sel = el('typeSel');
+  var known = ['ノーマル', 'トルクチューン', 'レブチューン', 'アトミックチューン', 'ライトダッシュ', 'ハイパーダッシュ', 'マッハダッシュ'];
+  var isKnown = false;
+  for (var i = 0; i < known.length; i++) if (known[i] === tp) isKnown = true;
+  if (isKnown) {
+    sel.value = tp;
+    el('otherTypeWrap').style.display = 'none';
+  } else {
+    sel.value = 'その他';
+    el('otherType').value = (tp && tp !== 'その他') ? tp : '';
+    el('otherTypeWrap').style.display = 'block';
+  }
+}
+
+// ---------- 保存 ----------
+function doSave(withSet) {
+  if (!currentResult) { el('formMsg').textContent = '先に測定を終えてください。'; return; }
+  var motorNameVal = (el('motorName').value || '').replace(/^\s+|\s+$/g, '');
+  if (!motorNameVal) { el('formMsg').textContent = 'モーター名を入力してください。'; return; }
+  var tp = el('typeSel').value;
+  if (tp === 'その他') {
+    var ot = (el('otherType').value || '').replace(/^\s+|\s+$/g, '');
+    tp = ot || 'その他';
+  }
+  var rec = {
+    ts: new Date().toISOString(),
+    name: motorNameVal,
+    type: tp,
+    n: round1(currentResult.n),
+    s: round1(currentResult.s),
+    diff: round1(currentResult.diff),
+    unit: 'µT'
+  };
+  var recs = loadRecords();
+  recs.push(rec);
+  saveRecords(recs);
+  renderRecords();
+  renderExisting();
+  if (withSet) {
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify({ record: rec, savedAt: new Date().toISOString() })); } catch (e) {}
+    el('formMsg').textContent = '';
+    el('setNote').style.display = 'block';
+    setTimeout(function () { window.location.href = 'tidy1.html'; }, 1500);
+  } else {
+    el('formMsg').textContent = '保存しました。';
+    if (tourStep === 5) advanceTour(6);
+  }
+}
+
+// ---------- 使い方ガイド（吹き出しツアー） ----------
+var tourStep = 0;
+var tourBeat = 0;
+var tourHighlighted = null;
+var tourSectionEl = null;
+var tourBeatTexts = {
+  1: 'まず、オレンジの四角と、場所探しでピークが一番大きくなった位置が合っているか見てください。ずれていたら、四角を動かしてピークの位置に合わせ、場所を保存するを押してください。合っていたら、オレンジの四角の真裏にモーターを当てて、ゆっくり1周回してください。モーターを回すのは裏側です。',
+  2: '片方のピークが取れました。そのままゆっくり回して、もう片方も取ります。オレンジに変わった箱が、取れた合図です。',
+  3: '両方のピークが取れました。モーターをスマホから離してください。離すと自動で測定が終わります。'
+};
+var tourTexts = {
+  1: 'まずここを押して、センサーの場所を探します。',
+  2: '裏側で数字が一番大きくなる場所に、点滅しているオレンジの四角を合わせたら、これを押します。場所の保存です。',
+  3: 'モーターをスマホから離して、これを押します。',
+  5: '結果が出ました。名前と種類を入れて、これで結果を保存します。',
+  6: 'これで1回の測定の流れは終わりです。おつかれさまでした。'
+};
+function tourDone() {
+  try { return localStorage.getItem(TOUR_KEY) === '1'; } catch (e) { return false; }
+}
+function markTourDone() {
+  try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) {}
+}
+function peakBeat() {
+  var plusCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD;
+  var minusCap = peakMinus !== null && peakMinus < -CAPTURE_THRESHOLD;
+  if (plusCap && minusCap) return 3;
+  if (plusCap || minusCap) return 2;
+  return 1;
+}
+function tourTargetFor(step) {
+  if (step === 1) return el('btnSearch');
+  if (step === 2) return el('btnDecidePos');
+  if (step === 3) return el('btnZero');
+  if (step === 4) {
+    if (tourBeat === 2) return el('peakPlusBox').classList.contains('captured') ? el('peakMinusBox') : el('peakPlusBox');
+    if (tourBeat === 3) return el('peakRow');
+    return el('phoneOutline');
+  }
+  if (step === 5 || step === 6) return el('btnSaveOnly');
+  return null;
+}
+function tourSectionFor(step) {
+  if (step === 1 || step === 2) return el('searchArea');
+  if (step === 3) return el('measureSection');
+  if (step === 4) return (tourBeat === 2 || tourBeat === 3) ? el('measureSection') : el('guideSection');
+  if (step === 5 || step === 6) return el('saveSection');
+  return null;
+}
+function clearTourHighlight() {
+  if (tourHighlighted) { tourHighlighted.classList.remove('tourTarget'); tourHighlighted = null; }
+}
+function clearTourSection() {
+  if (tourSectionEl) { tourSectionEl.classList.remove('tourSection'); tourSectionEl = null; }
+}
+function placeBubbleRight(b, tail, sx, sy, vw, vh) {
+  var mr = el('guideMarker').getBoundingClientRect();
+  var leftDoc = mr.right + sx + 12;
+  var avail = sx + vw - 6 - leftDoc;
+  if (avail < 150) return false;
+  b.style.width = Math.min(280, avail) + 'px';
+  var bh = b.offsetHeight || 90;
+  var centerDoc = mr.top + sy + mr.height / 2;
+  var topDoc = clampNum(centerDoc - bh / 2, sy + 6, Math.max(sy + 6, sy + vh - bh - 6));
+  b.style.left = leftDoc + 'px';
+  b.style.top = topDoc + 'px';
+  b.classList.add('tailLeft');
+  b.classList.remove('tailUp');
+  b.classList.remove('tailDown');
+  tail.style.left = '';
+  tail.style.top = clampNum(centerDoc - topDoc - 8, 10, Math.max(10, bh - 26)) + 'px';
+  b.setAttribute('data-placement', 'right');
+  return true;
+}
+function positionBubble() {
+  if (tourStep === 0 || !tourHighlighted) return;
+  var b = el('tourBubble');
+  var tail = el('tourTail');
+  var sx = window.scrollX || 0;
+  var sy = window.scrollY || 0;
+  var vw = document.documentElement.clientWidth || window.innerWidth || 360;
+  var vh = window.innerHeight || 640;
+  if (tourStep === 4 && tourBeat === 1 && placeBubbleRight(b, tail, sx, sy, vw, vh)) return;
+  b.style.width = '';
+  b.classList.remove('tailLeft');
+  tail.style.top = '';
+  var r = tourHighlighted.getBoundingClientRect();
+  var bw = b.offsetWidth || 280;
+  var bh = b.offsetHeight || 90;
+  var gap = 14;
+  var placeBelow = (vh - r.bottom >= bh + gap + 8) || (r.top < bh + gap + 8);
+  var topDoc;
+  if (placeBelow) {
+    topDoc = r.bottom + sy + gap;
+    b.classList.add('tailUp');
+    b.classList.remove('tailDown');
+    b.setAttribute('data-placement', 'below');
+  } else {
+    topDoc = r.top + sy - bh - gap;
+    b.classList.add('tailDown');
+    b.classList.remove('tailUp');
+    b.setAttribute('data-placement', 'above');
+  }
+  var centerDoc = r.left + sx + r.width / 2;
+  var leftDoc = clampNum(centerDoc - bw / 2, sx + 6, Math.max(sx + 6, sx + vw - bw - 6));
+  b.style.left = leftDoc + 'px';
+  b.style.top = topDoc + 'px';
+  tail.style.left = clampNum(centerDoc - leftDoc - 8, 10, Math.max(10, bw - 26)) + 'px';
+}
+function showTourStep() {
+  clearTourHighlight();
+  clearTourSection();
+  var b = el('tourBubble');
+  if (tourStep === 0) { b.style.display = 'none'; el('searchNote').classList.remove('noteBlink'); return; }
+  if (tourStep === 4 && tourBeat === 0) { tourBeat = peakBeat(); }
+  var t = tourTargetFor(tourStep);
+  if (!t) { endTour(); return; }
+  tourHighlighted = t;
+  t.classList.add('tourTarget');
+  var sec = tourSectionFor(tourStep);
+  if (sec) { tourSectionEl = sec; sec.classList.add('tourSection'); }
+  el('tourBubbleText').textContent = (tourStep === 4) ? tourBeatTexts[tourBeat] : tourTexts[tourStep];
+  if (tourStep === 2) { el('searchNote').classList.add('noteBlink'); }
+  else { el('searchNote').classList.remove('noteBlink'); }
+  el('btnTourQuit').style.display = (tourStep === 6) ? 'none' : '';
+  el('btnTourClose').style.display = (tourStep === 6) ? '' : 'none';
+  b.style.display = 'block';
+  if (t.scrollIntoView) { try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  positionBubble();
+  setTimeout(positionBubble, 400);
+}
+function checkTourPeaks() {
+  if (tourStep !== 4) return;
+  var beat = peakBeat();
+  if (beat === tourBeat) return;
+  tourBeat = beat;
+  showTourStep();
+}
+function advanceTour(n) {
+  if (n !== 4) { tourBeat = 0; }
+  tourStep = n;
+  showTourStep();
+}
+function endTour() {
+  if (tourStep !== 0) markTourDone();
+  tourStep = 0;
+  tourBeat = 0;
+  clearTourHighlight();
+  clearTourSection();
+  el('searchNote').classList.remove('noteBlink');
+  var b = el('tourBubble');
+  b.style.display = 'none';
+  b.classList.remove('tailUp');
+  b.classList.remove('tailDown');
+  b.classList.remove('tailLeft');
+  b.removeAttribute('data-placement');
+  b.style.width = '';
+  el('tourTail').style.left = '';
+  el('tourTail').style.top = '';
+}
+function startTour() {
+  tourBeat = 0;
+  tourStep = 1;
+  showTourStep();
+}
+el('btnTourQuit').addEventListener('click', endTour);
+el('btnTourClose').addEventListener('click', endTour);
+el('btnTourAgain').addEventListener('click', function () { startTour(); });
+window.addEventListener('resize', function () { positionBubble(); });
+
+// ---------- 説明書 ----------
+function openManual() { el('manualOverlay').classList.add('show'); }
+function closeManual() { el('manualOverlay').classList.remove('show'); }
+el('btnManual').addEventListener('click', openManual);
+el('btnManualCloseTop').addEventListener('click', closeManual);
+el('btnManualCloseBottom').addEventListener('click', closeManual);
+
+// ---------- イベント ----------
+el('btnUp').addEventListener('click', function () { moveGuide(0, -1); });
+el('btnDown').addEventListener('click', function () { moveGuide(0, 1); });
+el('btnLeft').addEventListener('click', function () { moveGuide(-1, 0); });
+el('btnRight').addEventListener('click', function () { moveGuide(1, 0); });
+el('btnStepSmall').addEventListener('click', function () { guideStep = STEP_SMALL; updateStepButtons(); });
+el('btnStepLarge').addEventListener('click', function () { guideStep = STEP_LARGE; updateStepButtons(); });
+el('btnGuideSave').addEventListener('click', function () {
+  saveGuide();
+  el('guideMsg').textContent = '場所を保存しました。';
+});
+el('btnGuideReset').addEventListener('click', function () {
+  guidePos.x = guideSavedPos.x;
+  guidePos.y = guideSavedPos.y;
+  applyGuide();
+  el('guideMsg').textContent = '保存した場所に戻しました。';
+});
+el('btnSearch').addEventListener('click', async function () {
+  el('searchSection').style.display = 'block';
+  searchActive = true;
+  if (tourStep === 1) advanceTour(2);
+  var ok = await ensureSensor();
+  if (!ok) setAnnounce('センサーを開始できませんでした。接続先の表示を確認してください。');
+});
+el('btnDecidePos').addEventListener('click', function () {
+  saveGuide();
+  searchActive = false;
+  el('searchSection').style.display = 'none';
+  el('guideMsg').textContent = 'センサーの場所を保存しました。';
+  setAnnounce('センサーの場所を保存しました。手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
+  if (!el('btnAdjustPlace')) {
+    var adj = document.createElement('button');
+    adj.id = 'btnAdjustPlace';
+    adj.textContent = '場所を調整する';
+    adj.addEventListener('click', function () {
+      var g = el('guideSection');
+      if (g && g.scrollIntoView) { try { g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    });
+    el('searchBtnRow').appendChild(adj);
+  }
+  if (tourStep === 2) advanceTour(3);
+});
+
+el('btnZero').addEventListener('click', async function () {
+  var ok = await ensureSensor();
+  if (!ok) { setAnnounce('センサーを開始できませんでした。接続先の表示を確認してください。'); return; }
+  startZeroCollect();
+  if (tourStep === 3) advanceTour(4);
+});
+el('btnFinish').addEventListener('click', function () {
+  var plusCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD;
+  var minusCap = peakMinus !== null && peakMinus < -CAPTURE_THRESHOLD;
+  if (!plusCap || !minusCap) {
+    setAnnounce('まだ両方のピークが取れていません。そのままゆっくり回してください。');
+    return;
+  }
+  finishMeasure();
+});
+el('btnRemeasure').addEventListener('click', async function () {
+  el('resultSection').style.display = 'none';
+  resetPeaksOnly();
+  if (!running) {
+    var ok = await ensureSensor();
+    if (!ok) { setAnnounce('センサーを開始できませんでした。接続先の表示を確認してください。'); return; }
+  }
+  phase = 'measure';
+  updateButtons();
+  setAnnounce('手順2：まず、オレンジの四角と、場所探しでピークが一番大きくなった位置が合っているか見てください。合っていたら、四角の真裏にモーターを当てて、ゆっくり1周回してください。');
+});
+el('btnRezero').addEventListener('click', function () {
+  baseline = null;
+  resetPeaksOnly();
+  el('resultSection').style.display = 'none';
+  phase = 'start';
+  updateButtons();
+  setAnnounce('手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
+});
+
+el('swapNS').addEventListener('change', function () {
+  swapNS = !!el('swapNS').checked;
+  try { localStorage.setItem(SWAP_KEY, swapNS ? '1' : '0'); } catch (e) {}
+  updatePoleLabels();
+  if (phase === 'done') renderResult();
+});
+el('typeSel').addEventListener('change', function () {
+  el('otherTypeWrap').style.display = el('typeSel').value === 'その他' ? 'block' : 'none';
+});
+el('existingSelect').addEventListener('change', function () {
+  var sel = el('existingSelect');
+  if (!sel.value) return;
+  el('motorName').value = sel.value;
+  var opt = sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex] : null;
+  var tp = opt && opt.getAttribute ? opt.getAttribute('data-type') : '';
+  if (tp) setTypeValue(tp);
+});
+el('btnSaveOnly').addEventListener('click', function () { doSave(false); });
+el('btnSaveSet').addEventListener('click', function () { doSave(true); });
+el('recordsList').addEventListener('click', function (ev) {
+  var t = ev.target;
+  if (!t || !t.getAttribute) return;
+  var idx = t.getAttribute('data-del');
+  if (idx === null || idx === undefined) return;
+  if (!window.confirm('この記録を削除しますか？')) return;
+  var recs = loadRecords();
+  recs.splice(parseInt(idx, 10), 1);
+  saveRecords(recs);
+  renderRecords();
+  renderExisting();
+});
+
+// ---------- 初期化 ----------
+el('swapNS').checked = swapNS;
+updateStepButtons();
+applyGuide();
+if (!guidePos.saved) el('guideFirstNote').style.display = 'block';
+updatePoleLabels();
+updatePeakUI();
+updateButtons();
+renderRecords();
+renderExisting();
+checkSource();
+if (!tourDone()) startTour();
+</script>
+</body>
+</html>
