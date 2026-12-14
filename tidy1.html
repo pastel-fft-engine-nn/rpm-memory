@@ -65755,7 +65755,9 @@ try {
       screen and fades away, mirroring the RPM screen's
       Easy/Standard mode OSD (#modeOsd232: 1.45s animation, class
       cleared at 1650ms, pointer-events:none, auto-fit font) with
-      a somewhat higher peak opacity: .38 here vs .22 there.
+      a somewhat higher peak opacity: .55 here vs .22 there
+      (originally .38; raised to .55 in tidy8 at the user's
+      device-feedback request, 2026-12-14).
       Scope limits, by design:
       - Only module CHANGES show it (re-tapping the current
         module in the drawer does not re-flash).
@@ -65787,7 +65789,7 @@ try {
       return 'body.shell-at-' + s + ' > #tidyModOsd:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn){display:block!important}';
     }).join(''),
     '#tidyModOsd.showT3{animation:tidyModOsdFade 1.45s ease-out forwards}',
-    '@keyframes tidyModOsdFade{0%{opacity:0}14%{opacity:.38}52%{opacity:.38}100%{opacity:0}}'
+    '@keyframes tidyModOsdFade{0%{opacity:0}14%{opacity:.55}52%{opacity:.55}100%{opacity:0}}'
   ].join('\n');
   var st = document.createElement('style');
   st.id = 'tidy3Css';
@@ -66170,6 +66172,59 @@ try {
     window.renderPhotos45 = wph7;
   }
   window.__tidy7 = true;
+})();
+</script>
+<script>
+/* ===== tidy8 (2026-12-14): device-feedback round 3 =====
+   1. Fade name stronger: the tidy3 keyframes now peak at
+      opacity .55 (was .38) -- edited in the tidy3 block above;
+      duration, position, colour, suppression rules unchanged.
+   2. Motor ledger content raised: the ledger wrap already
+      reserves the header strip's space (tidyHdr: wrap
+      padding-top = safe-area + 46px, strip bottom = safe-area
+      + 44px), and .lg-inner then added the base design's own
+      legacy top padding (safe-area + 34px) on top of that, so
+      the first content sat at safe-area + 80px with ~36px of
+      empty space under the strip (and the safe-area counted
+      twice). The rule below trims the inner top padding to
+      6px, so the first content starts at safe-area + 52px,
+      8px under the strip, clear of the strip and of the
+      ledger help button (top 6..44). Only the motor ledger
+      changes: the machine ledger's .ml-inner and the tire
+      ledger's .tl214-inner carry the same legacy 34px in
+      their own separate rules (same symptom, not shared
+      code), and they are left as they are in this round.
+   3. Pseudo-run machine selection before fullscreen:
+      checked, no change. The course-card panel already
+      carries the machine select as the panel's first row
+      (csSimHtml's machine row, inserted ahead of the motor
+      unit row), outside fullscreen, wired to the same
+      machSelMemP1 / __physP1MachinePick state the run reads;
+      the tidy6 origin line already renders under it and
+      follows the same show/hide rule. The fullscreen
+      settings area has no machine select of its own -- it
+      mirrors the card panel's motor/RPM/gear/tire, and the
+      fullscreen run reads the card panel's config.
+   4. Secret coefficient buttons: checked, no change. The
+      production gate is already present in this file,
+      byte-identical to p1exp14: the panel builder renders
+      the coefficient row only while window.__coefShown270
+      is on (structural -- absent from the DOM otherwise),
+      the flag starts false on every load, the ritual is the
+      production one (hold the saved-courses Reset button
+      30+ seconds to arm, then set that screen's date input
+      to 1983-04-24 to toggle), with the p1exp14 arm-leak
+      hardening (arm set only while the press is held,
+      cancelled on release/blur/page-hide, 60-second expiry),
+      plus the proto273 stylesheet gate as a second layer.
+      Verified end to end in verify-tidy8-ritual.js. */
+(function () {
+  'use strict';
+  var st = document.createElement('style');
+  st.id = 'tidy8Css';
+  st.textContent = '#shellLedgerWrap .lg-inner{padding-top:6px}';
+  document.head.appendChild(st);
+  window.__tidy8 = true;
 })();
 </script>
 </html>
