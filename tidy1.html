@@ -60387,10 +60387,11 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
       else if (oc.indexOf("lgGoUnit('runs'") >= 0) renameBtn(el, '走行記録で見る');
       else if (oc.indexOf("lgGoUnit('sw'") >= 0) renameBtn(el, 'ストップウォッチで見る');
       else if (oc.indexOf("lgGoUnit('analysis'") >= 0) renameBtn(el, '解析で見る');
-      else if (oc.indexOf("phGo138('unit')") >= 0) renameBtn(el, '台帳で見る');
-      else if (oc.indexOf("phGo138('run')") >= 0) renameBtn(el, '走行記録で見る');
-      else if (oc.indexOf("phGo138('course')") >= 0) renameBtn(el, 'コースで見る');
-      else if (oc.indexOf("phGo138('machine')") >= 0) renameBtn(el, 'マシンで見る');
+      else if (oc.indexOf("phGo138('unit'") >= 0) renameBtn(el, '台帳で見る');
+      else if (oc.indexOf("phGo138('run'") >= 0) renameBtn(el, '走行記録で見る');
+      else if (oc.indexOf("phGo138('course'") >= 0) renameBtn(el, 'コースで見る');
+      else if (oc.indexOf("phGo138('machine'") >= 0) renameBtn(el, 'マシンで見る');
+      else if (oc.indexOf("phGo138('event'") >= 0) renameBtn(el, 'カレンダーで見る');
       else if (oc.indexOf('shellMachineOpen150') >= 0) renameBtn(el, 'マシンで見る');
       else if (oc.indexOf('calJumpCourse46') >= 0 && el.tagName === 'BUTTON') renameBtn(el, 'コースで見る');
     });
@@ -66103,6 +66104,7 @@ try {
       else if (oc.indexOf("phGo138('run'") >= 0) rename(el, 'View in Run Records');
       else if (oc.indexOf("phGo138('course'") >= 0) rename(el, 'View in Courses');
       else if (oc.indexOf("phGo138('machine'") >= 0) rename(el, 'View in Machine Ledger');
+      else if (oc.indexOf("phGo138('event'") >= 0) rename(el, 'View in Calendar');
       else if (oc.indexOf('shellMachineOpen150') >= 0) rename(el, 'View in Machine Ledger');
       else if (oc.indexOf('calJumpCourse46') >= 0 && el.tagName === 'BUTTON') rename(el, 'View in Courses');
     });
@@ -66136,6 +66138,38 @@ try {
   setInterval(tidy6Tick, 700);
   window.__tidy6Tick = tidy6Tick;
   window.__tidy6 = { insertSetRows: insertSetRows, syncOrigin: syncOrigin, applyEnNames: applyEnNames };
+})();
+</script>
+<script>
+/* ===== tidy7 (2026-12-14): photo detail link buttons join the name
+   unification in Japanese too =====
+   The leak: phDetailHtml45 builds its used-in buttons as
+   phGo138('type','id') (two arguments), but tidy1's unifyNames
+   searched for phGo138('unit') with a closing paren, so the
+   Japanese patterns never matched and the buttons kept the
+   generic 見る. The English pass in tidy6 searched by prefix
+   and worked. The tidy1 patterns are now prefix searches too
+   (unit/run/course/machine, plus event -> カレンダーで見る,
+   the label the base app itself uses for the calendar
+   destination in the map popup; English: View in Calendar).
+   This block only adds the same immediate-after-render rename
+   for Japanese that tidy6 already performs for English: the
+   photos module re-renders its detail view on its own cadence,
+   which would otherwise restore the base 見る label until the
+   next 700ms tidy tick. */
+(function () {
+  'use strict';
+  if (typeof window.renderPhotos45 === 'function' && !window.renderPhotos45.__tidy7Wrapped) {
+    var prevPh7 = window.renderPhotos45;
+    var wph7 = function () {
+      var r = prevPh7.apply(this, arguments);
+      try { if (typeof window.__tidyTick === 'function') window.__tidyTick(); } catch (e) {}
+      return r;
+    };
+    wph7.__tidy7Wrapped = true;
+    window.renderPhotos45 = wph7;
+  }
+  window.__tidy7 = true;
 })();
 </script>
 </html>
