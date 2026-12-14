@@ -8,7 +8,7 @@
   :root { --accent:#ff6600; --ink:#1a1a1a; --sub:#666; --line:#ddd; --warn:#d40000; }
   html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   * { box-sizing:border-box; }
-  body { margin:0; padding:10px 12px 20px; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  body { margin:0; padding:calc(10px + env(safe-area-inset-top, 0px)) 12px 20px; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink); background:#fff; font-size:15px; }
   .slimBar { padding:0 0 6px; }
   .backBtn { padding:6px 10px; font-size:13.5px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); text-decoration:none; white-space:nowrap; display:inline-block; }
   .titleRow { display:flex; align-items:center; gap:8px; }
@@ -16,7 +16,6 @@
   .guideLink { background:none; border:none; padding:4px 2px; font-size:14px; color:var(--accent); text-decoration:underline; white-space:nowrap; cursor:pointer; }
   .rpmBackBtn { padding:6px 10px; font-size:13.5px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); white-space:nowrap; flex:0 0 auto; cursor:pointer; }
   #satWarn { display:none; margin:8px 0 0; padding:8px 10px; border-radius:8px; background:#ffecec; color:var(--warn); font-weight:700; font-size:14px; line-height:1.5; }
-  #announce { margin:8px 0 0; padding:7px 10px; border:1px solid var(--accent); border-radius:8px; background:#fff8f2; font-size:14px; font-weight:700; line-height:1.5; }
   button { padding:10px 8px; font-size:15px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
   button:disabled { opacity:.4; }
@@ -83,7 +82,10 @@
   .stepOn { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
   #detailGuideBox button { width:100%; margin-top:8px; }
   /* 使い方ガイド（吹き出しツアー） */
-  #tourBubble { position:absolute; z-index:60; width:280px; max-width:calc(100vw - 20px); background:#fff; border:2px solid var(--accent); border-radius:12px; padding:10px 12px; box-shadow:0 4px 16px rgba(0,0,0,.18); font-size:14.5px; line-height:1.6; }
+  /* 吹き出し本体はクリックを横取りしない（中のボタンだけ押せる）。
+     位置がずれてボタンの上に被さっても、下のボタンが押せるようにするため。 */
+  #tourBubble { position:absolute; z-index:60; width:280px; max-width:calc(100vw - 20px); background:#fff; border:2px solid var(--accent); border-radius:12px; padding:10px 12px; box-shadow:0 4px 16px rgba(0,0,0,.18); font-size:14.5px; line-height:1.6; pointer-events:none; }
+  #tourBubble .tourBtnRow button { pointer-events:auto; }
   .tourBtnRow { display:flex; align-items:center; justify-content:space-between; margin-top:6px; min-height:30px; }
   #btnTourClose { padding:7px 16px; font-size:14px; }
   #tourTail { position:absolute; width:15px; height:15px; background:#fff; transform:rotate(45deg); }
@@ -122,7 +124,6 @@
 </div>
 
 <div id="satWarn">振り切れ警告：モーターが近すぎます。少し離してください（センサーの上限、約±4900µTに近い値です）。</div>
-<div id="announce">手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。</div>
 
 <div class="section" id="guideSection">
   <div class="guideFlex">
@@ -414,7 +415,38 @@ function esc(s) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-function setAnnounce(text) { el('announce').textContent = text; }
+// 案内文の出し先は、対象ボタンのそばに出る吹き出しだけ（大きな手順枠は置かない）。
+// ツアー表示中はツアーの吹き出しの文面を差し替え、ツアーが無い時は吹き出しを
+// 今の手順に合うボタンのそばへ一時的に出す。
+var lastAnnounceText = '';
+var announceAnchorEl = null;
+function announceTargetFor() {
+  if (phase === 'done') return el('btnSaveOnly');
+  if (phase === 'measure') return el('phoneOutline');
+  if (searchActive) return el('btnColDecide');
+  return el('btnColZero');
+}
+function setAnnounce(text) {
+  lastAnnounceText = text;
+  if (tourStep !== 0) {
+    el('tourBubbleText').textContent = text;
+    positionBubble();
+    return;
+  }
+  announceAnchorEl = announceTargetFor();
+  el('tourBubbleText').textContent = text;
+  el('btnTourQuit').style.display = 'none';
+  el('btnTourClose').style.display = '';
+  el('tourBubble').style.display = 'block';
+  scrollTourTargetIntoView(announceAnchorEl);
+  positionBubble();
+  setTimeout(positionBubble, 400);
+}
+function hideAnnounceBubble() {
+  if (tourStep !== 0) return;
+  announceAnchorEl = null;
+  el('tourBubble').style.display = 'none';
+}
 
 // ---------- 保存データの読み書き ----------
 function loadGuide() {
@@ -782,8 +814,22 @@ function clearResult() {
 
 // ---------- ガイド位置 ----------
 function applyGuide() {
-  el('guideMarker').style.left = guidePos.x + '%';
-  el('guideMarker').style.top = guidePos.y + '%';
+  // 表示だけの調整：四角が輪郭の外へはみ出さないよう、描く位置だけを内側に収める。
+  // 保存される位置（guidePos）や「現在の位置」の表示、ドラッグの割合は変えない。
+  var markerEl = el('guideMarker');
+  var outlineEl = el('phoneOutline');
+  var dispX = guidePos.x;
+  var dispY = guidePos.y;
+  var ow = outlineEl.clientWidth, oh = outlineEl.clientHeight;
+  var mw = markerEl.offsetWidth, mh = markerEl.offsetHeight;
+  if (ow > 0 && oh > 0 && mw > 0 && mh > 0) {
+    var halfWPct = (mw / 2) / ow * 100;
+    var halfHPct = (mh / 2) / oh * 100;
+    dispX = clampNum(guidePos.x, halfWPct, 100 - halfWPct);
+    dispY = clampNum(guidePos.y, halfHPct, 100 - halfHPct);
+  }
+  markerEl.style.left = dispX + '%';
+  markerEl.style.top = dispY + '%';
   el('guidePosText').textContent = '現在の位置： 横 ' + guidePos.x.toFixed(0) + '% ／ 縦 ' + guidePos.y.toFixed(0) + '%';
   refreshFlowButtons();
   if (tourStep === 4 && tourBeat === 1) { positionBubble(); }
@@ -1000,7 +1046,8 @@ function placeBubbleRight(b, tail, sx, sy, vw, vh) {
   return true;
 }
 function positionBubble() {
-  if (tourStep === 0 || !tourHighlighted) return;
+  var anchor = tourHighlighted || announceAnchorEl;
+  if (!anchor) return;
   var b = el('tourBubble');
   var tail = el('tourTail');
   var sx = window.scrollX || 0;
@@ -1011,7 +1058,7 @@ function positionBubble() {
   b.style.width = '';
   b.classList.remove('tailLeft');
   tail.style.top = '';
-  var r = tourHighlighted.getBoundingClientRect();
+  var r = anchor.getBoundingClientRect();
   var bw = b.offsetWidth || 280;
   var bh = b.offsetHeight || 90;
   var gap = 14;
@@ -1046,6 +1093,7 @@ function scrollTourTargetIntoView(t) {
   if (t.scrollIntoView) { try { t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
 }
 function showTourStep() {
+  announceAnchorEl = null;
   clearTourHighlight();
   clearTourSection();
   var b = el('tourBubble');
@@ -1081,6 +1129,7 @@ function endTour() {
   if (tourStep !== 0) markTourDone();
   tourStep = 0;
   tourBeat = 0;
+  announceAnchorEl = null;
   clearTourHighlight();
   clearTourSection();
   var b = el('tourBubble');
@@ -1095,11 +1144,16 @@ function endTour() {
 }
 function startTour() {
   tourBeat = 0;
-  tourStep = 1;
+  announceAnchorEl = null;
+  // 場所が保存済みなら、探す・決めるの段は前回までに終わっているので、
+  // 吹き出しは今の手順であるゼロ合わせのそばから始める（モックと同じ）。
+  tourStep = guidePos.saved ? 3 : 1;
   showTourStep();
 }
 el('btnTourQuit').addEventListener('click', endTour);
-el('btnTourClose').addEventListener('click', endTour);
+el('btnTourClose').addEventListener('click', function () {
+  if (tourStep === 0) { hideAnnounceBubble(); } else { endTour(); }
+});
 el('btnTourAgain').addEventListener('click', function () { startTour(); });
 window.addEventListener('resize', function () { positionBubble(); });
 
@@ -1262,15 +1316,35 @@ checkSource();
 // 開いた時は、題名の行が画面の上に来る位置で表示する（WebViewが前回のスクロール
 // 位置を復元して、途中から開いてしまうのを防ぐ）
 if ('scrollRestoration' in window.history) { try { window.history.scrollRestoration = 'manual'; } catch (e) {} }
+// 画面上部の安全域（ステータスバーやノッチの分）を測る。題名がその下に
+// 潜らないよう、スクロール量から差し引くために使う。
+function safeAreaTopInset() {
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top, 0px);visibility:hidden;pointer-events:none;';
+  document.body.appendChild(probe);
+  var h = probe.getBoundingClientRect().height;
+  if (probe.parentNode) probe.parentNode.removeChild(probe);
+  return h || 0;
+}
 function scrollToTitle() {
   var t = el('titleRow');
   if (!t) { window.scrollTo(0, 0); return; }
-  var y = t.getBoundingClientRect().top + (window.scrollY || 0);
+  // 固定値ではなく、その時点の題名の実際の位置から計算する
+  var y = t.getBoundingClientRect().top + (window.scrollY || 0) - safeAreaTopInset();
   window.scrollTo(0, Math.max(0, y));
 }
+// レイアウトが落ち着いてからも位置を言い直す（読み込み直後はフォントや
+// WebView側の都合で題名の位置がずれることがあるため）
+function settleToTitle() {
+  scrollToTitle();
+  if (window.requestAnimationFrame) {
+    window.requestAnimationFrame(function () { scrollToTitle(); positionBubble(); });
+  }
+  setTimeout(function () { scrollToTitle(); positionBubble(); }, 350);
+}
 scrollToTitle();
-window.addEventListener('load', function () { scrollToTitle(); });
-window.addEventListener('pageshow', function () { scrollToTitle(); });
+window.addEventListener('load', settleToTitle);
+window.addEventListener('pageshow', settleToTitle);
 if (!tourDone()) startTour();
 </script>
 </body>
