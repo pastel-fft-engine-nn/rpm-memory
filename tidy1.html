@@ -66274,4 +66274,161 @@ try {
   window.__tidy9 = true;
 })();
 </script>
+<script>
+/* ===== tidy10 (2026-12-15): the two approved improvements =====
+   1. Fade-name strength is adjustable. The module-name fade
+      (tidy3's #tidyModOsd) gains a 3-step setting inside the
+      common settings overlay: 薄い (peak opacity .38, the
+      original tidy3 value), 普通 (.55, the value decided in
+      tidy8 and the default), 濃い (.75). The choice persists
+      in localStorage 'tidyOsdLv10' and is applied as a level
+      class on the OSD element selecting one of two extra
+      keyframes variants below; the longhand animation-name
+      overrides tidy3's shorthand by specificity (ID + 2
+      classes beat ID + 1 class), so the duration, timing,
+      centre position, colour, suppression rules and
+      pointer-events behaviour are tidy3's, untouched.
+   2. Return bar vs the bottom tab bar. In tab mode
+      (body.navtab256-on, tab bar shown) the tidy return bar
+      is lifted so its bottom edge sits 8px above the tab
+      bar's top edge. The lift is computed live from
+      #navBar256's bounding rect (its top edge already
+      accounts for the safe-area inset and the bar's own
+      12px bottom offset), applied as an inline bottom on
+      #tidyReturnBar, and removed the moment tab mode no
+      longer applies — so drawer (classic) mode keeps tidy1's
+      original bottom (safe-area + 118px) bit-identically.
+      window.__tidy10 exposes { getLv, setLv, syncRetBar }
+      for the probe. */
+(function () {
+  'use strict';
+  var en10 = function () { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } };
+  var LVKEY = 'tidyOsdLv10';
+  var PEAK = { light: .38, normal: .55, strong: .75 };
+
+  var css = [
+    '@keyframes tidyModOsdFadeL{0%{opacity:0}14%{opacity:.38}52%{opacity:.38}100%{opacity:0}}',
+    '@keyframes tidyModOsdFadeS{0%{opacity:0}14%{opacity:.75}52%{opacity:.75}100%{opacity:0}}',
+    '#tidyModOsd.showT3.osdLvL{animation-name:tidyModOsdFadeL}',
+    '#tidyModOsd.showT3.osdLvS{animation-name:tidyModOsdFadeS}',
+    '.shell-mini30.tidy-lv-on10{background:#ff7a00!important;border-color:#ff7a00!important;color:#fff!important}'
+  ].join('\n');
+  var st = document.createElement('style');
+  st.id = 'tidy10Css';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  /* ---------- 1. fade-name strength ---------- */
+  function getLv() {
+    try {
+      var v = localStorage.getItem(LVKEY);
+      return (v === 'light' || v === 'strong') ? v : 'normal';
+    } catch (e) { return 'normal'; }
+  }
+  function applyLv() {
+    var el = document.getElementById('tidyModOsd');
+    if (!el) return;
+    var v = getLv();
+    el.classList.toggle('osdLvL', v === 'light');
+    el.classList.toggle('osdLvS', v === 'strong');
+    el.setAttribute('data-osd-lv', v);
+  }
+  function paintLvBtns(box) {
+    if (!box) return;
+    var v = getLv();
+    box.querySelectorAll('[data-tidy-lv10]').forEach(function (b) {
+      var on = b.getAttribute('data-tidy-lv10') === v;
+      b.classList.toggle('tidy-lv-on10', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setLv(v) {
+    if (v !== 'light' && v !== 'normal' && v !== 'strong') return;
+    try { localStorage.setItem(LVKEY, v); } catch (e) {}
+    applyLv();
+    paintLvBtns(document.getElementById('tidyOsdLvRow10'));
+  }
+  function placeLvRow(card) {
+    /* the display-related area of the composed card: right after
+       the language row, which itself follows the 色・見た目 group
+       and the dark-mode group. The card is assembled by several
+       protos after the overlay opens, so placement is re-checked
+       until the anchor exists; until then the row waits at the
+       end of the card. */
+    var row = card.querySelector('#tidyOsdLvRow10');
+    if (!row) return;
+    var anchor = card.querySelector('#shellLangRow51') || card.querySelector('#lookGroup');
+    if (anchor && anchor.nextSibling !== row) anchor.parentNode.insertBefore(row, anchor.nextSibling);
+  }
+  function insertLvRow() {
+    var ov = document.getElementById('shellOverlay29');
+    if (!ov) return;
+    var card = ov.querySelector('.shell-wn-card');
+    if (!card) return;
+    if (card.querySelector('#tidyOsdLvRow10')) { placeLvRow(card); paintLvBtns(card.querySelector('#tidyOsdLvRow10')); return; }
+    var head = card.querySelector('h3');
+    if (!head || (head.textContent.indexOf('設定') < 0 && head.textContent.indexOf('Settings') < 0)) return;
+    var row = document.createElement('div');
+    row.className = 'shell-set-row29';
+    row.id = 'tidyOsdLvRow10';
+    var lab = en10() ? 'Module name fade strength' : 'モジュール名表示の濃さ';
+    var names = en10() ? { light: 'Light', normal: 'Normal', strong: 'Strong' } : { light: '薄い', normal: '普通', strong: '濃い' };
+    row.innerHTML = '<label>' + lab + '</label>' +
+      '<div class="shell-mini-row30">' +
+      '<button type="button" class="shell-mini30" data-tidy-lv10="light">' + names.light + '</button>' +
+      '<button type="button" class="shell-mini30" data-tidy-lv10="normal">' + names.normal + '</button>' +
+      '<button type="button" class="shell-mini30" data-tidy-lv10="strong">' + names.strong + '</button>' +
+      '</div>';
+    card.appendChild(row);
+    row.querySelectorAll('[data-tidy-lv10]').forEach(function (b) {
+      b.addEventListener('click', function () { setLv(b.getAttribute('data-tidy-lv10')); });
+    });
+    placeLvRow(card);
+    paintLvBtns(row);
+  }
+  if (typeof window.shellOpenSettings29 === 'function' && !window.shellOpenSettings29.__tidy10Wrapped) {
+    var prevSet10 = window.shellOpenSettings29;
+    var wset10 = function () {
+      var r = prevSet10.apply(this, arguments);
+      [0, 150, 400, 900, 1600, 2600].forEach(function (ms) { setTimeout(insertLvRow, ms); });
+      return r;
+    };
+    wset10.__tidy10Wrapped = true;
+    window.shellOpenSettings29 = wset10;
+  }
+  applyLv();
+
+  /* ---------- 2. return bar above the bottom tab bar ---------- */
+  var GAP10 = 8;
+  function syncRetBar() {
+    var bar = document.getElementById('tidyReturnBar');
+    if (!bar) return;
+    var lifted = false;
+    if (document.body.classList.contains('navtab256-on') && !document.body.classList.contains('navbar256-off')) {
+      var nb = document.getElementById('navBar256');
+      if (nb && nb.getClientRects().length) {
+        var r = nb.getBoundingClientRect();
+        if (r.height > 0 && r.top > 0 && r.top < window.innerHeight) {
+          /* distance from the viewport bottom to the tab bar's
+             top edge, plus the gap */
+          var bottomPx = Math.round((window.innerHeight - r.top) + GAP10);
+          if (bar.getAttribute('data-tab-lift10') !== String(bottomPx)) {
+            bar.style.setProperty('bottom', bottomPx + 'px');
+            bar.setAttribute('data-tab-lift10', String(bottomPx));
+          }
+          lifted = true;
+        }
+      }
+    }
+    if (!lifted && bar.hasAttribute('data-tab-lift10')) {
+      bar.style.removeProperty('bottom');
+      bar.removeAttribute('data-tab-lift10');
+    }
+  }
+  setInterval(function () { syncRetBar(); applyLv(); if (document.getElementById('shellOverlay29')) insertLvRow(); }, 350);
+  syncRetBar();
+
+  window.__tidy10 = { getLv: getLv, setLv: setLv, applyLv: applyLv, syncRetBar: syncRetBar, peak: PEAK };
+})();
+</script>
 </html>
