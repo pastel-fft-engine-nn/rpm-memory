@@ -66227,4 +66227,51 @@ try {
   window.__tidy8 = true;
 })();
 </script>
+<script>
+/* ===== tidy9 (2026-12-15): the two open tidy decisions the user
+   approved on 2026-12-15 =====
+   1. Machine ledger and tire ledger content raised, same as
+      the motor ledger in tidy8. Their wraps carry the same
+      tidyHdr strip reservation (safe-area + 46px) and their
+      inners (.ml-inner / .tl214-inner) then added the same
+      legacy safe-area + 34px of their own, so the first
+      content sat at safe-area + 80px. Trimming each inner's
+      top padding to 6px puts the first content at
+      safe-area + 52px, identical to the motor ledger: 8px
+      under the strip, clear of the strip and of the header
+      buttons. (The proto242 gear/tire chart section reuses
+      the .tl214-inner class but pins its own inline
+      padding-top:0, so it is unaffected.)
+   2. Course builder vs the tidy return bar. Arriving at a
+      course from the photo detail screen opens the course
+      builder overlay (#csb108, position:fixed, z-index
+      10001), which sat above the return bar (z-index 1200)
+      and covered the centre of its button, so a real tap
+      there never reached the button (found in tidy7's
+      verification; the button itself worked). The app
+      already has the pattern for controls that must stay
+      usable over the builder: proto260 lifts the tab-mode
+      bottom bar / side tab / sheet to z-index 10002-10004
+      while body.csb-open260 is set (a class proto260
+      maintains by watching #csb108). The rule below does
+      the same for the return bar: 10002 while the builder
+      is open -- above the builder (10001), still below the
+      nav sheet's builder-open value (10004) and the drawer
+      (10060), so every other stacking relationship is
+      unchanged, and the builder's own content and status
+      line are not moved or resized. Tapping the bar runs
+      the normal return, whose navigation closes the
+      builder first (proto115's navCloseBuilder115). */
+(function () {
+  'use strict';
+  var st = document.createElement('style');
+  st.id = 'tidy9Css';
+  st.textContent =
+    '#shellMachineWrap150 .ml-inner{padding-top:6px}' +
+    '#shellTireWrap214 .tl214-inner{padding-top:6px}' +
+    'body.csb-open260 > #tidyReturnBar{z-index:10002!important}';
+  document.head.appendChild(st);
+  window.__tidy9 = true;
+})();
+</script>
 </html>
