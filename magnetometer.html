@@ -9,8 +9,6 @@
   html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   * { box-sizing:border-box; }
   body { margin:0; padding:calc(10px + env(safe-area-inset-top, 0px)) 12px 20px; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink); background:#fff; font-size:15px; }
-  .slimBar { padding:0 0 6px; }
-  .backBtn { padding:6px 10px; font-size:13.5px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); text-decoration:none; white-space:nowrap; display:inline-block; }
   .titleRow { display:flex; align-items:center; gap:8px; }
   .titleRow h1 { font-size:20px; margin:0; flex:1; }
   .guideLink { background:none; border:none; padding:4px 2px; font-size:14px; color:var(--accent); text-decoration:underline; white-space:nowrap; cursor:pointer; }
@@ -18,6 +16,7 @@
   #satWarn { display:none; margin:8px 0 0; padding:8px 10px; border-radius:8px; background:#ffecec; color:var(--warn); font-weight:700; font-size:14px; line-height:1.5; }
   button { padding:10px 8px; font-size:15px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  button.offBtn { background:#ececec; border-color:#ddd; color:#a8a8a8; font-weight:400; }
   button:disabled { opacity:.4; }
   .secTitle { font-size:15px; font-weight:700; margin:0 0 6px; }
   .note { font-size:12.5px; color:var(--sub); line-height:1.55; margin:4px 0 0; }
@@ -31,26 +30,32 @@
   #phoneOutline .backLabel { position:absolute; top:8px; left:0; right:0; text-align:center; font-size:11px; color:#999; }
   #guideMarker { position:absolute; width:52px; height:34px; border:2px solid var(--accent); background:rgba(255,102,0,.18); border-radius:9px; transform:translate(-50%,-50%); touch-action:none; cursor:grab; animation:markerBlink 1.5s ease-in-out infinite; }
   @keyframes markerBlink { 0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(255,102,0,.45); } 50% { opacity:.55; box-shadow:0 0 12px 4px rgba(255,102,0,.40); } }
+  /* モーターの絵（シルエット）：四角に合わせて動く、長さ方向の位置合わせ用。
+     四角の下に描き、タップは横取りしない。 */
+  #motorSilhouette { position:absolute; border:2px solid rgba(110,110,110,.5); background:rgba(110,110,110,.08); border-radius:13px; pointer-events:none; }
+  #motorSilhouette .motorTab { position:absolute; top:-9px; left:50%; transform:translateX(-50%); width:32%; height:9px; border:2px solid rgba(110,110,110,.5); border-bottom:none; border-radius:4px 4px 0 0; background:rgba(110,110,110,.18); }
   .flowCol { flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; }
   .flowCol button { width:100%; }
   .arrowRow { display:flex; gap:6px; }
   .arrowRow button { flex:1; padding:9px 0; font-size:17px; width:auto; }
-  .guideUnder { display:flex; align-items:center; gap:10px; margin-top:8px; }
-  #guidePosText { font-size:12.5px; color:var(--sub); white-space:nowrap; }
-  #btnColBack { padding:4px 8px; font-size:12.5px; color:var(--sub); background:transparent; border:none; text-decoration:underline; }
+  .guideUnder { display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:nowrap; }
+  #guidePosText { font-size:11.5px; color:var(--sub); white-space:nowrap; }
+  #btnColBack { padding:4px 3px; font-size:11.5px; color:var(--sub); background:transparent; border:none; text-decoration:underline; white-space:nowrap; }
+  #btnColBack.offBtn { background:transparent; border:none; color:#b5b5b5; }
+  #btnSwapNS { padding:4px 3px; font-size:11.5px; color:var(--sub); background:transparent; border:none; text-decoration:underline; white-space:nowrap; }
+  #btnSwapNS.swapOn { color:var(--accent); font-weight:700; }
   #guideMsg { font-size:13px; color:var(--accent); font-weight:700; min-height:18px; margin-top:4px; }
   /* 測定と結果の表 */
   .tablesFlex { display:flex; gap:8px; align-items:flex-start; }
   .valFrame { flex:1; min-width:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
   .valTable { width:100%; border-collapse:collapse; background:#fff; }
-  .valTable td { height:50px; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .valTable td { height:40px; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
   .valTable tr:last-child td { border-bottom:none; }
   .valTable .tLabel { font-size:12.5px; color:var(--sub); text-align:left; white-space:nowrap; }
   .valTable .tVal { font-size:15px; font-weight:700; text-align:right; white-space:nowrap; }
-  .valTable .tSub { display:block; font-size:12px; font-weight:400; color:var(--sub); margin-top:1px; }
-  .valTable tr.captured td { background:#fff3e8; }
-  .valTable tr.captured .tLabel { color:var(--accent); font-weight:700; }
-  #liveVal { white-space:normal; line-height:1.3; }
+  .valTable tr.taken td { background:#fff3e8; }
+  .valTable tr.taken .tLabel { color:var(--accent); font-weight:700; }
+  #liveVal { white-space:nowrap; font-size:13.5px; line-height:1.3; }
   /* 結果の保存 */
   #formMsg { font-size:14px; color:var(--accent); font-weight:700; min-height:20px; margin:6px 0 0; }
   label.fld { display:block; font-size:13px; color:var(--sub); margin:10px 0 4px; }
@@ -92,6 +97,7 @@
   #tourBubble.tailUp #tourTail { top:-9px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
   #tourBubble.tailDown #tourTail { bottom:-9px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
   #tourBubble.tailLeft #tourTail { left:-9px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); }
+  #tourBubble.tailRight #tourTail { right:-9px; border-top:2px solid var(--accent); border-right:2px solid var(--accent); }
   .tourTarget { outline:3px solid var(--accent) !important; outline-offset:2px; animation:tourPulse 1.2s ease-in-out infinite; }
   .section, #guideSection { transition: box-shadow .25s ease; }
   .tourSection { border-radius:10px; box-shadow: inset 0 0 0 3px var(--accent), 0 0 0 2px rgba(255,102,0,.45), 0 0 16px 5px rgba(255,102,0,.40); }
@@ -113,10 +119,6 @@
 </head>
 <body>
 
-<div class="slimBar">
-  <a class="backBtn" href="index.html">アプリに戻る</a>
-</div>
-
 <div class="titleRow" id="titleRow">
   <h1>磁力計測</h1>
   <button class="guideLink" id="btnGuideLink" type="button">使い方ガイドを見る</button>
@@ -130,6 +132,7 @@
     <div>
       <div id="phoneOutline">
         <div class="backLabel">裏側の絵</div>
+        <div id="motorSilhouette"><div class="motorTab"></div></div>
         <div id="guideMarker"></div>
       </div>
     </div>
@@ -152,6 +155,7 @@
   <div class="guideUnder">
     <span id="guidePosText">現在の位置： 横 50% ／ 縦 30%</span>
     <button id="btnColBack" type="button">決定位置に戻る</button>
+    <button id="btnSwapNS" type="button">N/S入れ替え</button>
   </div>
   <div id="guideMsg"></div>
   <p class="note" id="guideFirstNote" style="display:none;">まだ場所が保存されていません。初回はセンサーの場所をさがすで一番強い場所を探してください。</p>
@@ -180,19 +184,39 @@
       <table class="valTable" id="resultTable">
         <tr>
           <td class="tLabel">差</td>
-          <td class="tVal"><span id="resDiff">—</span><span class="tSub" id="resDiffG">—</span></td>
+          <td class="tVal"><span id="resDiff">—</span></td>
         </tr>
         <tr>
           <td class="tLabel">N極</td>
-          <td class="tVal"><span id="resN">—</span><span class="tSub" id="resNG">—</span></td>
+          <td class="tVal"><span id="resN">—</span></td>
         </tr>
         <tr>
           <td class="tLabel">S極</td>
-          <td class="tVal"><span id="resS">—</span><span class="tSub" id="resSG">—</span></td>
+          <td class="tVal"><span id="resS">—</span></td>
         </tr>
       </table>
     </div>
   </div>
+</div>
+
+<div class="section" id="detailSection">
+  <p class="secTitle">詳細</p>
+  <div id="sourceInfo">センサーの接続先を確認しています…</div>
+  <table class="axisTable">
+    <tr><th>軸</th><th>生値（µT）</th><th>⊿ ゼロ合わせ後（µT）</th></tr>
+    <tr id="rowX"><td class="axisName">X</td><td class="num" id="rawX">—</td><td class="num" id="deltaX">—</td></tr>
+    <tr id="rowY"><td class="axisName">Y</td><td class="num" id="rawY">—</td><td class="num" id="deltaY">—</td></tr>
+    <tr id="rowZ"><td class="axisName">Z</td><td class="num" id="rawZ">—</td><td class="num" id="deltaZ">—</td></tr>
+  </table>
+  <p id="lockInfo">ロック軸： 未確定（いずれかの軸の⊿が150µTを超えると、その軸に固定されます）</p>
+  <p class="note">極の名前（どちらがN極か）は、校正の時にエノモトのガウスメーターと照合して確認します。</p>
+  <p class="detailLabel">矢印のボタンで動かす幅</p>
+  <div class="stepRow">
+    <button id="btnStepSmall" class="stepBtn stepOn" type="button">1mm相当</button>
+    <button id="btnStepLarge" class="stepBtn" type="button">5mm相当</button>
+  </div>
+  <div id="detailGuideBox"></div>
+  <button class="smallLink" id="btnTourAgain" type="button">使い方ガイドをもう一度見る</button>
 </div>
 
 <div class="section" id="saveSection">
@@ -227,30 +251,6 @@
 <div class="section">
   <p class="secTitle">保存した記録</p>
   <div id="recordsList"></div>
-</div>
-
-<div class="section" id="detailSection">
-  <p class="secTitle">詳細</p>
-  <div id="sourceInfo">センサーの接続先を確認しています…</div>
-  <table class="axisTable">
-    <tr><th>軸</th><th>生値（µT）</th><th>⊿ ゼロ合わせ後（µT）</th></tr>
-    <tr id="rowX"><td class="axisName">X</td><td class="num" id="rawX">—</td><td class="num" id="deltaX">—</td></tr>
-    <tr id="rowY"><td class="axisName">Y</td><td class="num" id="rawY">—</td><td class="num" id="deltaY">—</td></tr>
-    <tr id="rowZ"><td class="axisName">Z</td><td class="num" id="rawZ">—</td><td class="num" id="deltaZ">—</td></tr>
-  </table>
-  <p id="lockInfo">ロック軸： 未確定（いずれかの軸の⊿が150µTを超えると、その軸に固定されます）</p>
-  <div class="toggleRow">
-    <input type="checkbox" id="swapNS">
-    <label for="swapNS">N/S入れ替え（＋側と−側の極名を入れ替える）</label>
-  </div>
-  <p class="note">極の名前（どちらがN極か）は、校正の時にエノモトのガウスメーターと照合して確認します。Gの表示は端末のセンサー位置での値を換算した参考値で、エノモトの値と一致するとは限りません。</p>
-  <p class="detailLabel">矢印のボタンで動かす幅</p>
-  <div class="stepRow">
-    <button id="btnStepSmall" class="stepBtn stepOn" type="button">1mm相当</button>
-    <button id="btnStepLarge" class="stepBtn" type="button">5mm相当</button>
-  </div>
-  <div id="detailGuideBox"></div>
-  <button class="smallLink" id="btnTourAgain" type="button">使い方ガイドをもう一度見る</button>
 </div>
 
 <!-- 使い方ガイド（吹き出しツアー） -->
@@ -301,7 +301,8 @@
       </svg>
       <div class="figCap">モーターの軸は、スマホの上下の向きにそろえる</div>
     </div>
-    <p>5. ゆっくり1周回す<br>軸を中心に、ゆっくり1周回します。N極とS極の行がオレンジに変われば、その極が取れた合図です。画面の上の方に赤い帯が出たら振り切れです。その測定は保存せず、測り直してください。</p>
+    <p>5. モーターの長さ方向を合わせる<br>端末の形の絵には、モーターの形が薄く描いてあります。端子の側を絵の上の方に向けて、その形に合わせてモーターを当ててください。オレンジの四角が当たる場所は、モーターの真ん中より少し端子寄りの、一番強い場所です。</p>
+    <p>6. ゆっくり1周回す<br>軸を中心に、ゆっくり1周回します。N極とS極の行がオレンジに変われば、その極が取れた合図です。画面の上の方に赤い帯が出たら振り切れです。その測定は保存せず、測り直してください。</p>
     <div class="figBox">
       <svg width="200" height="170" viewBox="0 0 200 170" role="img" aria-label="モーターを回す図">
         <rect x="82" y="25" width="36" height="120" rx="10" fill="#eee" stroke="#555" stroke-width="2"/>
@@ -314,8 +315,8 @@
       </svg>
       <div class="figCap">軸を中心に、ゆっくり1周回す</div>
     </div>
-    <p>6. 結果を見る<br>両極が取れてモーターを離すと、自動で終わります。結果を見るボタンを押すと、保存の所へ画面が移ります。N極とS極の値と、その差を見ます。ガウスの数字は参考値です。</p>
-    <p>7. 結果を保存する<br>名前と種類を入れて、結果を保存するボタンを押します。回転数も続けて測る時は、回転数も測ってセット保存のボタンです。場所の保存とは別のボタンなので、間違えないでください。</p>
+    <p>7. 結果を見る<br>両極が取れたら、結果を見るボタンを押します。押した時点のピークで結果が確定して、表に出ます。画面は動きません。N極とS極の値と、その差を見ます。</p>
+    <p>8. 結果を保存する<br>名前と種類を入れて、結果を保存するボタンを押します。回転数も続けて測る時は、回転数も測ってセット保存のボタンです。場所の保存とは別のボタンなので、間違えないでください。</p>
     <p>測る時の注意：他のモーターや金属は遠ざけてください。ケースは付けたまま測る場合は、毎回同じケースで測ってください。</p>
 
     <h3>表示の説明</h3>
@@ -329,8 +330,7 @@
     <div class="satSample">振り切れています。当て方を離して、測り直してください。（表示の見本）</div>
     <ul>
       <li>N極とS極と差：結果の所に出ます。N極とS極の値と、その差です。</li>
-      <li>ガウスの数字：参考値です。エノモトのガウスメーターと並べて測る校正が終わるまで、本当の磁力とは限りません。</li>
-      <li>詳細：画面の下の方にあります。軸ごとの値、N/S入れ替え、矢印のボタンで動かす幅の切り替えが置いてあります。</li>
+      <li>詳細：測定と結果の下にあります。軸ごとの値と、矢印のボタンで動かす幅の切り替えが置いてあります。N/S入れ替えは、端末の形の下の行にあります。</li>
     </ul>
 
     <h3>ボタンの説明</h3>
@@ -342,7 +342,7 @@
       <li>場所を保存する：オレンジの四角の場所を、センサーの場所として決めます。場所の保存です。</li>
       <li>決定位置に戻る：オレンジの四角を、決めた場所へ戻します。</li>
       <li>ゼロ合わせ：モーターを離した状態で押します。測る前の基準を取ります。</li>
-      <li>結果を見る：両極が取れた後に押します。結果と保存の所へ画面が移ります。</li>
+      <li>結果を見る：両極が取れた後に押します。その場で結果が確定して、表に出ます。画面は動きません。</li>
       <li>ゼロ合わせをやり直す：ゼロ合わせから全部やり直します。</li>
       <li>測り直す：ピークを取り直します。</li>
       <li>場所を調整する：場所を決めた後に、画面の下の方の詳細の所に現れるボタンです。オレンジの四角の調整の所へ画面が移ります。</li>
@@ -366,9 +366,7 @@
 // ---------- 定数 ----------
 var SAT_LIMIT = 4500;          // µT。生値の絶対値がこれ以上で振り切れ警告
 var LOCK_THRESHOLD = 150;      // µT。軸ロックのしきい値
-var CAPTURE_THRESHOLD = 300; // µT。ピークがこれを超えたら「取れた」とする
-var QUIET_LIMIT = 100;         // µT。自動終了の静止判定
-var QUIET_MS = 1500;           // 自動終了までの静止時間（ミリ秒）
+var CAPTURE_THRESHOLD = 300; // µT。結果を見るの準備ができた目安と案内文の判定だけに使う。値の固定には使わない
 var GUIDE_KEY = 'rpmMagGuide';
 var SWAP_KEY = 'rpmMagSwapNS';
 var RECORDS_KEY = 'rpmMagRecords';
@@ -390,8 +388,8 @@ var zeroCollect = null;        // {samples:[], startedAt} 収集中のみ
 var lockedAxis = null;         // 'x' | 'y' | 'z'
 var peakPlus = null;
 var peakMinus = null;
-var lastPeakAt = 0;
-var quietStart = null;
+var peakPlusTop = [];          // プラス側の⊿のうち大きな方から最大5個（固めたピークの材料）
+var peakMinusTop = [];         // マイナス側の⊿のうち絶対値が大きな方から最大5個
 var plusAnnounced = false;
 var minusAnnounced = false;
 var bothAnnounced = false;
@@ -420,6 +418,7 @@ function esc(s) {
 // 今の手順に合うボタンのそばへ一時的に出す。
 var lastAnnounceText = '';
 var announceAnchorEl = null;
+var noAutoScroll = false;   // true の間は、案内に合わせた自動スクロールをしない
 function announceTargetFor() {
   if (phase === 'done') return el('btnSaveOnly');
   if (phase === 'measure') return el('phoneOutline');
@@ -589,6 +588,22 @@ async function stopSensor() {
 }
 
 // ---------- サンプル処理 ----------
+// 固めたピーク：片側の⊿を大きな方から最大5個まで保持し、その平均をピークとする。
+// 単発の跳ねた値（ノイズのスパイク）がそのままピークになるのを防ぐため。
+// プラス側は値の降順、マイナス側は値の昇順（＝絶対値の降順）に並べる。
+var PEAK_TOP_N = 5;
+function pushTopDelta(list, v, isPlus) {
+  list.push(v);
+  list.sort(function (a, b) { return isPlus ? (b - a) : (a - b); });
+  if (list.length > PEAK_TOP_N) list.length = PEAK_TOP_N;
+}
+function meanTopDelta(list) {
+  if (!list.length) return null;
+  var s = 0;
+  for (var i = 0; i < list.length; i++) s += list[i];
+  return s / list.length;
+}
+
 function onSample(x, y, z) {
   if (!running) return;
   var now = performance.now();
@@ -651,12 +666,12 @@ function onSample(x, y, z) {
   }
   if (!lockedAxis) return;
 
-  // ピーク保持
+  // 固めたピーク：単発の跳ねた値がそのままピークにならないよう、両側とも
+  // 大きな方から最大5個の平均をピークとする。表示は測定が続く限りライブに
+  // 更新され続け、固定されることはない。確定は結果を見るが押された時だけ。
   var v = delta[lockedAxis];
-  var changed = false;
-  if (peakPlus === null || v > peakPlus) { peakPlus = v; changed = true; }
-  if (peakMinus === null || v < peakMinus) { peakMinus = v; changed = true; }
-  if (changed) { lastPeakAt = now; quietStart = null; }
+  if (v > 0) { pushTopDelta(peakPlusTop, v, true); peakPlus = meanTopDelta(peakPlusTop); }
+  if (v < 0) { pushTopDelta(peakMinusTop, v, false); peakMinus = meanTopDelta(peakMinusTop); }
   updatePeakUI();
 
   var plusCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD;
@@ -671,27 +686,22 @@ function onSample(x, y, z) {
   }
   if (plusCap && minusCap && !bothAnnounced) {
     bothAnnounced = true;
-    setAnnounce('両方のピークが取れました。モーターを端末から離すと、自動で測定が終わります。');
+    setAnnounce('両方のピークが取れました。結果を見るを押すと、結果が確定します。');
   }
 
-  // 自動終了： 両ピーク取得後、ロック軸の⊿が100µT未満のまま1.5秒続いたら終了
-  if (plusCap && minusCap) {
-    if (Math.abs(v) < QUIET_LIMIT) {
-      if (quietStart === null) { quietStart = now; }
-      else if (now - quietStart >= QUIET_MS) { finishMeasure(); }
-    } else {
-      quietStart = null;
-    }
-  }
+  // 測定は自動では終わらない。結果を見るが押されるまで、ピークの更新が続く。
 }
 
 function updatePeakUI() {
   el('peakPlusVal').textContent = fmt(peakPlus);
   el('peakMinusVal').textContent = fmt(peakMinus);
-  var plusCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD;
-  var minusCap = peakMinus !== null && peakMinus < -CAPTURE_THRESHOLD;
-  el('peakPlusRow').className = plusCap ? 'captured' : '';
-  el('peakMinusRow').className = minusCap ? 'captured' : '';
+  // 行のオレンジは「この側で値が取れている」という印だけ。しきい値での確定や
+  // 固定とは結び付けない：ゼロ合わせ後の基準（0）と違うピークがあれば印を付け、
+  // ピークがその後大きくなれば表示もそのまま更新され続ける。
+  var plusTaken = peakPlus !== null && peakPlus !== 0;
+  var minusTaken = peakMinus !== null && peakMinus !== 0;
+  el('peakPlusRow').className = plusTaken ? 'taken' : '';
+  el('peakMinusRow').className = minusTaken ? 'taken' : '';
   refreshFlowButtons();
   checkTourPeaks();
 }
@@ -704,9 +714,9 @@ function updatePoleLabels() {
 function resetPeaksOnly() {
   peakPlus = null;
   peakMinus = null;
+  peakPlusTop = [];
+  peakMinusTop = [];
   lockedAxis = null;
-  lastPeakAt = 0;
-  quietStart = null;
   plusAnnounced = false;
   minusAnnounced = false;
   bothAnnounced = false;
@@ -715,24 +725,53 @@ function resetPeaksOnly() {
   updatePeakUI();
 }
 
-function setPrimary(elm, on) {
+function setBtnMode(elm, mode) {
   if (!elm) return;
-  if (on) { elm.classList.add('primary'); } else { elm.classList.remove('primary'); }
+  elm.classList.remove('primary');
+  elm.classList.remove('offBtn');
+  if (mode === 'on') elm.classList.add('primary');
+  else if (mode === 'off') elm.classList.add('offBtn');
 }
+// 配色の決まり（モック v11 と同じ考え方）：
+//   on   ＝ 今の手順（オレンジ）
+//   off  ＝ まだ先の手順で、今は不必要なもの（グレーの地にグレーの文字）
+//   idle ＝ 済んだ手順と、いつでも使うもの（白）
+// グレーでもボタンは無効化しない。押されたら、状態に合わせて吹き出しで
+// 理由や次の手順を知らせる（「どの状態でもボタンが反応する」が優先）。
 function refreshFlowButtons() {
   var bothCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD && peakMinus !== null && peakMinus < -CAPTURE_THRESHOLD;
-  setPrimary(el('btnColSearch'), !guidePos.saved && phase === 'start' && !searchActive);
-  setPrimary(el('btnColDecide'), searchActive);
-  setPrimary(el('btnColPlace'), guideDirty && !searchActive);
-  setPrimary(el('btnColZero'), phase === 'start' && !searchActive);
-  setPrimary(el('btnColResult'), phase === 'measure' && bothCap);
-  setPrimary(el('btnSaveOnly'), phase === 'done');
+  var freshStart = phase === 'start' && !searchActive && !guidePos.saved;  // まだ場所探しの前（未保存）
+  var startStep = phase === 'start' && !searchActive;   // 開いた時の状態：保存済みでも現在ステップは探す
+  // センサーの場所をさがす：開いた時の状態では、場所が保存済みでも今の手順（オレンジ）。
+  // 保存済みの四角は表示されたままにする。それ以外は探し直し用にいつでも白。
+  setBtnMode(el('btnColSearch'), startStep ? 'on' : 'idle');
+  // ここに決める：探している間が今の手順。探し始める前はグレー、済んだら白。
+  setBtnMode(el('btnColDecide'), searchActive ? 'on' : (freshStart ? 'off' : 'idle'));
+  // 矢印：場所が決まるまではグレー、決まったら白。
+  var arrowMode = (searchActive || freshStart) ? 'off' : 'idle';
+  setBtnMode(el('btnLeft'), arrowMode);
+  setBtnMode(el('btnUp'), arrowMode);
+  setBtnMode(el('btnDown'), arrowMode);
+  setBtnMode(el('btnRight'), arrowMode);
+  // 場所を保存する：保存していない四角の動きがある時が今の手順。探す前と探している間はグレー。
+  setBtnMode(el('btnColPlace'), (guideDirty && !searchActive) ? 'on' : ((freshStart || searchActive) ? 'off' : 'idle'));
+  // ゼロ合わせ：いつでも押せる白。開いた時の現在ステップは探すなので、ここは白でよい。
+  setBtnMode(el('btnColZero'), 'idle');
+  // 結果を見る：両ピークが取れた時が今の手順。終わるまではグレー、終わったら白。
+  setBtnMode(el('btnColResult'), phase === 'done' ? 'idle' : ((phase === 'measure' && bothCap) ? 'on' : 'off'));
+  // ゼロ合わせをやり直す：測定中と終了後は白（やり直し用）。それより前はグレー。
+  setBtnMode(el('btnRezero'), (phase === 'measure' || phase === 'done') ? 'idle' : 'off');
+  // 測り直す：いつでも使うボタンなので、常に白。
+  setBtnMode(el('btnRemeasure'), 'idle');
+  // 決定位置に戻る：場所が決まるまでは薄いグレー、決まったら通常の文字色。
+  setBtnMode(el('btnColBack'), guidePos.saved ? 'idle' : 'off');
+  // 保存の2ボタン：結果が出た時だけ、結果を保存するがオレンジで、セット保存は白。それまでは両方グレー。
+  setBtnMode(el('btnSaveOnly'), phase === 'done' ? 'on' : 'off');
+  setBtnMode(el('btnSaveSet'), phase === 'done' ? 'idle' : 'off');
 }
 function updateButtons() {
-  el('btnColZero').disabled = phase !== 'start';
-  // 測定終了と測り直すは無効化しない。押されたら状態に合わせて案内で返す
-  // （無効のままだと「押しても何も起きない」ように見えるため）。
-  el('btnRezero').disabled = !(phase === 'measure' || phase === 'done');
+  // どのボタンも無効化しない。使えない状態ではグレーにして、押されたら
+  // 状態に合わせて案内で返す（無効のままだと「押しても何も起きない」ように見えるため）。
   refreshFlowButtons();
 }
 
@@ -740,6 +779,7 @@ function updateButtons() {
 function startZeroCollect() {
   var zc = { samples: [], startedAt: performance.now() };
   zeroCollect = zc;
+  searchActive = false;
   phase = 'zeroing';
   updateButtons();
   setAnnounce('ゼロ合わせ中… モーターを端末から遠ざけたまま、1秒そのままにしてください。');
@@ -750,7 +790,7 @@ function startZeroCollect() {
       zeroCollect = null;
       phase = 'start';
       updateButtons();
-      setAnnounce('ゼロ合わせに失敗しました。センサーから値が届いていません。もう一度ゼロ合わせのボタンを押してください。');
+      setAnnounce('ゼロ合わせに失敗しました。値が届いていません。もう一度ゼロ合わせを押してください。');
     }
   }, 3000);
 }
@@ -769,7 +809,7 @@ function finishZero() {
   resetPeaksOnly();
   phase = 'measure';
   updateButtons();
-  setAnnounce('ゼロ合わせ完了。手順2：まず、オレンジの四角と、場所探しでピークが一番大きくなった位置が合っているか見てください。合っていたら、四角の真裏にモーターを当てて、ゆっくり1周回してください。');
+  setAnnounce('ゼロ合わせが終わりました。絵のモーターの形に合わせて、四角の真裏にモーターを当てて、ゆっくり1周回してください。');
 }
 
 // ---------- 測定の終了と結果 ----------
@@ -781,9 +821,11 @@ function finishMeasure() {
   el('formMsg').textContent = '';
   el('setNote').style.display = 'none';
   updateButtons();
+  // 結果を見るが押された時は、画面を動かさない。その場で結果を表に出すだけにする。
+  noAutoScroll = true;
   setAnnounce('測定が終わりました。結果を確認して、名前と種類を入れて保存してください。');
-  if (el('measureSection').scrollIntoView) el('measureSection').scrollIntoView();
   if (tourStep === 4) advanceTour(5);
+  noAutoScroll = false;
 }
 
 function renderResult() {
@@ -796,9 +838,6 @@ function renderResult() {
   el('resN').textContent = fmtMag(nVal) + ' µT';
   el('resS').textContent = fmtMag(sVal) + ' µT';
   el('resDiff').textContent = fmtMag(currentResult.diff) + ' µT';
-  el('resNG').textContent = fmtMag(nVal / 100) + ' G（参考値）';
-  el('resSG').textContent = fmtMag(sVal / 100) + ' G（参考値）';
-  el('resDiffG').textContent = fmtMag(currentResult.diff / 100) + ' G（参考値）';
 }
 
 function clearResult() {
@@ -806,9 +845,6 @@ function clearResult() {
   el('resN').textContent = '—';
   el('resS').textContent = '—';
   el('resDiff').textContent = '—';
-  el('resNG').textContent = '—';
-  el('resSG').textContent = '—';
-  el('resDiffG').textContent = '—';
   el('setNote').style.display = 'none';
 }
 
@@ -830,6 +866,18 @@ function applyGuide() {
   }
   markerEl.style.left = dispX + '%';
   markerEl.style.top = dispY + '%';
+  // モーターの絵（シルエット）：四角に合わせて一緒に動く。四角が、モーターの
+  // 端子側の端から長さの約40%の所（缶の真ん中より少し端子寄りの一番強い場所）
+  // に来るように置く。大きさは輪郭に対して幅約26%、長さ約55%。
+  var silEl = el('motorSilhouette');
+  if (silEl && ow > 0 && oh > 0) {
+    var silW = ow * 0.26;
+    var silH = oh * 0.55;
+    silEl.style.width = silW + 'px';
+    silEl.style.height = silH + 'px';
+    silEl.style.left = (dispX / 100 * ow - silW / 2) + 'px';
+    silEl.style.top = (dispY / 100 * oh - silH * 0.4) + 'px';
+  }
   el('guidePosText').textContent = '現在の位置： 横 ' + guidePos.x.toFixed(0) + '% ／ 縦 ' + guidePos.y.toFixed(0) + '%';
   refreshFlowButtons();
   if (tourStep === 4 && tourBeat === 1) { positionBubble(); }
@@ -977,13 +1025,13 @@ var tourBeat = 0;
 var tourHighlighted = null;
 var tourSectionEl = null;
 var tourBeatTexts = {
-  1: 'まず、オレンジの四角と、場所探しでピークが一番大きくなった位置が合っているか見てください。ずれていたら、四角を動かしてピークの位置に合わせ、場所を保存するを押してください。合っていたら、オレンジの四角の真裏にモーターを当てて、ゆっくり1周回してください。モーターを回すのは裏側です。',
-  2: '片方のピークが取れました。そのままゆっくり回して、もう片方も取ります。オレンジに変わった箱が、取れた合図です。',
-  3: '両方のピークが取れました。モーターをスマホから離してください。離すと自動で測定が終わります。'
+  1: '四角とピークの位置が合っているか見てください。合っていたら、四角の真裏にモーターを当てて、裏側でゆっくり1周回してください。',
+  2: '片方のピークが取れました。そのままゆっくり回して、もう片方も取りましょう。',
+  3: '両方のピークが取れました。結果を見るを押すと、結果が確定します。'
 };
 var tourTexts = {
   1: 'まずここを押して、センサーの場所を探します。',
-  2: '裏側で数字が一番大きくなる場所に、点滅しているオレンジの四角を合わせたら、これを押します。場所の保存です。',
+  2: '一番大きくなる場所に四角を合わせたら、これを押します。',
   3: 'モーターをスマホから離して、これを押します。',
   5: '結果が出ました。名前と種類を入れて、これで結果を保存します。',
   6: 'これで1回の測定の流れは終わりです。おつかれさまでした。'
@@ -1006,8 +1054,8 @@ function tourTargetFor(step) {
   if (step === 2) return el('btnColDecide');
   if (step === 3) return el('btnColZero');
   if (step === 4) {
-    if (tourBeat === 2) return el('peakPlusRow').classList.contains('captured') ? el('peakMinusRow') : el('peakPlusRow');
-    if (tourBeat === 3) return el('tablesWrap');
+    if (tourBeat === 2) return (peakPlus !== null && peakPlus > CAPTURE_THRESHOLD) ? el('peakMinusRow') : el('peakPlusRow');
+    if (tourBeat === 3) return el('btnColResult');
     return el('phoneOutline');
   }
   if (step === 5 || step === 6) return el('btnSaveOnly');
@@ -1016,7 +1064,7 @@ function tourTargetFor(step) {
 function tourSectionFor(step) {
   if (step === 1 || step === 2) return el('guideSection');
   if (step === 3) return el('guideSection');
-  if (step === 4) return (tourBeat === 2 || tourBeat === 3) ? el('measureSection') : el('guideSection');
+  if (step === 4) return (tourBeat === 2) ? el('measureSection') : el('guideSection');
   if (step === 5 || step === 6) return el('saveSection');
   return null;
 }
@@ -1040,9 +1088,41 @@ function placeBubbleRight(b, tail, sx, sy, vw, vh) {
   b.classList.add('tailLeft');
   b.classList.remove('tailUp');
   b.classList.remove('tailDown');
+  b.classList.remove('tailRight');
   tail.style.left = '';
   tail.style.top = clampNum(centerDoc - topDoc - 8, 10, Math.max(10, bh - 26)) + 'px';
   b.setAttribute('data-placement', 'right');
+  return true;
+}
+function placeBubbleLeft(b, tail, anchor, sx, sy, vw, vh) {
+  // 対象が右のボタン列の中にある時は、吹き出しを電話の輪郭の上に置く。
+  // 列のボタンの上に被さると、押す場所が見えなくなってしまうため。
+  // しっぽは吹き出しの右側に出して、列のボタンの方を指す。
+  var outline = el('phoneOutline');
+  var col = el('flowCol');
+  if (!outline || !col) return false;
+  var orc = outline.getBoundingClientRect();
+  var crc = col.getBoundingClientRect();
+  var avail = crc.left - orc.left - 10;
+  if (avail < 140) return false;
+  b.style.width = Math.min(280, avail) + 'px';
+  var bh = b.offsetHeight || 90;
+  var ar = anchor.getBoundingClientRect();
+  var centerDoc = ar.top + sy + ar.height / 2;
+  var minTop = orc.top + sy - 2;
+  var maxTop = Math.max(minTop, orc.bottom + sy - bh + 2);
+  var topDoc = clampNum(centerDoc - bh / 2, minTop, maxTop);
+  // 輪郭の上下に収まらない大きさの時は、画面の中に収め直す
+  topDoc = clampNum(topDoc, sy + 6, Math.max(sy + 6, sy + vh - bh - 6));
+  b.style.left = (orc.left + sx) + 'px';
+  b.style.top = topDoc + 'px';
+  b.classList.add('tailRight');
+  b.classList.remove('tailUp');
+  b.classList.remove('tailDown');
+  b.classList.remove('tailLeft');
+  tail.style.left = '';
+  tail.style.top = clampNum(centerDoc - topDoc - 8, 10, Math.max(10, bh - 26)) + 'px';
+  b.setAttribute('data-placement', 'left');
   return true;
 }
 function positionBubble() {
@@ -1054,9 +1134,11 @@ function positionBubble() {
   var sy = window.scrollY || 0;
   var vw = document.documentElement.clientWidth || window.innerWidth || 360;
   var vh = window.innerHeight || 640;
+  if (el('flowCol').contains(anchor) && placeBubbleLeft(b, tail, anchor, sx, sy, vw, vh)) return;
   if (tourStep === 4 && tourBeat === 1 && placeBubbleRight(b, tail, sx, sy, vw, vh)) return;
   b.style.width = '';
   b.classList.remove('tailLeft');
+  b.classList.remove('tailRight');
   tail.style.top = '';
   var r = anchor.getBoundingClientRect();
   var bw = b.offsetWidth || 280;
@@ -1085,6 +1167,8 @@ function scrollTourTargetIntoView(t) {
   // 対象がすでに画面の中に見えている時はスクロールしない（ページを開いた直後に
   // 画面が勝手に下へ動いて、上に戻れなくなるのを防ぐ）。
   // 見えていない時だけ、必要最小限のスクロールで画面の中へ入れる。
+  // noAutoScroll の間（結果を見るを押した直後など）は、画面を動かさない。
+  if (noAutoScroll) return;
   if (!t || !t.getBoundingClientRect) return;
   var r = t.getBoundingClientRect();
   var vh = window.innerHeight || 0;
@@ -1137,6 +1221,7 @@ function endTour() {
   b.classList.remove('tailUp');
   b.classList.remove('tailDown');
   b.classList.remove('tailLeft');
+  b.classList.remove('tailRight');
   b.removeAttribute('data-placement');
   b.style.width = '';
   el('tourTail').style.left = '';
@@ -1145,9 +1230,9 @@ function endTour() {
 function startTour() {
   tourBeat = 0;
   announceAnchorEl = null;
-  // 場所が保存済みなら、探す・決めるの段は前回までに終わっているので、
-  // 吹き出しは今の手順であるゼロ合わせのそばから始める（モックと同じ）。
-  tourStep = guidePos.saved ? 3 : 1;
+  // 場所が保存済みでも、ツアーは探すの段から始める。開いた時の現在ステップが
+  // 探す（オレンジ）であることと合わせる。ゼロ合わせの段へ直行しない。
+  tourStep = 1;
   showTourStep();
 }
 el('btnTourQuit').addEventListener('click', endTour);
@@ -1185,9 +1270,24 @@ el('btnColBack').addEventListener('click', function () {
   el('guideMsg').textContent = '保存した場所に戻しました。';
 });
 el('btnColSearch').addEventListener('click', async function () {
+  // ゼロ合わせ中・測定中に探し始めると、途中の状態と混ざってしまう。
+  // 無言で無視せず、理由を吹き出しで返す（結果を見る・測り直すと同じ流儀）。
+  if (phase === 'zeroing') {
+    setAnnounce('ゼロ合わせの途中です。終わってから探してください。');
+    return;
+  }
+  if (phase === 'measure') {
+    setAnnounce('測定の途中です。終わってから探してください。やめる時はゼロ合わせをやり直すを押してください。');
+    return;
+  }
   searchActive = true;
   refreshFlowButtons();
   if (tourStep === 1) advanceTour(2);
+  // 探し始めたことが目で見て分かるよう、今の手順（ここに決める）のそばに
+  // 吹き出しで知らせる。ツアー表示中はツアーの文面が案内するので差し替えない。
+  if (tourStep === 0) {
+    setAnnounce('センサーの場所をさがしています。下の表の今の値が一番大きくなる場所を見つけてください。');
+  }
   var ok = await ensureSensor();
   if (!ok) setAnnounce('センサーを開始できませんでした。接続先の表示を確認してください。');
 });
@@ -1196,7 +1296,7 @@ el('btnColDecide').addEventListener('click', function () {
   searchActive = false;
   refreshFlowButtons();
   el('guideMsg').textContent = 'センサーの場所を保存しました。';
-  setAnnounce('センサーの場所を保存しました。手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
+  setAnnounce('場所を保存しました。モーターを遠ざけて、ゼロ合わせを押してください。');
   if (!el('btnAdjustPlace')) {
     var adj = document.createElement('button');
     adj.id = 'btnAdjustPlace';
@@ -1211,14 +1311,28 @@ el('btnColDecide').addEventListener('click', function () {
 });
 
 el('btnColZero').addEventListener('click', async function () {
+  // グレーの時に押されても無言で無視せず、理由を吹き出しで返す。
+  if (phase === 'zeroing') {
+    setAnnounce('ゼロ合わせの途中です。終わるまで少し待ってください。');
+    return;
+  }
+  if (phase === 'measure') {
+    setAnnounce('測定の途中です。やり直す時は、ゼロ合わせをやり直すを押してください。');
+    return;
+  }
+  if (phase === 'done') {
+    setAnnounce('測定は終わっています。やり直す時は、ゼロ合わせをやり直すを押してください。');
+    return;
+  }
   var ok = await ensureSensor();
   if (!ok) { setAnnounce('センサーを開始できませんでした。接続先の表示を確認してください。'); return; }
   startZeroCollect();
   if (tourStep === 3) advanceTour(4);
 });
 el('btnColResult').addEventListener('click', function () {
+  // 結果を見るは、その場で結果を確定して表に出すだけ。画面は動かさない。
   if (phase === 'start') {
-    setAnnounce('まだ測定が始まっていません。手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
+    setAnnounce('まだ測定が始まっていません。モーターを遠ざけて、ゼロ合わせを押してください。');
     return;
   }
   if (phase === 'zeroing') {
@@ -1226,21 +1340,31 @@ el('btnColResult').addEventListener('click', function () {
     return;
   }
   if (phase === 'done') {
+    noAutoScroll = true;
     setAnnounce('測定は終わっています。結果を確認して、名前と種類を入れて保存してください。');
-    if (el('saveSection').scrollIntoView) el('saveSection').scrollIntoView();
+    noAutoScroll = false;
     return;
   }
   var plusCap = peakPlus !== null && peakPlus > CAPTURE_THRESHOLD;
   var minusCap = peakMinus !== null && peakMinus < -CAPTURE_THRESHOLD;
   if (!plusCap || !minusCap) {
-    setAnnounce('まだ両方のピークが取れていません。そのままゆっくり回してください。');
+    // 揃う前に押されたら、足りない方の極を吹き出しで知らせる。
+    var plusPole = swapNS ? 'S極' : 'N極';
+    var minusPole = swapNS ? 'N極' : 'S極';
+    if (!plusCap && !minusCap) {
+      setAnnounce('まだ両方のピークが取れていません。そのままゆっくり回してください。');
+    } else if (!plusCap) {
+      setAnnounce('まだ' + plusPole + 'のピークが取れていません。そのままゆっくり回してください。');
+    } else {
+      setAnnounce('まだ' + minusPole + 'のピークが取れていません。そのままゆっくり回してください。');
+    }
     return;
   }
   finishMeasure();
 });
 el('btnRemeasure').addEventListener('click', async function () {
   if (phase === 'start') {
-    setAnnounce('まだ測定が始まっていません。手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
+    setAnnounce('まだ測定が始まっていません。モーターを遠ざけて、ゼロ合わせを押してください。');
     return;
   }
   if (phase === 'zeroing') {
@@ -1248,7 +1372,7 @@ el('btnRemeasure').addEventListener('click', async function () {
     zeroCollect = null;
     phase = 'start';
     updateButtons();
-    setAnnounce('ゼロ合わせをやめました。手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
+    setAnnounce('ゼロ合わせをやめました。モーターを遠ざけて、ゼロ合わせを押してください。');
     return;
   }
   clearResult();
@@ -1259,21 +1383,37 @@ el('btnRemeasure').addEventListener('click', async function () {
   }
   phase = 'measure';
   updateButtons();
-  setAnnounce('手順2：まず、オレンジの四角と、場所探しでピークが一番大きくなった位置が合っているか見てください。合っていたら、四角の真裏にモーターを当てて、ゆっくり1周回してください。');
+  setAnnounce('四角の真裏にモーターを当てて、ゆっくり1周回してください。');
 });
 el('btnRezero').addEventListener('click', function () {
+  // グレーの時に押されても無言で無視せず、理由を吹き出しで返す。
+  if (phase === 'start') {
+    setAnnounce('まだ測定が始まっていません。モーターを遠ざけて、ゼロ合わせを押してください。');
+    return;
+  }
+  if (phase === 'zeroing') {
+    setAnnounce('ゼロ合わせの途中です。終わるまで少し待ってください。');
+    return;
+  }
   baseline = null;
   resetPeaksOnly();
   clearResult();
   phase = 'start';
   updateButtons();
-  setAnnounce('手順1：モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
+  setAnnounce('モーターを端末から遠ざけて、ゼロ合わせのボタンを押してください。');
 });
 
-el('swapNS').addEventListener('change', function () {
-  swapNS = !!el('swapNS').checked;
+function updateSwapLink() {
+  var b = el('btnSwapNS');
+  if (!b) return;
+  if (swapNS) { b.classList.add('swapOn'); } else { b.classList.remove('swapOn'); }
+}
+el('btnSwapNS').addEventListener('click', function () {
+  swapNS = !swapNS;
   try { localStorage.setItem(SWAP_KEY, swapNS ? '1' : '0'); } catch (e) {}
+  updateSwapLink();
   updatePoleLabels();
+  el('guideMsg').textContent = swapNS ? 'N/Sを入れ替えました。' : 'N/Sの入れ替えをやめました。';
   if (phase === 'done') renderResult();
 });
 el('typeSel').addEventListener('change', function () {
@@ -1303,7 +1443,7 @@ el('recordsList').addEventListener('click', function (ev) {
 });
 
 // ---------- 初期化 ----------
-el('swapNS').checked = swapNS;
+updateSwapLink();
 updateStepButtons();
 applyGuide();
 if (!guidePos.saved) el('guideFirstNote').style.display = 'block';
