@@ -16740,7 +16740,7 @@ if (typeof window.swAutoSaveHistory === 'function') {
 .rn-title, .lg-title, .an-title { display: none; }
 .rn-sub, .an-sub { padding-right: 124px; }
 .brand-bar .brand-name { margin-left: 0; }
-#shareBtn { margin-right: 124px; }
+#shareBtn { margin-right: 83px; }
 .rn-daybody { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 8px; margin-top: 8px; }
 
 </style>
@@ -23461,6 +23461,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .map-item60 .mt { color: #9a9aa2; font-size: 12px; margin-top: 1px; }
   .map-dot60 { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; }
   .map-note60 { color: #8a8a92; font-size: 11.5px; line-height: 1.6; margin-top: 14px; }
+  .map-nosrv310 { color: #8a8a92; font-size: 11.5px; line-height: 1.6; margin: 0 0 10px; }
   .map-pin-wrap60 { background: none; border: none; }
   .leaflet-popup-content { font-size: 13.5px; line-height: 1.55; }
   .map-pop-btn60 { margin-top: 6px; background: #ff7a00; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
@@ -23470,7 +23471,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style>
 <div id="shellMapWrap">
   <div class="map-in60">
-    <h3>🗾 地図</h3>
+    <h3>🗾 地図 <button type="button" class="qmark" id="mapNosrvQ310" aria-label="サーバーについて">?</button></h3>
+    <div class="map-nosrv310" id="mapNosrvNote310" hidden></div>
     <div id="mapEl60"></div>
     <div class="map-ctrl60" id="mapCtrl60">
       <button type="button" class="map-chip60 on-red" id="mapChipMine60" onclick="mapToggle60('mine')">🟠 自分の会場</button>
@@ -25971,8 +25973,8 @@ body.theme-sharp .g76 { border-radius: 0; }
 </script>
 
 <style>
-.app-shell { padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 2px)) !important; }
-body.theme-classic .app-shell, body.theme-plain .app-shell { padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 2px)) !important; }
+.app-shell { padding-top: max(2px, calc(env(safe-area-inset-top, 0px) + 2px)) !important; }
+body.theme-classic .app-shell, body.theme-plain .app-shell { padding-top: max(2px, calc(env(safe-area-inset-top, 0px) + 2px)) !important; }
 </style>
 <script>
 /* ===== proto82: (1) the graph panel returns to its original place (under the
@@ -33991,7 +33993,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp79';
+    div.textContent = '2.0-p1exp87';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -35650,6 +35652,21 @@ if (typeof window.renderSwHistory === 'function') {
   window.SHELL_NOTICE151 = SHELL_NOTICE151;
 
   var READ_KEY = 'shellNoticeRead151'; /* 端末に保存する「最後に読んだお知らせ id」 */
+
+  /* p1exp85: the no-server note in the bell. The
+     wording is the user's decided sentence -- the
+     same note as the calendar's and the map's
+     (p1exp82) -- carried per platform, the p1exp61
+     way: this file's literal below is this
+     platform's wording (the iOS file carries the
+     iPhone wording, the Android file the Android
+     wording; the two are the same sentence this
+     time). The English is p1exp82's translation,
+     picked directly (the proto309 way) because the
+     bell's panel is rendered by this script itself. */
+  var NOSRV_NOTICE151 = '本アプリはサーバーを持たないため、レース日程などの新しい情報は、アプリのアップデートで取り込みます。そのため、アップデートの頻度が高くなる場合があります。';
+  var NOSRV_NOTICE_EN151 = 'This app has no server, so new information such as race schedules is brought in through app updates. As a result, updates may be released more frequently.';
+  function nosrvText151() { try { return localStorage.getItem('rpmLang') === 'en' ? NOSRV_NOTICE_EN151 : NOSRV_NOTICE151; } catch (e) { return NOSRV_NOTICE151; } }
   var BTN_ID = 'shellNoticeBtn151';
   var PANEL_ID = 'shellNoticePanel151';
   var BELL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9.5a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>';
@@ -35699,6 +35716,11 @@ if (typeof window.renderSwHistory === 'function') {
       '#' + PANEL_ID + ' .notice-close151{display:block;width:100%;margin-top:14px;' +
       'background:#ff7a00;color:#fff;border:0;border-radius:10px;padding:11px 18px;' +
       'font-weight:700;font-size:15px;cursor:pointer;}';
+    st.textContent +=
+      '#' + PANEL_ID + ' .notice-nosrv151{position:sticky;top:18px;z-index:2;' +
+      'background:#f5f5f7;font-size:12px;line-height:1.6;' +
+      'padding:9px 11px;border-radius:10px;margin:0 0 12px;}' +
+      'body.dark-mode #' + PANEL_ID + ' .notice-nosrv151{background:#26272c;}';
     /* proto286 (TODO 195, the user's approval of
        mock285 on 2026-12-09; star marks added the
        same evening): hierarchy presentation rules.
@@ -35735,6 +35757,15 @@ if (typeof window.renderSwHistory === 'function') {
     d.id = PANEL_ID;
     var card = document.createElement('div');
     card.className = 'notice-card151';
+    /* p1exp85: the no-server note, the card's first
+       child. Its sticky CSS keeps it at the top of
+       the card while the bell's contents scroll, so
+       it stays in view for as long as the bell is
+       open. */
+    var nosrv151 = document.createElement('div');
+    nosrv151.className = 'notice-nosrv151';
+    nosrv151.textContent = nosrvText151();
+    card.appendChild(nosrv151);
     var t = document.createElement('div');
     t.className = 'notice-title151';
     t.textContent = SHELL_NOTICE151.title;
@@ -51796,6 +51827,44 @@ try {
 })();
 </script>
 <script>
+/* ===== p1exp87 (proto310): no-server note, English =====
+   The no-server note is the user's decided Japanese
+   wording, verbatim. Its English display is Muse's
+   faithful translation of that sentence, merged the
+   same proto209/250 way as the station-challenge
+   note's English (p1exp66). The translation is
+   Muse's and awaits the user's confirmation.
+   History: p1exp82 first placed the note beside the
+   station-challenge note (the map section and the
+   calendar day panel) with this registration; p1exp87
+   moves the note to its final three placements (the
+   bell, the sub-calendar, the map heading's round ?
+   button). Those placements render their text by
+   direct language pick, and this registration stays
+   as the language pass's backstop for a language
+   switch made while a note is on screen. */
+(function () {
+  var ADD300S = {
+    '本アプリはサーバーを持たないため、レース日程などの新しい情報は、アプリのアップデートで取り込みます。そのため、アップデートの頻度が高くなる場合があります。': 'This app has no server, so new information such as race schedules is brought in through app updates. As a result, updates may be released more frequently.'
+  };
+  try {
+    if (window.EN_MAP) {
+      var keys300s = [];
+      Object.keys(ADD300S).forEach(function (k) {
+        if (!Object.prototype.hasOwnProperty.call(window.EN_MAP, k)) window.EN_MAP[k] = ADD300S[k];
+        keys300s.push(k);
+      });
+      if (window.trText && window.trText.keys) {
+        keys300s.forEach(function (k) {
+          if (window.trText.keys.indexOf(k) < 0) window.trText.keys.push(k);
+        });
+        window.trText.keys.sort(function (a, b) { return b.length - a.length; });
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
 /* ===== p1exp68 (proto303): Kojima-race English keys =====
    コジマレース is rendered 'Kojima Race'. Merged the
    proto209/250 way, beside p1exp66's merge and ahead of
@@ -67550,7 +67619,7 @@ try {
     var b2 = document.createElement('button');
     b2.type = 'button';
     b2.className = 'secondary-btn gray mag3-btn mag3-narashi';
-    b2.textContent = en301() ? 'MotorBreak-in' : 'モーター慣らし';
+    b2.textContent = en301() ? 'Motor Break-in' : 'モーター慣らし';
     b2.addEventListener('click', function () {
       if (typeof window.nrEnter112 === 'function') window.nrEnter112();
     });
@@ -67575,7 +67644,7 @@ try {
       /* p1exp31 (item 938): keep the three labels in the current
          language across a language switch (the row is built once). */
       var en301b = en301();
-      var lb301 = [[ '.mag3-graph', 'RPM Graph', '回転数グラフ' ], [ '.mag3-narashi', 'MotorBreak-in', 'モーター慣らし' ], [ '.mag3-mag', 'Magnetism', '磁力測定' ]];
+      var lb301 = [[ '.mag3-graph', 'RPM Graph', '回転数グラフ' ], [ '.mag3-narashi', 'Motor Break-in', 'モーター慣らし' ], [ '.mag3-mag', 'Magnetism', '磁力測定' ]];
       lb301.forEach(function (pr) {
         var b = row.querySelector(pr[0]);
         var want = en301b ? pr[1] : pr[2];
@@ -69791,7 +69860,18 @@ try {
   var stageOpen19 = {};
 
   function numOrNull(v) { if (v === '' || v == null) return null; var n = Number(v); return isNaN(n) ? null : n; }
-  function repRpm(row) { var u = row.unit; if (!u) return null; var a = numOrNull(u.rpmAfter); return a != null ? a : numOrNull(u.rpmBefore); }
+  /* p1exp81 (the user's decision, via the command tower,
+     2026-12-20): measurement-history RPMs join the values
+     the RPM slider draws on. The representative keeps its
+     old priority for motors that have registered values
+     -- after-break-in, then before-break-in -- and only a
+     motor with neither falls back to the best measured
+     RPM in its history (row.stats.best, the same number
+     the card grid headlines as its best). A motor with
+     neither registered values nor history stays null, so
+     when no motor has any value the slider still shows
+     the no-values message, unchanged. */
+  function repRpm(row) { var u = row.unit; if (u) { var a = numOrNull(u.rpmAfter); if (a != null) return a; var b = numOrNull(u.rpmBefore); if (b != null) return b; } return (row.stats && row.stats.best > 0) ? row.stats.best : null; }
   function unitKey(row) { return (row.motor || '') + '\u0001' + (row.name || ''); }
   function fmt(n) { return n == null ? '—' : Math.round(n).toLocaleString('ja-JP'); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -69893,7 +69973,7 @@ try {
     var sld = '<div class="lgh19-srow"><input type="range" min="0" max="' + stops.length + '" step="1" value="' + sel.rpmIdx + '" oninput="lgHier19Slider(this.value)"' + (stops.length ? '' : ' disabled') + '>' +
       '<div class="lgh19-sval">' + (sel.rpmIdx === 0 ? T19('下限なし', 'No minimum') : fmt(stops[sel.rpmIdx - 1]) + T19(' rpm 以上', ' rpm and up')) + '</div></div>' +
       (stops.length ? '<div class="lgh19-scale"><span>' + fmt(stops[0]) + T19(' rpm（登録の最低）', ' rpm (lowest registered)') + '</span><span>' + fmt(stops[stops.length - 1]) + T19(' rpm（登録の最大）', ' rpm (highest registered)') + '</span></div>' : '<div class="lgh19-sub">' + T19('登録された回転数がまだありません', 'No registered RPM values yet') + '</div>');
-    h += stageBox('RPM', T19('RPMスライダーで絞る', 'Filter by RPM slider'), 'lgh19HelpRpm', T19('RPMスライダーは常時表示です。他の段を選ぶ前でも、動かせばその場で結果が変わります。絞れる範囲は、登録してあるモーターの回転数の最低から最大までで、目盛りは登録してある値に吸着します。回転数は代表値（慣らし後の回転数がある個体はそれ、無ければ慣らし前）で判定し、「○○ rpm以上」で絞ります。一番左まで戻すと下限なし（全件）です。', 'The RPM slider is always shown. Even before choosing other steps, moving it changes the results at once. The range runs from the lowest to the highest RPM of the registered motors, and the slider snaps to registered values. Each motor is judged by its representative RPM (the after-break-in value when there is one, otherwise the before-break-in value), filtering to that RPM and up. Back at the far left means no minimum (all motors).'), cnt19(c.rows.length, c.s0.length), sld, sel.rpmIdx > 0, null);
+    h += stageBox('RPM', T19('RPMスライダーで絞る', 'Filter by RPM slider'), 'lgh19HelpRpm', T19('RPMスライダーは常時表示です。他の段を選ぶ前でも、動かせばその場で結果が変わります。絞れる範囲は、各モーターの代表値の最低から最大までで、目盛りは代表値に吸着します。回転数は代表値（慣らし後の回転数がある個体はそれ、無ければ慣らし前、どちらも無ければ測定履歴のベスト）で判定し、「○○ rpm以上」で絞ります。一番左まで戻すと下限なし（全件）です。', 'The RPM slider is always shown. Even before choosing other steps, moving it changes the results at once. The range runs from the lowest to the highest representative RPM of the motors, and the slider snaps to those values. Each motor is judged by its representative RPM (the after-break-in value when there is one, otherwise the before-break-in value, otherwise the best measured RPM in its measurement history), filtering to that RPM and up. Back at the far left means no minimum (all motors).'), cnt19(c.rows.length, c.s0.length), sld, sel.rpmIdx > 0, null);
     h += arrow();
     var ch1 = '<div class="lgh19-chips">' + c.types.map(function (t, i) { return chip(dispType29(t), sel.type === t, 'lgHier19Type(' + i + ')'); }).join('') + '</div>';
     h += stageBox(T19('第1段', 'Step 1'), T19('種類で絞る', 'Filter by type'), 'lgh19Help1', T19('モーターの種類で絞ります。種類を選ぶと、次の段にはその種類の個体だけが並びます。もう一度押すと解除します。', 'Filter by motor type. Choosing a type narrows the next step to motors of that type only. Tap again to clear.'), cnt19(c.s0.length, c.s1.length), ch1, !!sel.type, 'type');
@@ -71961,6 +72041,14 @@ window.__p1exp76 = true;
 window.__p1exp77 = true;
 window.__p1exp78 = true;
 window.__p1exp79 = true;
+window.__p1exp80 = true;
+window.__p1exp81 = true;
+window.__p1exp82 = true;
+window.__p1exp83 = true;
+window.__p1exp84 = true;
+window.__p1exp85 = true;
+window.__p1exp86 = true;
+window.__p1exp87 = true;
 </script>
 
 <style>
@@ -73821,6 +73909,7 @@ p1exp72:
 #subCalPanel308 .sc-card308 { position: absolute; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 56px); max-height: 76vh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; background: #17181c; border: 1px solid #2c2d33; border-radius: 14px; color: #f2f2f5; padding: 14px 14px 10px; box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
 #subCalPanel308 .sc-head308 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #subCalPanel308 .sc-title308 { font-size: 15.5px; font-weight: 800; }
+#subCalPanel308 .sc-note308 { color: #9a9aa2; font-size: 11.5px; line-height: 1.6; margin-top: 8px; }
 #subCalPanel308 .sc-close308 { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; border: 1px solid #3a3b41; background: none; color: #f2f2f5; font-size: 15px; cursor: pointer; }
 #subCalPanel308 .sc-filters308 { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
 #subCalPanel308 .sc-oval308 { border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #3a3b41; background: none; color: #8a8a92; display: inline-flex; align-items: center; gap: 5px; }
@@ -73958,6 +74047,22 @@ p1exp72:
   var CAT_ORDER308 = { official: 0, product: 1, ste: 2, kojima: 3 };
   var subCalFilter308 = { ste: true, kojima: true, official: true, product: true };
   var panelOpen308 = false;
+  /* p1exp87 (proto310): the no-server note stands inside
+     the sub-calendar, directly under the panel's title
+     row and above the filter ovals -- the user's final
+     placement decision (2026-12-20, via the command
+     tower), replacing p1exp82's calendar day-panel
+     placement. The note is part of the panel itself,
+     so it shows whenever the panel opens, whatever the
+     month holds; there is no events-count condition.
+     The Japanese is carried per platform (the build
+     writes each platform's own literal here, the
+     p1exp61 way; the two are the same sentence today),
+     and English is picked at render time (T308). The
+     translation is Muse's, awaiting the user's
+     confirmation. */
+  var NOSRV_SUBCAL308 = '本アプリはサーバーを持たないため、レース日程などの新しい情報は、アプリのアップデートで取り込みます。そのため、アップデートの頻度が高くなる場合があります。';
+  var NOSRV_EN308 = 'This app has no server, so new information such as race schedules is brought in through app updates. As a result, updates may be released more frequently.';
 
   function stationFor308(name) {
     var sts = window.SHELL_STATIONS60 || [];
@@ -74070,6 +74175,7 @@ p1exp72:
     panel308.id = 'subCalPanel308';
     panel308.innerHTML = '<div class="sc-back308"></div><div class="sc-card308">' +
       '<div class="sc-head308"><div class="sc-title308"></div><button type="button" class="sc-close308" aria-label="' + T308('閉じる', 'Close') + '">×</button></div>' +
+      '<div class="sc-note308"></div>' +
       '<div class="sc-filters308"></div><div class="sc-list308"></div></div>';
     document.body.appendChild(panel308);
     panel308.querySelector('.sc-back308').addEventListener('click', closeSubCal308);
@@ -74095,6 +74201,8 @@ p1exp72:
     p.querySelector('.sc-title308').textContent = en308()
       ? ('Events in ' + data.y + '/' + (data.m + 1))
       : (data.y + '年' + (data.m + 1) + '月のイベント');
+    var scNote308 = p.querySelector('.sc-note308');
+    if (scNote308) scNote308.textContent = T308(NOSRV_SUBCAL308, NOSRV_EN308);
     p.querySelectorAll('.sc-oval308').forEach(function (b) {
       b.classList.toggle('on308', !!subCalFilter308[b.getAttribute('data-cat')]);
     });
@@ -74213,5 +74321,156 @@ p1exp72:
   } catch (e) {}
 })();
 </script>
+<script>
+/* ===== proto310 (p1exp87): the no-server note -- the map
+   heading's round ? button =====
+   The no-server note's placements were fixed by the
+   user's FINAL decision (2026-12-20, via the command
+   tower) at three:
+     1. the bell -- pinned at the top of the notice card
+        (p1exp85, proto151; unchanged by this build);
+     2. inside the sub-calendar panel (proto308, this
+        build);
+     3. the map -- a round "?" mark immediately to the
+        right of the map screen's item name (the heading
+        at the top of the map screen), with the note
+        incorporated into the "?": this block.
+   p1exp82's two placements (the map's
+   station-challenge section and the calendar day
+   panel) are removed by this build, back to their
+   p1exp81 form; the station-challenge note itself is
+   not changed. p1exp83's guide placement was already
+   taken out by p1exp85.
 
+   The "?" is the app's established round help button
+   (.qmark, the same mark the RPM screen's help buttons
+   use). It stands in the static heading markup, right
+   after the map name; the note element sits hidden
+   under the heading, and a tap on the "?" shows /
+   hides it. This block fills the note's text and wires
+   the toggle.
+
+   The wording is the user's decided Japanese text,
+   verbatim. It is carried per platform: the build
+   writes each platform file's own literal at
+   NOTE_JP310 below (the p1exp61 way -- separate build
+   constants written into each file at the same code
+   position; the two are the same sentence today, and
+   if the wording ever splits by platform, each file
+   already carries its own). English is picked directly
+   at fill time (the proto309 way -- text written at
+   runtime is not retranslated by the language pass);
+   the translation is the same one as p1exp82's,
+   Muse's faithful translation, awaiting the user's
+   confirmation. */
+(function () {
+  'use strict';
+  var NOTE_JP310 = '本アプリはサーバーを持たないため、レース日程などの新しい情報は、アプリのアップデートで取り込みます。そのため、アップデートの頻度が高くなる場合があります。';
+  var NOTE_EN310 = 'This app has no server, so new information such as race schedules is brought in through app updates. As a result, updates may be released more frequently.';
+  function en310() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function text310() { return en310() ? NOTE_EN310 : NOTE_JP310; }
+  var btn310 = document.getElementById('mapNosrvQ310');
+  var note310 = document.getElementById('mapNosrvNote310');
+  if (btn310 && note310) {
+    note310.textContent = text310();
+    btn310.addEventListener('click', function () {
+      note310.textContent = text310();
+      note310.hidden = !note310.hidden;
+      btn310.classList.toggle('is-on', !note310.hidden);
+    });
+  }
+  window.__nosrv310 = { text: text310 };
+})();
+</script>
+<script>
+/* ===== proto309 (p1exp80): the pseudo-run says what it needs =====
+   The user's decision via the command tower (2026-12-20),
+   from item 2 of the p1exp77 all-hands check: with the
+   RPM field empty, pressing the run button did nothing
+   at all -- every runner's toggle read the field, found
+   no RPM, refreshed the readout and returned, and
+   proto116 hides that readout exactly while there is no
+   result, so the press looked like a dead button (the
+   30000 in the field is only a placeholder). The user
+   decided the press must show a guidance line instead.
+
+   This block wraps csSimToggle one more time, the
+   outermost wrap; every run entrance funnels through
+   window.csSimToggle -- the card's run button and the
+   fullscreen run button alike. A run in progress means
+   the press is a stop and delegates untouched. When the
+   course could run but for the missing RPM (pieces
+   present, total length present, the live field -- read
+   through csSimRead, the same read every runner makes --
+   is not a positive number), the wrapper writes the
+   guidance into the panel's readout (csSimOut-<id>, the
+   channel proto26's F3 wrapper already uses for its
+   cannot-run reasons) and makes that readout visible,
+   then returns without starting anything. The order row
+   stays hidden: it belongs to the result display.
+   proto116's own show/hide on the next field input keeps
+   working -- typing an RPM or picking a motor replaces
+   the guidance with the result text, exactly as before.
+
+   Guidance wording (short, plain):
+     JP: 回転数を入力するか、モーターを選んでください
+     EN: Enter the RPM, or choose a motor.
+   The language is read the way proto268 / proto308 read
+   it (localStorage rpmLang), because text written at
+   runtime is not retranslated by the language pass.
+
+   With an RPM present -- typed, or filled in by the
+   motor picker -- every press delegates to the previous
+   implementation untouched, and the stop path is
+   untouched. */
+(function () {
+  'use strict';
+  if (typeof csSimToggle !== 'function') return;
+  function en309() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function guide309() { return en309() ? 'Enter the RPM, or choose a motor.' : '回転数を入力するか、モーターを選んでください'; }
+  var prev309 = csSimToggle;
+  window.csSimToggle = function (id) {
+    try {
+      var running309 = false;
+      try { running309 = !!(window.csSimAnim && csSimAnim[id]); } catch (e) {}
+      if (!running309 && typeof csCourseById === 'function' && typeof csSimRead === 'function') {
+        var c309 = csCourseById(id);
+        if (c309 && c309.pieces && c309.pieces.length && c309.lengthM) {
+          var cfg309 = csSimRead(id);
+          var rpm309 = parseFloat(cfg309 && cfg309.rpm);
+          if (!rpm309 || rpm309 <= 0) {
+            var out309 = document.getElementById('csSimOut-' + id);
+            if (out309) {
+              out309.textContent = guide309();
+              out309.style.display = '';
+              return;
+            }
+            var time309 = document.getElementById('csSimTime-' + id);
+            if (time309) { time309.textContent = guide309(); return; }
+          }
+        }
+      }
+    } catch (e) {}
+    return prev309.apply(this, arguments);
+  };
+})();
+</script>
+
+<style>
+/* ===== proto310 (p1exp86): the header frame holds its buttons =====
+   Companion to the proto82 style edit in this build: the
+   .app-shell top padding floor dropped from 10px to 2px so the
+   RPM top card's top border always rides at safe-area + 2px,
+   4px above the fixed header buttons' top edge (safe-area + 6px),
+   instead of cutting through them where the safe-area inset is
+   under 8px. This rule hands the brand bar back exactly the
+   height the frame line rose -- delta = the old padding minus
+   the new padding -- so the brand bar, the EN / bell / share row
+   and everything below keep their measured positions, and on
+   devices whose safe-area inset is 8px or more the delta is 0
+   and nothing changes at all. The base margin-top (-3px) is the
+   one the header stack proto set; it is not !important there,
+   so this !important rule wins at any document position. */
+.brand-bar { margin-top: calc(-3px + (max(10px, calc(env(safe-area-inset-top, 0px) + 2px)) - calc(env(safe-area-inset-top, 0px) + 2px))) !important; }
+</style>
 </html>
