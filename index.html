@@ -23463,7 +23463,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="map-ctrl60" id="mapCtrl60">
       <button type="button" class="map-chip60 on-red" id="mapChipMine60" onclick="mapToggle60('mine')">🟠 自分の会場</button>
       <button type="button" class="map-chip60" id="mapChipSt60" onclick="mapToggle60('stations')">🔵 ステーション</button>
-      <button type="button" class="map-chip60" id="mapChipPhoto60" onclick="mapBase60()">航空写真に切替</button>
+      <button type="button" class="map-chip60" id="mapChipKjShop308" onclick="mapToggleKjShop308()">🟢 コジマ店舗</button>
       <button type="button" class="map-chip60" id="mapChipSearch119" onclick="calSearchOpen103()">🔍 検索</button>
     </div>
     <div id="mapList60"></div>
@@ -23475,7 +23475,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    venues (tournaments / stopwatch runs), blue pins for Mini 4WD stations ===== */
 (function () {
   'use strict';
-  var map60 = null, layerMine60 = null, layerSt60 = null, baseStd60 = null, basePhoto60 = null, baseIsPhoto60 = false;
+  var map60 = null, layerMine60 = null, layerSt60 = null, baseStd60 = null;
   var show60 = { mine: true, stations: false };
   var markers60 = {}; /* key -> Leaflet marker, for list->pin jumps */
 
@@ -23531,16 +23531,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (chip) chip.className = 'map-chip60' + (show60[which] ? (which === 'mine' ? ' on-red' : ' on-blue') : '');
     mapApplyLayers60();
     renderMapList60();
-  };
-  window.mapBase60 = function () {
-    if (!map60) return;
-    baseIsPhoto60 = !baseIsPhoto60;
-    if (baseIsPhoto60) { map60.removeLayer(baseStd60); basePhoto60.addTo(map60); }
-    else { map60.removeLayer(basePhoto60); baseStd60.addTo(map60); }
-    var chip = document.getElementById('mapChipPhoto60');
-    if (chip) { chip.textContent = baseIsPhoto60 ? '地図に切替' : '航空写真に切替'; chip.className = 'map-chip60' + (baseIsPhoto60 ? ' on' : ''); }
-    if (baseStd60) baseStd60.bringToBack();
-    if (basePhoto60) basePhoto60.bringToBack();
   };
   window.mapGoRuns60 = function (locId) { if (locId) { var nm = ''; try { (JSON.parse(localStorage.getItem('signal_sw_locations') || '[]')).forEach(function (x) { if (x && x.id === locId) nm = (typeof shellLocDispName93 === 'function') ? shellLocDispName93(x) : (x.name || ''); }); } catch (e) {} window.rnLocFilter138 = { id: locId, name: nm }; } if (typeof shellGo === 'function') shellGo('runs'); if (typeof renderRuns === 'function') renderRuns(); };
   window.mapFly60 = function (key, lat, lon) {
@@ -23612,7 +23602,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (!map60) {
       map60 = L.map('mapEl60').setView([37.6, 138.0], 5);
       baseStd60 = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '出典：地理院タイル（国土地理院）' });
-      basePhoto60 = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg', { maxZoom: 18, attribution: '出典：地理院タイル（国土地理院）' });
       baseStd60.addTo(map60);
       layerMine60 = L.layerGroup().addTo(map60);
       layerSt60 = L.layerGroup().addTo(map60);
@@ -23637,7 +23626,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   /* ---------- English additions (proto51 mechanism) ---------- */
   try {
-    var add = { '地図': 'Map', '自分の会場': 'My venues', 'ステーション': 'Stations', '公式イベント': 'Official events', '🔍 検索': '🔍 Search', '航空写真に切替': 'Switch to aerial photo', '地図に切替': 'Switch to map', '全ての都道府県': 'All prefectures', '店名で検索': 'Search by shop name' };
+    var add = { '地図': 'Map', '自分の会場': 'My venues', 'ステーション': 'Stations', '公式イベント': 'Official events', '🔍 検索': '🔍 Search', '全ての都道府県': 'All prefectures', '店名で検索': 'Search by shop name' };
     if (window.EN_MAP) { Object.keys(add).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(window.EN_MAP, k)) window.EN_MAP[k] = add[k]; }); }
   } catch (e) {}
 
@@ -26396,8 +26385,7 @@ body.theme-sharp .g76.open .g76-body { border-radius: 0; }
       { sel: '#swHistoryBtn', title: '履歴', text: '測った記録はここ。場所や写真もあとからつけられるよ。' }
     ],
     map: [
-      { sel: '.map-ctrl60', title: 'ピンの切り替え', text: '表示するピンはここで切り替えるよ。自分の会場はオレンジ、店は青、公式イベントは赤。' },
-      { sel: '#mapChipPhoto60', title: '航空写真', text: '地図と航空写真を切り替えられるよ。会場の周りを見る時に便利。' }
+      { sel: '.map-ctrl60', title: 'ピンの切り替え', text: '表示するピンはここで切り替えるよ。自分の会場はオレンジ、店は青、公式イベントは赤。' }
     ],
     photos: [
       { sel: '[onclick="phPick59(false)"]', title: '写真を入れる', text: '端末の写真を取り込むのはここ。アプリの中で撮る時は「📷 撮影する」から。' },
@@ -33991,7 +33979,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp72';
+    div.textContent = '2.0-p1exp76';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -38424,7 +38412,6 @@ return r170;
     '🟠 自分の会場': '🟠 My venues',
     '🔵 ステーション': '🔵 Stations',
     '🔴 公式イベント': '🔴 Official events',
-    '航空写真に切替': 'Switch to aerial photo',
     'ピンの位置は、自分の会場はGPSの座標、ステーションは住所から変換した座標です（建物の大きさ程度ずれる場合があります）。店舗情報はタミヤ公式「ミニ四駆ステーション ショップリスト」（2026年11月時点）を基に作成したもので、このアプリはタミヤとは関係のない個人アプリです。地図：地理院タイル（国土地理院）。': "Pin positions: your own venues use GPS coordinates; stations use coordinates converted from their addresses (may be off by about a building). Store info is based on Tamiya's official Mini 4WD Station shop list (as of November 2026); this is an unofficial personal app, unrelated to Tamiya. Map: GSI Tiles (Geospatial Information Authority of Japan).",
     '設定（モジュール共通）': 'Settings (all modules)',
     '起動時の画面': 'Start screen',
@@ -40961,7 +40948,7 @@ return r170;
     var map = {};
     function add(key, kind) { if (!key) return; (map[key] = map[key] || {})[kind] = 1; }
     try { calEvents39().forEach(function (e) { add(e.date, 'event'); }); } catch (e) {}
-    calOffSpan202(function (k, e) { add(k, 'official'); if (e && e.kind === 'product') add(k, 'product'); });
+    calOffSpan202(function (k, e) { if (e && e.kind === 'product') add(k, 'product'); else add(k, 'official'); });
     try { var steAll202 = (window.SHELL_STECHALLE_BUILTIN || []).concat(JSON.parse(localStorage.getItem('shellStechalleEvents') || '[]')); steAll202.forEach(function (e) { if (!e || !e.date || !e.title) return; var d0 = e.date, d1 = e.end || e.date, g202 = 0; while (d0 <= d1 && g202 < 14) { add(d0, 'stechalle'); var pp = d0.split('-'); var nd = new Date(Number(pp[0]), Number(pp[1]) - 1, Number(pp[2]) + 1); d0 = calKey39(nd.getFullYear(), nd.getMonth(), nd.getDate()); g202++; } }); } catch (e) {}
     try { var kjAll202 = (window.SHELL_KOJIMA_BUILTIN || []).concat(JSON.parse(localStorage.getItem('shellKojimaEvents') || '[]')); kjAll202.forEach(function (e) { if (!e || !e.date || !e.title) return; var d0 = e.date, d1 = e.end || e.date, g202 = 0; while (d0 <= d1 && g202 < 14) { add(d0, 'kojima'); var pp = d0.split('-'); var nd = new Date(Number(pp[0]), Number(pp[1]) - 1, Number(pp[2]) + 1); d0 = calKey39(nd.getFullYear(), nd.getMonth(), nd.getDate()); g202++; } }); } catch (e) {}
     try { (JSON.parse(localStorage.getItem('rpmHistory') || '[]')).forEach(function (r) { if (r.ts) add(calKeyFromTs39(r.ts), 'rpm'); }); } catch (e) {}
@@ -51821,6 +51808,38 @@ try {
       });
       if (window.trText && window.trText.keys) {
         keys303.forEach(function (k) {
+          if (window.trText.keys.indexOf(k) < 0) window.trText.keys.push(k);
+        });
+        window.trText.keys.sort(function (a, b) { return b.length - a.length; });
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* ===== p1exp74 (proto308): Kojima-store English keys =====
+   コジマ店舗 is rendered 'Kojima stores'. Merged the
+   proto209/250 way, beside p1exp68's merge and ahead of
+   proto250: assign into EN_MAP where absent, push the keys
+   into trText.keys, re-sort longest-first. (A registration
+   at the end of the body would be too late -- trText caches
+   its key list on first use.) The sub-calendar panel is
+   dynamic, so its English is rendered by proto308 itself
+   (the proto302/303 pattern), not through here. */
+(function () {
+  var ADD308 = {
+    'コジマ店舗': 'Kojima stores',
+    '🟢 コジマ店舗': '🟢 Kojima stores'
+  };
+  try {
+    if (window.EN_MAP) {
+      var keys308 = [];
+      Object.keys(ADD308).forEach(function (k) {
+        if (!Object.prototype.hasOwnProperty.call(window.EN_MAP, k)) window.EN_MAP[k] = ADD308[k];
+        keys308.push(k);
+      });
+      if (window.trText && window.trText.keys) {
+        keys308.forEach(function (k) {
           if (window.trText.keys.indexOf(k) < 0) window.trText.keys.push(k);
         });
         window.trText.keys.sort(function (a, b) { return b.length - a.length; });
@@ -71919,6 +71938,10 @@ window.__p1exp69 = true;
 window.__p1exp70 = true;
 window.__p1exp71 = true;
 window.__p1exp72 = true;
+window.__p1exp73 = true;
+window.__p1exp74 = true;
+window.__p1exp75 = true;
+window.__p1exp76 = true;
 </script>
 
 <style>
@@ -73448,6 +73471,20 @@ proposal):
   plain declaration can never beat them); the media
   gate is what keeps proto107 safe (memo 8-6's failure
   cases were both without the gate).
+- Plan B (user decision, 2026-12-20; p1exp75): the
+  gate above kept the buttons visibly dead in the
+  621-700px band -- the user's browser-check window
+  (about 650-680px) and short devices sit there -- so
+  the step FONT sizes now also apply in that band
+  (same tables, same values). The frame rules (the
+  top alignment) stay behind the 701px gate, the
+  rest of proto107's compaction in the band (frame
+  heights, margins) is untouched, and at 620px and
+  below proto107's fixed sizes rule alone, exactly
+  as before. The accepted cost, measured in the
+  investigation memo: at height 670px the xl step
+  pushes the reset button about 17px past the first
+  screen.
 - Easy mode is untouched: every step rule is gated
   :not(.rpm-easy224), so in Easy the numbers and the
   centre alignment stay exactly as they are (memo 8-6).
@@ -73502,15 +73539,25 @@ and styles the pair from a later stylesheet). */
     });
     return out;
   }
-  var media = [];
-  media = media.concat(stepRules('theme-sharp', CUR_STD));
-  media = media.concat(stepRules('theme-plain', CUR_STD));
-  media = media.concat(stepRules('theme-classic', CUR_CLS));
+  var fonts = [];
+  fonts = fonts.concat(stepRules('theme-sharp', CUR_STD));
+  fonts = fonts.concat(stepRules('theme-plain', CUR_STD));
+  fonts = fonts.concat(stepRules('theme-classic', CUR_CLS));
+  var frames = [];
   STEPS.forEach(function (s) {
-    media.push('body.numsize-' + s + ':not(.rpm-easy224) .realtime-stats .stat-block.stat-current { justify-content: flex-start; }');
+    frames.push('body.numsize-' + s + ':not(.rpm-easy224) .realtime-stats .stat-block.stat-current { justify-content: flex-start; }');
   });
+  /* plan B (user decision, 2026-12-20): in the
+     621-700px band the step FONT sizes apply too;
+     the frame rules (the top alignment) stay behind
+     the 701px gate, and at 620px and below proto107
+     rules alone, exactly as before. */
+  css.push('@media (min-height: 621px) and (max-height: 700px) {');
+  css = css.concat(fonts);
+  css.push('}');
   css.push('@media (min-height: 701px) {');
-  css = css.concat(media);
+  css = css.concat(fonts);
+  css = css.concat(frames);
   css.push('}');
   var st = document.createElement('style');
   st.id = 'numSizeCss306';
@@ -73566,6 +73613,517 @@ and styles the pair from a later stylesheet). */
   try {
     (window.SHELL_CHANGES29 || []).forEach(function (g) {
       if (g.g === 'RPM') g.items.push('RPM画面の数字の大きさを、画面のその場で5段階（特大／大／中／小／特小）に変えられるようにしました');
+    });
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== proto307 (2026-12-20): calendar dot-colour legend =====
+Two calendar items from the user's browser check of
+p1exp72:
+
+(1) The dot-colour legend (this block). The user asked
+    for a small explanation of the day dots' colours,
+    in light grey text, in the row under the month head
+    (under the 今日 / 翌月 buttons), as a simple row of
+    "coloured dot -> meaning" entries. The legend sits
+    directly under .cal-head39, before the weekday row,
+    and lists all six colours in the canonical dot
+    order: blue = official events, red = new products,
+    white = Station Challenge, purple = saved records,
+    orange = plans & activity, green = Kojima races.
+    The dots use the exact colour values of the day
+    dots (.cal-dot28 b28/r28/w28/p28/o28/g28 in
+    proto28): #4da3ff / #ff3b30 / #ffffff with the
+    same ring shadow / #bf5af2 / #ff973d / #30d158,
+    at the same 8px size. English meanings show when
+    rpmLang is 'en' (the en270-style check the other
+    appended blocks use); the legend is re-placed on
+    every calendar render, so a language switch is
+    picked up on the next render.
+
+(2) The product-day blue dot fix is NOT in this
+    block: it is a one-line edit inside proto202's
+    calDayKinds202 (see build-p1exp73-shell.py).
+    calDayKinds202 registered the 'official' kind for
+    EVERY calOfficial41 entry, including kind:'product'
+    entries, so calFilterApply202 painted the blue
+    official span on product-only days too (e.g.
+    2026-12-19, which carries 3 products and no
+    official event). The base renderer (proto39) and
+    calFilterApply202's own counting both treat an
+    entry as product XOR official; the kinds map now
+    does the same.
+*/
+(function () {
+  'use strict';
+
+  function en307() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+
+  var css = [
+    '.cal-legend307{display:flex;flex-wrap:wrap;gap:3px 10px;padding:5px 2px 1px;color:#9a9ea6;font-size:10.5px;line-height:1.5}',
+    '.cal-lgitem307{display:inline-flex;align-items:center;white-space:nowrap}',
+    '.cal-lgdot307{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;flex:0 0 auto}',
+    '.cal-lgdot307.b307{background:#4da3ff}',
+    '.cal-lgdot307.r307{background:#ff3b30}',
+    '.cal-lgdot307.w307{background:#ffffff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}',
+    '.cal-lgdot307.p307{background:#bf5af2}',
+    '.cal-lgdot307.o307{background:#ff973d}',
+    '.cal-lgdot307.g307{background:#30d158}',
+    '.cal-lgarr307{margin-right:3px}'
+  ].join('\n');
+  var st = document.createElement('style');
+  st.id = 'calLegendCss307';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var ITEMS307 = [
+    ['b307', '公式イベント', 'Official events'],
+    ['r307', '新商品', 'New products'],
+    ['w307', 'ステチャレ', 'Station Challenge'],
+    ['p307', '保存した記録', 'Saved records'],
+    ['o307', '予定・活動', 'Plans & activity'],
+    ['g307', 'コジマレース', 'Kojima races']
+  ];
+  function legendHtml307() {
+    var en = en307();
+    return ITEMS307.map(function (it) {
+      return '<span class="cal-lgitem307"><span class="cal-lgdot307 ' + it[0] + '"></span><span class="cal-lgarr307">→</span>' + (en ? it[2] : it[1]) + '</span>';
+    }).join('');
+  }
+  function placeLegend307() {
+    var wrap = document.getElementById('shellCalendarWrap');
+    if (!wrap) return;
+    var head = wrap.querySelector('.cal-head39');
+    if (!head) return;
+    var old = wrap.querySelector('.cal-legend307');
+    if (old) old.remove();
+    var div = document.createElement('div');
+    div.className = 'cal-legend307';
+    div.innerHTML = legendHtml307();
+    head.insertAdjacentElement('afterend', div);
+  }
+  if (typeof renderCalendar39 === 'function' && !renderCalendar39.__legend307) {
+    var baseRender307 = renderCalendar39;
+    var wrapRender307 = function () {
+      var r = baseRender307.apply(this, arguments);
+      try { placeLegend307(); } catch (e) {}
+      return r;
+    };
+    wrapRender307.__legend307 = true;
+    renderCalendar39 = wrapRender307;
+  }
+
+  /* ---------------- changes list ---------------- */
+  try {
+    (window.SHELL_CHANGES29 || []).forEach(function (g) {
+      if (g.g === 'カレンダー') {
+        g.items.push('カレンダーの日の丸の色の意味を、月の見出しの下に小さく表示するようにしました');
+        g.items.push('新商品だけの日にも公式イベントの青い丸が出ていた問題を直しました');
+      }
+    });
+  } catch (e) {}
+})();
+</script>
+
+<style>
+.map-chip60.on-kjshop308 { background: #30d158; border-color: #30d158; color: #fff; font-weight: 700; }
+#subCalBtn308 { position: fixed; width: 38px; height: 38px; padding: 0; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(28,28,34,0.88); display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 9997; }
+/* the shell hides every body child but the active
+   module's wrap (body.shell-at-* > *:not(...) with
+   three ID-weighted :not()s); the wakaba button beats
+   it with the repeated-ID trick of proto102, and this
+   button and panel -- the wakaba button's neighbours
+   on the calendar screen -- do the same */
+#subCalBtn308#subCalBtn308#subCalBtn308#subCalBtn308#subCalBtn308.on308 { display: flex !important; }
+#subCalBtn308 svg { display: block; }
+#subCalPanel308 { position: fixed; inset: 0; z-index: 10060; display: none; }
+#subCalPanel308#subCalPanel308#subCalPanel308#subCalPanel308#subCalPanel308.on308 { display: block !important; }
+#subCalPanel308 .sc-back308 { position: absolute; inset: 0; background: rgba(0,0,0,0.55); }
+#subCalPanel308 .sc-card308 { position: absolute; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 56px); max-height: 76vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #17181c; border: 1px solid #2c2d33; border-radius: 14px; color: #f2f2f5; padding: 14px 14px 10px; box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+#subCalPanel308 .sc-head308 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#subCalPanel308 .sc-title308 { font-size: 15.5px; font-weight: 800; }
+#subCalPanel308 .sc-close308 { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; border: 1px solid #3a3b41; background: none; color: #f2f2f5; font-size: 15px; cursor: pointer; }
+#subCalPanel308 .sc-filters308 { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+#subCalPanel308 .sc-oval308 { border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #3a3b41; background: none; color: #8a8a92; display: inline-flex; align-items: center; gap: 5px; }
+#subCalPanel308 .sc-oval308 .sc-dot308 { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+#subCalPanel308 .sc-oval308.on308[data-cat="official"] { background: #12325c; border-color: #1d4e89; color: #9cc8ff; }
+#subCalPanel308 .sc-oval308.on308[data-cat="product"] { background: #5c1712; border-color: #8a2a20; color: #ffa49c; }
+#subCalPanel308 .sc-oval308.on308[data-cat="ste"] { background: #3a3b41; border-color: #8a8a92; color: #ffffff; }
+#subCalPanel308 .sc-oval308.on308[data-cat="kojima"] { background: #14532d; border-color: #1f7a3d; color: #7ee2a0; }
+#subCalPanel308 .sc-row308 { display: flex; align-items: flex-start; gap: 8px; border: 1px solid #2c2d33; border-radius: 10px; background: #101114; padding: 8px 11px; margin: 6px 0; cursor: pointer; }
+#subCalPanel308 .sc-row308 .cal-kind39 { flex: 0 0 auto; margin-top: 1px; }
+#subCalPanel308 .sc-main308 { flex: 1 1 auto; min-width: 0; }
+#subCalPanel308 .sc-t308 { font-weight: 700; font-size: 14px; }
+#subCalPanel308 .sc-s308 { color: #9a9aa2; font-size: 12px; margin-top: 1px; line-height: 1.5; }
+#subCalPanel308 .sc-dl308 { font-weight: 700; color: #d8d8de; }
+#subCalPanel308 .sc-pin308 { flex: 0 0 auto; }
+#subCalPanel308 .sc-none308 { color: #8a8a92; font-size: 13px; padding: 12px 2px 8px; }
+.sc-kjchip308 { background: #14532d; color: #7ee2a0; border-color: #1f7a3d; }
+.sc-stechip308 { background: #2c2c2e; color: #ffffff; border-color: #6a6a72; }
+.sc-pin-kojima308 { border-color: #30d158 !important; }
+</style>
+<script>
+/* ===== proto308 (p1exp74): Kojima store pins + the sub-calendar =====
+   Two items the user decided on 2026-12-20:
+
+   (1) The aerial-photo base layer is ABOLISHED. The
+       aerial chip, its toggle function and the photo
+       tile layer are removed inside proto60 by the
+       build (see build-p1exp74-shell.py); the map
+       tour's aerial step and the photo EN entries go
+       with them. IN ITS PLACE the map gains a コジマ店舗 chip
+       (in the photo chip's slot in the static markup):
+       a toggle that shows / hides the location pins of
+       every Kojima store in the country -- the stations
+       whose name contains コジマ (76 shops, all with
+       coordinates). The pins use the station pin's
+       construction and popup (name, prefecture + address,
+       TEL, circuit mark), filled GREEN (#30d158, the
+       Kojima colour of proto303) so they read as Kojima
+       at a glance and stay apart from the blue station
+       pins. No list section: the stations chip's list
+       already covers every shop; this toggle is pins
+       only, as decided.
+
+   (2) The sub-calendar. A round button in the header
+       button row, immediately LEFT of the wakaba-mark
+       button (#helpPill86, the 使い方 guide button --
+       white/orange wakaba icon, the module button's left
+       neighbour), shown while the calendar screen is up
+       and the wakaba button itself is shown; it follows
+       the wakaba button's live rect (the tidyLedgerQ
+       pattern). Tapping it opens a panel listing the
+       events of the month the calendar is currently
+       showing (calCur39): official races, new products,
+       Station Challenge and Kojima races, in date order.
+       Four small oval buttons filter the list --
+       公式レース / ステチャレ / コジマレース / 新商品,
+       the user's words; the order was changed by the
+       user on 2026-12-20 (p1exp76; as built in
+       p1exp74 it was ステチャレ / コジマレース /
+       公式レース / 新商品); all four start on.
+       A row follows the calendar day panel's shape (kind
+       chip, title, date + venue lines, deadline line);
+       tapping a row closes the panel and selects that
+       day in the calendar (calSelDay39, so the day panel
+       shows the details), and a venue row carries the
+       round 📍 pin at its right end, flying to that
+       event's venue pin on the map through the same
+       mapGoto* entrances the day panel uses. */
+(function () {
+  'use strict';
+  function jget308(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function esc308(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function en308() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function T308(jp, en) { return en308() ? en : jp; }
+  function pad308(n) { return String(n).padStart(2, '0'); }
+
+  /* ================= (1) Kojima store pins ================= */
+  function kjShops308() {
+    return (window.SHELL_STATIONS60 || []).filter(function (st) {
+      return st && String(st.n || '').indexOf('コジマ') >= 0 && typeof st.lat === 'number' && typeof st.lon === 'number';
+    });
+  }
+  var kjShopOn308 = false, kjShopLayer308 = null;
+  function pinIconKjShop308() {
+    return L.divIcon({
+      className: 'map-pin-wrap60',
+      html: '<svg width="26" height="38" viewBox="0 0 26 38"><path d="M13 37C13 37 2 22 2 13.5C2 7.1 7.1 2 13 2s11 5.1 11 11.5C24 22 13 37 13 37Z" fill="#30d158" stroke="#ffffff" stroke-width="2"/><circle cx="13" cy="13.5" r="4.5" fill="#ffffff"/></svg>',
+      iconSize: [26, 38], iconAnchor: [13, 37], popupAnchor: [0, -34]
+    });
+  }
+  function ensureKjShop308() {
+    var map = window.__mapInst60;
+    if (!map || typeof L === 'undefined') return false;
+    if (!kjShopLayer308) {
+      kjShopLayer308 = L.layerGroup();
+      kjShops308().forEach(function (st) {
+        /* the station popup, in proto60's own shape */
+        var html = '<b>' + esc308(st.n) + '</b><br>' + esc308(st.p) + '　' + esc308(st.a) +
+          (st.t ? '<br>TEL：' + esc308(st.t) : '') + (st.c ? '<br>サーキット設置店' : '');
+        var mk = L.marker([st.lat, st.lon], { icon: pinIconKjShop308() }).bindPopup(html);
+        kjShopLayer308.addLayer(mk);
+      });
+    }
+    if (kjShopOn308) { if (!map.hasLayer(kjShopLayer308)) map.addLayer(kjShopLayer308); }
+    else if (map.hasLayer(kjShopLayer308)) map.removeLayer(kjShopLayer308);
+    return true;
+  }
+  function chipSyncKjShop308() {
+    var chip = document.getElementById('mapChipKjShop308');
+    if (chip) chip.className = 'map-chip60' + (kjShopOn308 ? ' on-kjshop308' : '');
+  }
+  window.mapToggleKjShop308 = function () {
+    kjShopOn308 = !kjShopOn308;
+    chipSyncKjShop308(); ensureKjShop308();
+  };
+  window.__kjshop308 = {
+    shops: function () { return kjShops308().map(function (s) { return s.n; }); },
+    on: function () { return kjShopOn308; },
+    markers: function () { var n = 0; if (kjShopLayer308) kjShopLayer308.eachLayer(function () { n++; }); return n; }
+  };
+  if (typeof window.shellGoMap60 === 'function') {
+    var origGo308 = window.shellGoMap60;
+    window.shellGoMap60 = function () { var r = origGo308.apply(this, arguments); setTimeout(function () { ensureKjShop308(); }, 400); return r; };
+  }
+
+  /* ================= (2) the sub-calendar ================= */
+  var CAT_ORDER308 = { official: 0, product: 1, ste: 2, kojima: 3 };
+  var subCalFilter308 = { ste: true, kojima: true, official: true, product: true };
+  var panelOpen308 = false;
+
+  function stationFor308(name) {
+    var sts = window.SHELL_STATIONS60 || [];
+    var nm = String(name || '');
+    if (!nm) return null;
+    var i;
+    for (i = 0; i < sts.length; i++) { if (sts[i].n === nm) return sts[i]; }
+    for (i = 0; i < sts.length; i++) { if (sts[i].n.indexOf(nm) >= 0 || nm.indexOf(sts[i].n) >= 0) return sts[i]; }
+    return null;
+  }
+  function rawEvents308(builtin, lsKey) {
+    var all = [];
+    (builtin || []).forEach(function (e) { all.push(e); });
+    jget308(lsKey, []).forEach(function (e) { all.push(e); });
+    var seen = {}, out = [];
+    all.forEach(function (e) {
+      if (!e || !e.date || !e.title) return;
+      var k = e.date + '|' + e.title;
+      if (seen[k]) return; seen[k] = 1;
+      out.push({ date: e.date, end: e.end || '', title: e.title, venue: e.venue || '', deadline: e.deadline || '', memo: e.memo || '' });
+    });
+    return out;
+  }
+  function monthEvents308() {
+    var cur = (typeof calCur39 !== 'undefined' && calCur39) ? calCur39 : null;
+    if (!cur) { var n = new Date(); cur = { y: n.getFullYear(), m: n.getMonth() }; }
+    var y = cur.y, m = cur.m;
+    var first = y + '-' + pad308(m + 1) + '-01';
+    var last = y + '-' + pad308(m + 1) + '-' + pad308(new Date(y, m + 1, 0).getDate());
+    var out = [];
+    function hit(e) { var d1 = e.end || e.date; return e.date <= last && d1 >= first; }
+    function jump(e) { return e.date < first ? first : e.date; }
+    if (typeof calOfficial41 === 'function') {
+      try {
+        calOfficial41().forEach(function (e) {
+          if (!e || !e.date || !hit(e)) return;
+          out.push({ cat: (e.kind === 'product') ? 'product' : 'official', date: e.date, end: e.end || '', title: e.title || '', venue: e.venue || '', deadline: e.deadline || '', memo: e.memo || '', jump: jump(e) });
+        });
+      } catch (e) {}
+    }
+    rawEvents308(window.SHELL_STECHALLE_BUILTIN, 'shellStechalleEvents').forEach(function (e) {
+      if (!hit(e)) return;
+      out.push({ cat: 'ste', date: e.date, end: e.end, title: e.title, venue: e.venue, deadline: e.deadline, memo: e.memo, jump: jump(e) });
+    });
+    rawEvents308(window.SHELL_KOJIMA_BUILTIN, 'shellKojimaEvents').forEach(function (e) {
+      if (!hit(e)) return;
+      out.push({ cat: 'kojima', date: e.date, end: e.end, title: e.title, venue: e.venue, deadline: e.deadline, memo: e.memo, jump: jump(e) });
+    });
+    out.forEach(function (e) {
+      var st = (e.cat === 'ste' || e.cat === 'kojima') ? stationFor308(e.venue) : null;
+      e.hasPin = !!st;
+      /* official events fly through mapGotoOfficial64,
+         which resolves the venue itself */
+      if (e.cat === 'official' && e.venue) e.hasPin = true;
+    });
+    out.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (CAT_ORDER308[a.cat] !== CAT_ORDER308[b.cat]) return CAT_ORDER308[a.cat] - CAT_ORDER308[b.cat];
+      return a.title < b.title ? -1 : 1;
+    });
+    return { y: y, m: m, list: out };
+  }
+  /* the Kojima deadline line, kjDeadline303's form */
+  function kjDeadline308(e) {
+    if (!e || !e.deadline) return '';
+    var raw = String(e.deadline);
+    var head = T308('申込締切：', 'Entry deadline: ');
+    var mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!mm) return head + raw;
+    var disp = mm[1] + '/' + mm[2] + '/' + mm[3];
+    var dl = new Date(Number(mm[1]), Number(mm[2]) - 1, Number(mm[3]));
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((dl.getTime() - today.getTime()) / 86400000);
+    var suf = '';
+    if (diff < 0) suf = T308('（締切済み）', ' (closed)');
+    else if (diff === 0) suf = T308('（本日締切）', ' (today)');
+    else if (diff <= 7) suf = T308('（あと' + diff + '日）', ' (' + diff + (diff === 1 ? ' day' : ' days') + ' left)');
+    return head + disp + suf;
+  }
+  var DOW308_JA = ['日', '月', '火', '水', '木', '金', '土'];
+  var DOW308_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function dateLine308(e) {
+    function fmt(key) {
+      var p = key.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      var dow = (en308() ? DOW308_EN : DOW308_JA)[d.getDay()];
+      return Number(p[1]) + '/' + Number(p[2]) + '（' + dow + '）';
+    }
+    var s = fmt(e.date);
+    if (e.end && e.end !== e.date) s += ' 〜 ' + fmt(e.end);
+    return s;
+  }
+  function chipHtml308(cat) {
+    if (cat === 'official') return '<span class="cal-kind39 cal-offchip41">' + T308('公式', 'Official') + '</span>';
+    if (cat === 'product') return '<span class="cal-kind39 cal-prodchip122">' + T308('新商品', 'New products') + '</span>';
+    if (cat === 'ste') return '<span class="cal-kind39 sc-stechip308">' + T308('ステチャレ', 'Station Challenge') + '</span>';
+    return '<span class="cal-kind39 sc-kjchip308">' + T308('コジマレース', 'Kojima Race') + '</span>';
+  }
+  var FILTERS308 = [
+    ['official', '公式レース', 'Official races', '#4da3ff'],
+    ['ste', 'ステチャレ', 'Station Challenge', '#ffffff'],
+    ['kojima', 'コジマレース', 'Kojima Race', '#30d158'],
+    ['product', '新商品', 'New products', '#ff3b30']
+  ];
+  var panel308 = null;
+  function buildPanel308() {
+    if (panel308) return panel308;
+    panel308 = document.createElement('div');
+    panel308.id = 'subCalPanel308';
+    panel308.innerHTML = '<div class="sc-back308"></div><div class="sc-card308">' +
+      '<div class="sc-head308"><div class="sc-title308"></div><button type="button" class="sc-close308" aria-label="' + T308('閉じる', 'Close') + '">×</button></div>' +
+      '<div class="sc-filters308"></div><div class="sc-list308"></div></div>';
+    document.body.appendChild(panel308);
+    panel308.querySelector('.sc-back308').addEventListener('click', closeSubCal308);
+    panel308.querySelector('.sc-close308').addEventListener('click', closeSubCal308);
+    var fr = panel308.querySelector('.sc-filters308');
+    FILTERS308.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sc-oval308';
+      b.setAttribute('data-cat', f[0]);
+      b.innerHTML = '<span class="sc-dot308" style="background:' + f[3] + '"></span>' + esc308(T308(f[1], f[2]));
+      b.addEventListener('click', function () {
+        subCalFilter308[f[0]] = !subCalFilter308[f[0]];
+        renderSubCal308();
+      });
+      fr.appendChild(b);
+    });
+    return panel308;
+  }
+  function renderSubCal308() {
+    var p = buildPanel308();
+    var data = monthEvents308();
+    p.querySelector('.sc-title308').textContent = en308()
+      ? ('Events in ' + data.y + '/' + (data.m + 1))
+      : (data.y + '年' + (data.m + 1) + '月のイベント');
+    p.querySelectorAll('.sc-oval308').forEach(function (b) {
+      b.classList.toggle('on308', !!subCalFilter308[b.getAttribute('data-cat')]);
+    });
+    var list = p.querySelector('.sc-list308');
+    var shown = data.list.filter(function (e) { return subCalFilter308[e.cat]; });
+    if (!data.list.length) {
+      list.innerHTML = '<div class="sc-none308">' + esc308(T308('この月のイベントはまだありません', 'No events in this month yet')) + '</div>';
+      return;
+    }
+    if (!shown.length) {
+      list.innerHTML = '<div class="sc-none308">' + esc308(T308('選んだ種類のイベントはこの月にありません', 'No events of the selected types in this month')) + '</div>';
+      return;
+    }
+    list.innerHTML = '';
+    shown.forEach(function (e) {
+      var row = document.createElement('div');
+      row.className = 'sc-row308';
+      row.setAttribute('data-cat', e.cat);
+      var dl = '';
+      if (e.cat === 'kojima') dl = kjDeadline308(e);
+      else if (e.cat === 'official' && e.deadline) dl = T308('申込締切：', 'Entry deadline: ') + e.deadline;
+      row.innerHTML = chipHtml308(e.cat) + '<div class="sc-main308"><div class="sc-t308">' + esc308(e.title || '(無題)') + '</div>' +
+        '<div class="sc-s308">' + esc308(dateLine308(e)) + (e.venue ? '　📍 ' + esc308(e.venue) : '') + '</div>' +
+        (dl ? '<div class="sc-s308 sc-dl308">' + esc308(dl) + '</div>' : '') +
+        (e.memo ? '<div class="sc-s308">' + esc308(e.memo) + '</div>' : '') + '</div>';
+      if (e.hasPin) {
+        var pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'cal-pin256 sc-pin308' + (e.cat === 'kojima' ? ' sc-pin-kojima308' : '');
+        pin.textContent = '📍';
+        pin.setAttribute('aria-label', T308('地図で見る', 'Show on map'));
+        pin.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeSubCal308();
+          if (e.cat === 'official' && typeof window.mapGotoOfficial64 === 'function') window.mapGotoOfficial64(e.date, e.title);
+          else if (e.cat === 'ste' && typeof window.mapGotoStechalle300 === 'function') window.mapGotoStechalle300(e.date, e.title);
+          else if (e.cat === 'kojima' && typeof window.mapGotoKojima303 === 'function') window.mapGotoKojima303(e.date, e.title);
+        });
+        row.appendChild(pin);
+      }
+      row.addEventListener('click', function () {
+        closeSubCal308();
+        if (typeof calSelDay39 === 'function') calSelDay39(e.jump);
+      });
+      list.appendChild(row);
+    });
+  }
+  function openSubCal308() {
+    buildPanel308();
+    renderSubCal308();
+    panel308.classList.add('on308');
+    panelOpen308 = true;
+    syncSubCalBtn308();
+  }
+  function closeSubCal308() {
+    if (panel308) panel308.classList.remove('on308');
+    panelOpen308 = false;
+    syncSubCalBtn308();
+  }
+  window.subCalOpen308 = openSubCal308;
+  window.subCalClose308 = closeSubCal308;
+  window.__subcal308 = {
+    monthEvents: monthEvents308,
+    filter: function () { return subCalFilter308; },
+    open: function () { return panelOpen308; }
+  };
+
+  /* the button itself: a round header button in the
+     wakaba button's style, placed immediately to its
+     LEFT, following its live rect (tidyLedgerQ pattern);
+     shown only on the calendar screen, while the wakaba
+     button is shown and no modal is open */
+  var subCalBtn308 = document.createElement('button');
+  subCalBtn308.type = 'button';
+  subCalBtn308.id = 'subCalBtn308';
+  subCalBtn308.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="#ffffff" stroke-width="2"/><line x1="3" y1="10.5" x2="21" y2="10.5" stroke="#FF7A00" stroke-width="2"/><line x1="8" y1="2.5" x2="8" y2="7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="2.5" x2="16" y2="7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><rect x="6.5" y="13.5" width="4" height="3.4" fill="#FF7A00"/><rect x="13.5" y="13.5" width="4" height="3.4" fill="#ffffff"/></svg>';
+  subCalBtn308.setAttribute('aria-label', T308('サブカレンダー', 'Sub-calendar'));
+  document.body.appendChild(subCalBtn308);
+  subCalBtn308.addEventListener('click', function () {
+    if (panelOpen308) closeSubCal308(); else openSubCal308();
+  });
+  function modalOpen308() {
+    if (document.getElementById('shellOverlay29') || document.getElementById('shellOverlay27')) return true;
+    var backs = document.querySelectorAll('.modal-backdrop, .modal-backdrop-base');
+    for (var i = 0; i < backs.length; i++) {
+      var r = backs[i].getBoundingClientRect();
+      if (r.height > 0 && window.getComputedStyle(backs[i]).display !== 'none') return true;
+    }
+    return false;
+  }
+  function syncSubCalBtn308() {
+    var pill = document.getElementById('helpPill86');
+    var show = false, pr = null;
+    if (!panelOpen308 && !modalOpen308() && document.body.classList.contains('shell-at-calendar') && pill && pill.classList.contains('on86')) {
+      pr = pill.getBoundingClientRect();
+      if (pr.width > 0) show = true;
+    }
+    if (show && pr) {
+      subCalBtn308.style.top = pr.top + 'px';
+      subCalBtn308.style.right = (window.innerWidth - pr.left + 8) + 'px';
+      subCalBtn308.classList.add('on308');
+    } else {
+      subCalBtn308.classList.remove('on308');
+    }
+  }
+  window.__subcal308.sync = syncSubCalBtn308;
+  setInterval(syncSubCalBtn308, 300);
+  syncSubCalBtn308();
+
+  /* ---------------- changes list ---------------- */
+  try {
+    (window.SHELL_CHANGES29 || []).forEach(function (g) {
+      if (g.g === '全体') g.items.push('地図の航空写真への切り替えを廃止し、代わりに「🟢 コジマ店舗」のチップを追加しました（全国のコジマの店舗のピンが出ます）');
+      if (g.g === 'カレンダー') g.items.push('カレンダーの画面で、若葉マークの左隣りにサブカレンダーのボタンを追加しました（開いている月のイベントを一覧で見られ、ステチャレ／コジマレース／公式レース／新商品で絞れます）');
     });
   } catch (e) {}
 })();
