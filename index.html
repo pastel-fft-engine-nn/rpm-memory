@@ -3809,6 +3809,10 @@ function currentStability() {
   return Math.sqrt(varr) / mean * 100;
 }
 window.rpmStabilityNow = currentStability;
+/* p1exp78: language check for the AVG note below (the
+   p1exp77 all-hands check found the note stayed
+   Japanese in English display). */
+function avgEn78() { try { return (window.APP_LANG === "en") || (localStorage.getItem("rpmLang") === "en"); } catch (e) { return false; } }
 let paintAvgEls = null;
 function paintSpeedAvg() {
   if (!paintAvgEls) {
@@ -3827,12 +3831,12 @@ function paintSpeedAvg() {
   const rpmNote = paintAvgEls.rpmNote;
   const v = currentAvgSpeed();
   const r = currentAvgRpm();
-  const sec = avgSpeedMs >= 1000 ? (avgSpeedMs / 1000).toFixed(1) + "s" : "安定後・1秒以上";
+  const sec = avgSpeedMs >= 1000 ? (avgSpeedMs / 1000).toFixed(1) + "s" : (avgEn78() ? "1s+ after stable" : "安定後・1秒以上");
   if (el) el.textContent = v == null ? "--" : v.toFixed(2);
   if (note) note.textContent = sec;
   if (rpmEl) rpmEl.textContent = r == null ? "--" : Math.round(r).toLocaleString();
   const stabNow = currentStability();
-  if (rpmNote) rpmNote.textContent = sec + (stabNow == null ? "" : " ・ 変動 " + stabNow.toFixed(1) + "%");
+  if (rpmNote) rpmNote.textContent = sec + (stabNow == null ? "" : (avgEn78() ? " - VAR " : " ・ 変動 ") + stabNow.toFixed(1) + "%");
   const speedSet = paintAvgEls.speedSet;
   if (speedSet) speedSet.textContent = v == null ? "--" : v.toFixed(2);
   const ss = paintAvgEls.ss;
@@ -3877,7 +3881,12 @@ let rpmMaxLimit = 50000;
 let favFilterOn = false;
 
 const state = {
-history: JSON.parse(localStorage.getItem("rpmHistory") || "[]")
+/* p1exp78: a broken rpmHistory value threw here at boot
+   (found by the p1exp77 all-hands check). Only this read
+   changes: an unparseable or non-array value now starts
+   from an empty history instead of throwing, exactly as
+   the guarded readers elsewhere already behave. */
+history: (function () { try { var h78 = JSON.parse(localStorage.getItem("rpmHistory") || "[]"); return Array.isArray(h78) ? h78 : []; } catch (e) { return []; } })()
 };
 
 // お気に入りリスト（indexベース → IDベースに移行）
@@ -11782,9 +11791,12 @@ function swHarvestHistoryDom() {
 function swPersistHistory() {
   try { swHarvestHistoryDom(); } catch (eH) {}
   // 別のタブが先に保存していたら、その内容を空で潰さないよう取り込んでから書く
+  // p1exp78: 控えが無い初回（新規インストール直後）でも合流する。復元が
+  // 書き込んだ直後の再読み込みでは、画面が隠れた時の保存がメモリ側の
+  // 空の履歴で復元分を潰してしまうため、控えの有無では合流を止めない
   try {
     var raw = localStorage.getItem('signal_sw_history');
-    if (raw && swHistorySnapshot !== null && raw !== swHistorySnapshot) {
+    if (raw && raw !== swHistorySnapshot) {
       try {
         var stored = JSON.parse(raw);
         if (Array.isArray(stored)) {
@@ -33979,7 +33991,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp77';
+    div.textContent = '2.0-p1exp79';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -70583,8 +70595,12 @@ try {
 .mt27-next { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1px solid #ff7a00; background: #ff7a00; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
 .mt27-back { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(127,127,127,.5); background: transparent; color: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .mt27-count { font-size: 12.5px; font-weight: 700; margin-left: auto; }
-.mt27-checkgrid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 8px; margin-bottom: 12px; }
-.mt27-check { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border: 1px solid rgba(127,127,127,.4); border-radius: 10px; padding: 8px; font-size: 12.5px; font-weight: 400; line-height: 1.45; }
+/* p1exp79: no grid-auto-rows:1fr -- it forced every row to the
+   tallest row's height and stretched the one-line cards
+   vertically (the user's word: 間延び). Each row is now only
+   as tall as its own tallest card. */
+.mt27-checkgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.mt27-check { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border: 1px solid rgba(127,127,127,.4); border-radius: 10px; padding: 6px 8px; font-size: 12.5px; font-weight: 400; line-height: 1.45; }
 .mt27-check .mt27-check-main { width: 100%; }
 .mt27-check input { width: 18px; height: 18px; margin-top: 1px; flex: none; }
 .mt27-check-main { flex: 1; min-width: 0; }
@@ -71943,6 +71959,8 @@ window.__p1exp74 = true;
 window.__p1exp75 = true;
 window.__p1exp76 = true;
 window.__p1exp77 = true;
+window.__p1exp78 = true;
+window.__p1exp79 = true;
 </script>
 
 <style>
@@ -73502,6 +73520,24 @@ proposal):
   finishes parsing (the tail position every proto3xx
   block uses), before the app boots.
 
+p1exp78 (2026-12-20, the all-hands check of p1exp77):
+the two buttons' label text is painted by THIS block
+in the current language -- '小' / '大' in Japanese
+and 'S' / 'L' in English, because the buttons are
+created after the static language pass and the
+single characters are not EN_MAP keys, so English
+display showed the kanji as-is. 'Small' / 'Large'
+do not fit the fixed 34px width, hence the single
+letters. paintLabels306 (below) re-asserts the text
+on creation, on every apply(), on html[lang]
+changes and whenever a language layer rewrites a
+button, so a language switch in either direction
+lands correctly. The aria-labels are NOT painted:
+proto250's attribute fixer owns aria-label state
+app-wide, and painting them from here fought it in
+a loop that wedged the page on a language switch;
+they stay as they were (Japanese in both modes).
+
 Untouched: measurement, physics, the sound pattern-C
 payload, magnetometer.html, proto224/225/226 themselves
 (this block only appends two buttons into their segment
@@ -73572,6 +73608,7 @@ and styles the pair from a later stylesheet). */
     var u = document.getElementById('numSizeUp306');
     if (d) { d.classList.toggle('ns-off306', i <= 0); d.setAttribute('aria-disabled', i <= 0 ? 'true' : 'false'); }
     if (u) { u.classList.toggle('ns-off306', i >= STEPS.length - 1); u.setAttribute('aria-disabled', i >= STEPS.length - 1 ? 'true' : 'false'); }
+    paintLabels306();
   }
   function setStep(s) {
     if (STEPS.indexOf(s) < 0) return;
@@ -73604,6 +73641,37 @@ and styles the pair from a later stylesheet). */
     dBtn.addEventListener('click', function () { move(-1); });
     uBtn.addEventListener('click', function () { move(1); });
   }
+  /* p1exp78: paint the size buttons' label text in
+     the current language (see the header note). Runs
+     on creation, on every apply(), on html[lang]
+     changes (applyLang sets it on a switch) and
+     whenever a language layer rewrites a button, so
+     both switch directions land right. Writes only
+     on a mismatch, so the observers cannot loop.
+     Text only: the aria-labels are proto250's
+     attribute fixer's territory and are left alone. */
+  function en306() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function paintLabels306() {
+    var en = en306();
+    var d = document.getElementById('numSizeDown306');
+    var u = document.getElementById('numSizeUp306');
+    if (d) {
+      var dt = en ? 'S' : '小';
+      if (d.textContent !== dt) d.textContent = dt;
+    }
+    if (u) {
+      var ut = en ? 'L' : '大';
+      if (u.textContent !== ut) u.textContent = ut;
+    }
+  }
+  try {
+    new MutationObserver(function () { paintLabels306(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    ['numSizeDown306', 'numSizeUp306'].forEach(function (bid) {
+      var b = document.getElementById(bid);
+      if (b) new MutationObserver(function () { paintLabels306(); }).observe(b, { childList: true, characterData: true, subtree: true });
+    });
+  } catch (e) {}
+  paintLabels306();
   apply();
   window.__rpmNumSize306 = {
     get: function () { return step; },
