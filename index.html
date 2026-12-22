@@ -2222,7 +2222,8 @@ body.shell-at-analysis > *:not(#shellAnalysisWrap):not(#shellHomeBtn):not(#shell
 .cs-card { background: #1c1c1e; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
 .cs-head { width: 100%; display: flex; align-items: center; gap: 8px; background: none; border: none; color: #fff; padding: 12px; font-size: 15px; cursor: pointer; text-align: left; box-sizing: border-box; }
 .cs-head .cs-name { font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cs-head .cs-len { color: #FF973D; font-weight: 700; white-space: nowrap; }
+.cs-head .cs-len { color: #FF973D; font-weight: 700; white-space: normal; text-align: right; }
+.cs-head .cs-len .cs-finish109 { white-space: nowrap; }
 .cs-kind { font-size: 10.5px; border: 1px solid #636366; color: #aeaeb2; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .cs-body { display: none; padding: 0 12px 12px; }
 .cs-card.open .cs-body { display: block; }
@@ -2305,6 +2306,18 @@ body.shell-at-analysis > *:not(#shellAnalysisWrap):not(#shellHomeBtn):not(#shell
 .cs-simrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; font-size: 12px; color: #d6d6da; }
 .cs-simrow label { display: inline-flex; gap: 4px; align-items: center; }
 .cs-sim-unit { max-width: 100%; padding: 6px; border-radius: 8px; }
+.cs-simrow.cs-sim-machine-row { min-width: 0; }
+.cs-simrow.cs-sim-machine-row > label { flex: 0 0 auto; }
+.cs-sim-machine { flex: 1 1 0; width: auto; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 6px; border-radius: 8px; }
+.cs-simfold { border-top: 1px solid rgba(255,255,255,0.13); margin-top: 9px; padding-top: 2px; }
+.cs-simfold-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: transparent; border: 0; color: #f2f2f5; padding: 8px 2px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; }
+.cs-simfold-chev { color: #aeaeb2; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.cs-simfold-body { padding: 2px 0 6px; }
+.cs-simfold[data-open="false"] > .cs-simfold-body { display: none; }
+.cs-sim-coefrow { align-items: flex-start; }
+.cs-sim-coefgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex: 1 0 100%; width: 100%; min-width: 0; }
+.cs-sim-coefgrid .cs-sim-coefbtn { min-width: 0; width: 100%; height: 100%; min-height: 39px; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.cs-simrow.cs-sim-machine-row > .cs-sim-machnote { flex: 1 0 100%; min-width: 0; }
 .cs-sim-rpm { width: 90px; padding: 6px; border-radius: 8px; }
 .cs-sim-tire { width: 60px; padding: 6px; border-radius: 8px; }
 .cs-sim-gear { padding: 6px; border-radius: 8px; }
@@ -2417,9 +2430,21 @@ body:not(.dark-mode) .cal-none39 { color: #6a6e75; }
 </style>
 <style id="tidy1Css">
 /* ===== tidy1 prototype additions ===== */
-#tidyReturnBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 118px);z-index:1200;display:flex;gap:6px;align-items:center;background:rgba(20,20,22,.94);border:1.5px solid #ff7a00;border-radius:999px;padding:5px 6px 5px 12px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:92vw}
+#tidyReturnBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:1200;display:flex;gap:6px;align-items:center;background:rgba(20,20,22,.94);border:1.5px solid #ff7a00;border-radius:999px;padding:5px 6px 5px 12px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:92vw}
 #tidyReturnBtn{background:none;border:none;color:#ffab4d;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;padding:4px 2px}
 #tidyReturnX{background:#26272c;border:1px solid #3a3b41;color:#c9c9cf;border-radius:999px;width:26px;height:26px;font-size:14px;cursor:pointer;flex:none}
+/* p1exp102 (item 3): in tab mode the bottom band belongs
+   to the nav bar, so the pill takes the top band instead
+   (top: safe-area + 132px -- waveform-only on the main
+   screen in both Standard and Easy, measured on
+   p1exp101). The !important pair is needed because
+   tidy10 lifts the bar in tab mode with an INLINE bottom
+   (syncRetBar, computed from the nav bar's rect): a
+   plain stylesheet bottom loses to the inline style and
+   the bar would stretch between the two. In
+   drawer/classic mode the base rule above docks it at
+   the very bottom, clear of the named buttons. */
+body.navtab256-on #tidyReturnBar{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 132px)!important}
 .tidy-dr-group{font-size:11px;font-weight:800;color:#ff7a00;padding:10px 14px 2px;letter-spacing:.06em}
 </style>
 
@@ -3910,6 +3935,7 @@ The microphone is used to measure motor RPM from sound frequency. Audio is proce
 <label id="saveAppendAbRow" style="display:none;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700;"><input type="checkbox" id="saveAppendAbChk"><span id="saveAppendAbLabel">元の記録にA/B比較の結果を追加する（新規登録しない）</span></label>
 <label id="saveAppendLatestRow" style="display:none;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700;"><input type="checkbox" id="saveAppendLatestChk"><span id="saveAppendLatestLabel">同じモーターの最新記録に追加する（新規登録しない）</span></label>
 <p id="saveFailMsg144" style="display:none;margin:10px 0 0;font-size:13px;font-weight:700;color:#ff6961;"></p>
+          <p id="saveNums102" style="display:none;margin:10px 0 0;font-size:13.5px;font-weight:700;"></p>
 <div style="display:flex;gap:8px;margin-top:10px;">
 <button class="secondary-btn gray u-flex1" id="saveCancelBtn">キャンセル</button>
 <button class="primary-btn blue u-flex1" id="saveConfirmBtn">保存する</button>
@@ -4361,7 +4387,11 @@ function micDiagTick132() {
       }
     }
   }
-  if (UI.statusLine) {
+  // p1exp111: while the plan C from-start guidance owns
+  // the status line, the diagnostic's silence text does
+  // not repaint it. The guidance carries the same
+  // stop-and-start advice, plus reopening the page.
+  if (UI.statusLine && !micDiag132._guideSuppress111) {
     var wantStatus = micDiag132._seenSound
       ? "マイクが無音です — マイクアクセス／許可／マイク穴を確認してください"
       : "マイクが無音です — 音が入っていません。一度止めて、もう一度開始してください";
@@ -6423,7 +6453,7 @@ if (themeMeta) themeMeta.setAttribute("content", active ? "#0d0d0f" : "#f4f2ee")
 
 
 (function initBackup() {
-  const KEYS = ["rpmHistory","rpmFavorites","rpmTarget","rpmLockSnaps","rpmCmpVoltFine","rpmCmpSplit","rpmStableGate","rpmMachine","rpmSetupFavs","rpmMachineApplied","darkMode","rpmOnboardV4","rpmIntroV1","rpmUnlock","rpmUCnt","rpmUiTheme","rpmUiThemeV2","rpmLang","rpmHistFold","rpmHistOpen","rpmStripIntroOff","rpmCsvCols","rpmHistPresets","rpmAgcNoteV1","rpmMotorUnits","rpmLedgerStock","shellLedgerUnits","shellPhotos","shellMachineRecords150","shellTireSets214","shellRunOutcomes","shellLedgerSort","shellCourses","shellMySections","shell_start_mode","shellCalEvents","shellOfficialEvents","shellOfficialImportedAt","shellTournaments","signal_sw_history","signal_sw_locations","signal_sw_photo_stock","signal_sw_reaction_best","signal_sw_reaction_last","signal_sw_event_default","signal_sw_kind_default","signal_sw_kind_filter","signal_sw_round_default","signal_sw_seen_changelog","signal_sw_shrink_v","rpmNumSize"];
+  const KEYS = ["rpmHistory","rpmFavorites","rpmTarget","rpmLockSnaps","rpmCmpVoltFine","rpmCmpSplit","rpmStableGate","rpmMachine","rpmSetupFavs","rpmMachineApplied","darkMode","rpmOnboardV4","rpmIntroV1","rpmUnlock","rpmUCnt","rpmUiTheme","rpmUiThemeV2","rpmLang","rpmHistFold","rpmHistOpen","rpmStripIntroOff","rpmCsvCols","rpmHistPresets","rpmAgcNoteV1","rpmMotorUnits","rpmLedgerStock","shellLedgerUnits","shellPhotos","shellMachineRecords150","shellTireSets214","shellRunOutcomes","shellLedgerSort","shellCourses","shellMySections","shell_start_mode","shellCalEvents","shellOfficialEvents","shellOfficialImportedAt","shellTournaments","signal_sw_history","signal_sw_locations","signal_sw_photo_stock","signal_sw_reaction_best","signal_sw_reaction_last","signal_sw_event_default","signal_sw_kind_default","signal_sw_kind_filter","signal_sw_round_default","signal_sw_seen_changelog","signal_sw_shrink_v","rpmNumSize","shellMTable27"];
   const exportBtn = document.getElementById("backupExportBtn");
   const importBtn = document.getElementById("backupImportBtn");
   const file = document.getElementById("backupImportFile");
@@ -6519,6 +6549,33 @@ if (typeof updateRawVisibility === "function") updateRawVisibility();
 
 /* ========== 保存（負荷情報付き） ========== */
 document.getElementById("saveConfirmBtn").addEventListener("click", () => {
+/* p1exp102 (item 6): with nothing measured, saving is
+   refused here, before any record route runs: the modal
+   stays open with the not-measured note and no rpm 0
+   record is created (the user's decision, 2026-12-22;
+   the old ask-first confirm further down is removed
+   with this build). The picker flow hides the modal
+   before it clicks this button, so a hidden backdrop is
+   shown again -- the note must be seen. */
+if (typeof window.rpmNothingMeasured144 === "function" && window.rpmNothingMeasured144()) {
+  var bd102 = document.getElementById("saveModalBackdrop");
+  if (bd102 && (!bd102.style.display || bd102.style.display === "none")) bd102.style.display = "flex";
+  var nf102 = document.getElementById("saveFailMsg144");
+  if (nf102) {
+    /* the note is painted language-aware (proto213
+       pattern): the generic EN walker swaps dictionary
+       words inside long sentences, so a registered
+       full-sentence pair still comes out half
+       translated -- the existing storage-failure
+       message has the same fate. Painting the wording
+       directly keeps both languages exact. */
+    var en102 = false;
+    try { en102 = localStorage.getItem("rpmLang") === "en"; } catch (e) {}
+    nf102.textContent = en102 ? "Nothing has been measured yet. Measure first, then save." : "まだ測れていません。計測してから保存してください。";
+    nf102.style.display = "block";
+  }
+  return;
+}
 const name = UI.saveNameInput.value.trim() || "No Name";
 const motor = UI.motorTypeSelect.value || "未選択";
 const loadPercent = parseFloat(UI.loadFactorRange.value);
@@ -6642,7 +6699,7 @@ if ((tireLossSnap || abSnap) && appendLatestChk && appendLatestChk.checked && ap
     return;
   }
 }
-if (rpmNothingMeasured144() && !window.confirm(tr("まだ測れていません。それでも保存しますか？"))) return;
+/* p1exp102 (item 6): the nothing-measured case is refused at the top of this handler now; the ask-first confirm that used to sit here is gone. */
 try { entry.sndGate = (typeof window.__sndSessionGate === "function" && window.__sndSessionGate()) || "main"; } catch (e) { entry.sndGate = "main"; }
 state.history.unshift(entry);
 if (!rpmSaveChecked144()) { state.history.shift(); rpmSaveFailShow144(); return; }
@@ -9129,7 +9186,8 @@ Object.assign(window.EN_MAP, {
   '音の流れを作り直しました': 'The sound stream was rebuilt.',
   'マイクの音が届かなくなりました。計測を止めて、ページを開き直してから、もう一度計測してください': 'The microphone sound is no longer reaching the app. Stop the measurement, reopen the page, and measure again.',
   '画面を一度触ってから、もう一度試してください。': 'Tap the screen once, then try again.',
-  'マイク入力なし': 'NO MIC INPUT'
+  'マイク入力なし': 'NO MIC INPUT',
+  '最初から音が届いていません。計測を止めて、もう一度計測してください。直らない時は、ページを開き直してから試してください。': 'No sound has reached the microphone since the start. Stop the measurement and try measuring again. If it still does not work, reopen the page and try again.'
 });
 function trText(src) {
   var map = window.EN_MAP; if (!map || !src) return src;
@@ -16158,7 +16216,7 @@ function csCardHtml(c) {
   h += '<span class="cs-fav289' + (c.fav ? ' on' : '') + '" onclick="csFav289(event,\'' + rnEsc(c.id) + '\')">' + (c.fav ? '★' : '☆') + '</span>';
   h += '<span class="cs-name">' + rnEsc(c.name) + '</span>';
   h += '<span class="cs-kind">' + rnEsc(c.kind || '') + '</span>';
-  h += '<span class="cs-len">' + (c.lengthM ? '約' + c.lengthM.toFixed(2) + 'm' : '全長未設定') + '</span></button>';
+  h += '<span class="cs-len">' + (c.lengthM ? '約' + c.lengthM.toFixed(2) + 'm' : '全長未設定') + '<span class="cs-finish109" id="csSimFinish-' + rnEsc(c.id) + '">' + ((typeof physP1FinishHead109 === 'function') ? physP1FinishHead109(c.id) : '') + '</span></span></button>';
   h += '<div class="cs-body">';
   if (c.pieces && c.pieces.length) h += '<div class="cs-viewrow">' + csViewBtnsHtml('c', c.id) + '</div><div class="cs-svgbox">' + csViewHtml(c.pieces, c.heights, null, csCardViews[c.id] || 'top', c.lanes) + '</div>';
   var kv = [];
@@ -16177,10 +16235,9 @@ function csCardHtml(c) {
   if (c.photos && c.photos.length) {
     h += '<div class="cs-photos">' + c.photos.map(function(p) { return '<img src="' + rnEsc(rnPhotoSrc(p)) + '" alt="" onclick="swViewPhoto(\'' + rnEsc(p) + '\')">'; }).join('') + '</div>';
   }
-  h += '<div class="cs-statsbox">このコースの走行：' + st.count + ' 件';
-  if (st.best != null) h += '／ベスト ' + ((typeof rnFmtMs === 'function') ? rnFmtMs(st.best) : (st.best / 1000).toFixed(3)) + ' 秒';
-  if (st.judged) h += '／完走率 ' + (st.fin / st.judged * 100).toFixed(1) + '%（' + st.fin + '/' + st.judged + '）';
-  h += '</div>';
+  /* p1exp109: the このコースの走行 stats item is removed
+     (the user's decision 2026-12-22); the pseudo-run finish
+     verdict rides in the card head next to the length. */
   /* proto208: the run button moved inside the pseudo-run frame (see csSimHtml) */
   h += csSimHtml(c);
   h += '<div class="cs-btnrow"><button type="button" class="cs-btn" onclick="csEditCourse(\'' + rnEsc(c.id) + '\')">編集</button>';
@@ -30832,6 +30889,10 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
         if (k && (k.indexOf('rpm') === 0 || k.indexOf('shell') === 0 || k.indexOf('signal_') === 0 || k === 'darkMode')) list.push(k);
       }
     }
+    /* p1exp102 (item 8): the accumulated-records store
+       is an auto-backup target too, whichever list
+       source ran (the user's decision, 2026-12-22). */
+    if (list && list.indexOf('shellMTable27') < 0) list = list.concat(['shellMTable27']);
     list.forEach(function (k) {
       try { var v = localStorage.getItem(k); if (v != null) data[k] = v; } catch (e) {}
     });
@@ -31615,10 +31676,24 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
     var v = nrWin.lastAvg;
     if (v == null) v = nrAvg112();
     if (v == null || !isFinite(v) || v <= 0) {
-      if (nrPanel) {
-        var st = nrPanel.querySelector('.nr112-status');
-        if (st) st.textContent = '平均がまだ出ていません。もう少し回してから「止める」を押してください。';
-      }
+      /* p1exp102 (item 5): 「止める」 stops even before an
+         average exists (the user's decision, 2026-12-22 --
+         the word and the behaviour must agree). This
+         window has measured nothing yet, so there is no
+         value to record: stopping discards the attempt,
+         and the confirmation is the existing narashi
+         discard flow (nrDiscard112: the proto213 dialog
+         names what will be discarded; cancelling keeps
+         measuring). Saved narashi records are never
+         touched by the discard. */
+      /* p1exp103 (item 5): this confirmation appears
+         because there is no average yet -- the dialog
+         itself says so in one line (the user's wording,
+         2026-12-22), so it does not startle. The flag is
+         consumed by nr213DiscardAsk; no other discard
+         route sets it. */
+      window.__nrStopNoAvg103 = true;
+      nrDiscard112();
       return;
     }
     var kind = nrWin.kind;
@@ -32008,6 +32083,7 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
     '#shellDrawer113Wrap.shown #shellDrawer113Backdrop{opacity:1}' +
     '#shellDrawer113Panel{position:absolute;top:0;bottom:0;left:0;width:62%;max-width:330px;background:rgba(16,17,22,.9);border-right:1px solid #2b2c33;box-shadow:6px 0 24px rgba(0,0,0,.45);transform:translateX(-104%);transition:transform .24s ease;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top, 0px) + 14px) 10px calc(env(safe-area-inset-bottom, 0px) + 12px);box-sizing:border-box}' +
     '#shellDrawer113Wrap.shown #shellDrawer113Panel{transform:translateX(0)}' +
+    '#shellDrawer113X{position:absolute;top:calc(env(safe-area-inset-top, 0px) + 8px);right:8px;width:34px;height:34px;border-radius:50%;border:1px solid #3a3b41;background:rgba(38,39,44,.92);color:#e8e8ec;font-size:16px;line-height:1;cursor:pointer;z-index:2;padding:0}' +
     '.dr113-head{font-size:12px;font-weight:800;letter-spacing:.14em;color:#9a9aa2;padding:2px 10px 10px}' +
     '#shellDrawer113List{overflow-y:auto;-webkit-overflow-scrolling:touch}' +
     '.dr113-row{display:flex;align-items:center;gap:11px;width:100%;padding:11px 10px;margin:0 0 2px;border:0;border-radius:10px;background:transparent;color:#e8e8ec;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;box-sizing:border-box}' +
@@ -32022,6 +32098,7 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   wrap.innerHTML =
     '<div id="shellDrawer113Backdrop"></div>' +
     '<div id="shellDrawer113Panel" role="dialog" aria-label="modules">' +
+    '<button type="button" id="shellDrawer113X" aria-label="close">×</button>' +
       '<div class="dr113-head" id="shellDrawer113Head" style="display:none"></div>' +
       '<div id="shellDrawer113List"></div>' +
     '</div>';
@@ -32098,6 +32175,7 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   window.shellCloseDrawer113 = drClose;
   window.__shellDrawer113IsOpen = function () { return drOpenState; };
   backdrop.addEventListener('click', drClose);
+  document.getElementById('shellDrawer113X').addEventListener('click', drClose);
 
   /* ---------- entry point: the module button opens the drawer ---------- */
   var modBtn = document.getElementById('shellModBtn');
@@ -34333,7 +34411,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp101';
+    div.textContent = '2.0-p1exp112';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -36078,6 +36156,12 @@ if (typeof window.renderSwHistory === 'function') {
       'background:#ff7a00;color:#fff;border:0;border-radius:10px;padding:11px 18px;' +
       'font-weight:700;font-size:15px;cursor:pointer;}';
     st.textContent +=
+      '#' + PANEL_ID + ' .notice-topbar151{display:flex;justify-content:flex-end;margin-bottom:8px;}' +
+      '#' + PANEL_ID + ' .notice-x151{width:34px;height:34px;border-radius:50%;' +
+      'border:1px solid rgba(0,0,0,.18);background:rgba(0,0,0,.05);color:inherit;' +
+      'font-size:17px;line-height:1;cursor:pointer;padding:0;}' +
+      'body.dark-mode #' + PANEL_ID + ' .notice-x151{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08);}';
+    st.textContent +=
       '#' + PANEL_ID + ' .notice-nosrv151{position:sticky;top:18px;z-index:2;' +
       'background:#f5f5f7;font-size:12px;line-height:1.6;' +
       'padding:9px 11px;border-radius:10px;margin:0 0 12px;}' +
@@ -36123,6 +36207,23 @@ if (typeof window.renderSwHistory === 'function') {
     d.id = PANEL_ID;
     var card = document.createElement('div');
     card.className = 'notice-card151';
+    /* p1exp102 (item 2): a close button at the TOP of the
+       card as well -- the check found the only close
+       button sat at the very bottom of a ~3-screen list.
+       It does exactly what the bottom button does
+       (markRead151 + closePanel151; proto255: the unread
+       light clears on a close-button press). The bottom
+       button stays. */
+    var topbar151 = document.createElement('div');
+    topbar151.className = 'notice-topbar151';
+    var x151 = document.createElement('button');
+    x151.type = 'button';
+    x151.className = 'notice-x151';
+    x151.textContent = '×';
+    x151.setAttribute('aria-label', 'close');
+    x151.addEventListener('click', function () { markRead151(); closePanel151(); });
+    topbar151.appendChild(x151);
+    card.appendChild(topbar151);
     /* p1exp85: the no-server note, the card's first
        child. Its sticky CSS keeps it at the top of
        the card while the bell's contents scroll, so
@@ -44101,8 +44202,25 @@ selector fill below). -->
         var ph = phases[i];
         if (t <= ph.t1 || i === phases.length - 1) {
           if (ph.kind === 'g') {
-            var d = ph.d0 + (t - ph.t0) * ph.vEff;
-            if (d > ph.d1) d = ph.d1; if (d < ph.d0) d = ph.d0;
+            /* p1exp105: the dot rides a ground phase by
+               the phase's own fraction, not at the
+               constant desk speed vEff. The phase
+               duration comes from the profile's
+               integrated time (re-acceleration after a
+               landing, climbs and corners included), so
+               at vEff the dot reached the phase end
+               early and sat clamped there until the
+               phase clock ran out -- the visible stop
+               at slope crests and at the lap seam (the
+               start position). The fraction form is the
+               flight phases' own form; every phase's
+               duration, every flight's timing and the
+               total playback time stay exactly as they
+               were. Only the dot's advance inside a
+               ground phase changes. */
+            var gf105 = ph.t1 > ph.t0 ? (t - ph.t0) / (ph.t1 - ph.t0) : 1;
+            if (gf105 > 1) gf105 = 1; if (gf105 < 0) gf105 = 0;
+            var d = ph.d0 + (ph.d1 - ph.d0) * gf105;
             var r = lanePointAt209(lanePaths[ph.lap], d);
             return { lap: ph.lap, pt: r.pt, s: r.s, flying: false, hAbove: 0, phase: ph };
           }
@@ -44732,7 +44850,7 @@ try {
   'use strict';
   function en213() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
   var dlg213 = null;
-  function hide213() { if (dlg213) dlg213.style.display = 'none'; }
+  function hide213() { window.__nrStopNoAvg103 = false; if (dlg213) dlg213.style.display = 'none'; }
   function build213() {
     if (dlg213) return dlg213;
     dlg213 = document.createElement('div');
@@ -44757,10 +44875,23 @@ try {
   window.nr213DiscardAsk = function (pts, before, after) {
     var d = build213();
     var en = en213();
+    /* p1exp103 (item 5): when this dialog appears
+       because 「止める」 was pressed before an average
+       existed, one reason line leads the body (the
+       user's wording, 2026-12-22; the English form is
+       painted directly, like the rest of this dialog).
+       The flag is read and cleared here, so the line
+       can never leak into another discard. */
+    var noAvg103 = !!window.__nrStopNoAvg103;
+    window.__nrStopNoAvg103 = false;
+    var reason103 = noAvg103
+      ? (en ? 'There is no average yet, so if you stop, this break-in will not be recorded.'
+            : '平均がまだ出ていないため、止めると今回の慣らしは記録に残りません')
+      : '';
     d.querySelector('.nr213-title').textContent = en ? 'Discard this break-in?' : '今回の慣らしを破棄しますか？';
-    d.querySelector('.nr213-body').textContent = en
+    d.querySelector('.nr213-body').textContent = (reason103 ? reason103 + '\n' : '') + (en
       ? 'What will be discarded:\n- Middle points: ' + pts + '\n- Before: ' + before + ' / After: ' + after + '\nDiscarded content cannot be restored.'
-      : '破棄する内容：\n・間の記録：' + pts + '点\n・慣らし前：' + before + '／慣らし後：' + after + '\n破棄した内容は元に戻せません。';
+      : '破棄する内容：\n・間の記録：' + pts + '点\n・慣らし前：' + before + '／慣らし後：' + after + '\n破棄した内容は元に戻せません。');
     d.querySelector('#nr213DlgCancel').textContent = en ? 'Cancel' : 'キャンセル';
     d.querySelector('#nr213DlgOk').textContent = en ? 'Discard' : '破棄する';
     d.style.display = 'flex';
@@ -48361,6 +48492,10 @@ if (document.body && document.body.classList.contains('shell-at-analysis')) an23
    buttons join in while either ledger is on screen */
 #shellLedgerWrap, #shellLedgerWrap *, #shellTireWrap214, #shellTireWrap214 * { font-weight: 400 !important; }
 body.shell-at-ledger #shellHomeBtn, body.shell-at-ledger #shellModBtn, body.shell-at-tire #shellHomeBtn, body.shell-at-tire #shellModBtn { font-weight: 400 !important; }
+/* p1exp103 (item 2): on the two ledger pages only, the
+   round ? buttons get a thinner circle line (the user's
+   decision, 2026-12-22). Other pages are not touched. */
+#shellLedgerWrap .lgx-q301, #shellTireWrap214 .lgx-q301, #shellLedgerWrap .lgh19-help, #shellTireWrap214 .tlh19-help, #shellLedgerWrap .qmark, #shellTireWrap214 .qmark { border-width: 1px !important; }
 </style>
 <script>
 /* proto234: changelog entries (appended only; existing entries untouched) */
@@ -53080,6 +53215,7 @@ body.navbar256-off #navBar256{transform:translateY(150%);opacity:0;visibility:hi
 #navSheetPanel256{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#ffffff;color:#111111;border-top:1.5px solid #111111;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.22);padding:8px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);transform:translateY(106%);transition:transform 0.3s ease;box-sizing:border-box}
 #navSheet256.open256 #navSheetPanel256{transform:translateY(0)}
 .navsh-grip256{width:40px;height:4px;background:#111111;border-radius:99px;margin:0 auto 6px}
+.navsh-x256{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid #111111;background:#ffffff;color:#111111;font:inherit;font-size:16px;font-weight:900;line-height:1;cursor:pointer;z-index:2;padding:0}
 .navsh-h256{font-size:16px;font-weight:900;margin-bottom:2px}
 .navsh-sub256{font-size:12px;color:#444444;margin-bottom:8px}
 .navsh-grid256{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
@@ -53327,6 +53463,13 @@ var en = en256();
 var cur = current256();
 panel256.innerHTML = '';
 var grip = document.createElement('div'); grip.className = 'navsh-grip256'; panel256.appendChild(grip);
+/* p1exp102 (item 7): a close x on the sheet too, beside
+   the grip, on both the normal and the edit layout (this
+   line runs before the branch). It calls the existing
+   closeSheet256. */
+var xBtn256 = document.createElement('button'); xBtn256.type = 'button'; xBtn256.className = 'navsh-x256'; xBtn256.id = 'navSheetX256'; xBtn256.textContent = '×'; xBtn256.setAttribute('aria-label', 'close');
+xBtn256.addEventListener('click', function () { closeSheet256(); });
+panel256.appendChild(xBtn256);
 if (!edit) {
 var h = document.createElement('div'); h.className = 'navsh-h256'; h.textContent = en? 'Other modules': 'その他のモジュール'; panel256.appendChild(h);
 /* proto256 FINAL (user decision 2026-12-05 22:44): the
@@ -64221,6 +64364,36 @@ function __physP1FinLabel(id, plan) {
   return prof ? '🏁 完走 ' + prof.totalTime.toFixed(2) + ' 秒（物理P1）'
               : '🏁 完走 ' + plan.totalDur.toFixed(2) + ' 秒（理論値）';
 }
+/* p1exp109: the finish verdict next to the course length in the
+   card head. The span lives inside .cs-len, so its font and
+   colour are the length's own; the text is the P1 profile's
+   verdict at the current settings.
+   p1exp110: the same place now also names a course out (the
+   user's added decision 2026-12-22) -- a profile that exists
+   but did not finish reads コースアウト (English: Course out,
+   the app's established wording), in the same inherited font
+   and colour. Only the no-profile states (no RPM etc.) stay
+   blank. The detailed course-out text itself never leaves
+   the folded physics prediction. */
+function physP1FinishHead109(id) {
+  try {
+    var prof = (typeof csPhysP1Profile === 'function') ? csPhysP1Profile(id) : null;
+    if (!prof) return '';
+    var en109 = false;
+    try { en109 = localStorage.getItem('rpmLang') === 'en'; } catch (e) {}
+    if (prof.finished) return en109 ? ' / Finished: ' + prof.totalTime.toFixed(2) + ' sec'
+                 : '／完走：' + prof.totalTime.toFixed(2) + '秒';
+    return en109 ? ' / Course out' : '／コースアウト';
+  } catch (e) { return ''; }
+}
+function physP1FinishHeadRefresh109(id) {
+  try {
+    var el = document.getElementById('csSimFinish-' + id);
+    if (el) el.textContent = physP1FinishHead109(id);
+  } catch (e) {}
+}
+window.__physP1FinishHead109 = physP1FinishHead109;
+window.__physP1FinishHeadRefresh109 = physP1FinishHeadRefresh109;
 function __physP1JumpLabel(id, ph) {
   var prof = csPhysP1Profile(id);
   /* unified verdict: when the profile carries an out (of any type),
@@ -64281,6 +64454,61 @@ function __physP1GroundTime(s0, v0, distCm, vEff) {
 }
 
 /* ---------- panel: heading, voltage row, result text ---------- */
+/* panel folds (p1exp107, the user's decision 2026-12-22):
+   three fold units on the CARD panel only -- the trial
+   settings (voltage .. coefficient set .. caution note)
+   as one unit, the physics prediction on its own (the
+   course-out text rides inside it, as it already shares
+   the csSimOut element), and the brake comparison on its
+   own; the coefficient buttons become an equal 3 x 2 grid
+   (plan A). The open state is memory-only, per course: it
+   starts at the initial state (all three units
+   folded, the trial settings included -- changed
+   2026-12-22 in p1exp108) every time the course card
+   is opened, survives re-renders while the
+   card stays open, and is never written to storage. The
+   boundary is the card's open flag (csOpen): a csSimHtml
+   call that finds the card closed re-arms the initial
+   state for the next opening. */
+var physP1FoldMem = {};
+function physP1FoldState(cid) {
+  var isOpen = false;
+  try { isOpen = (typeof csOpen !== 'undefined') && !!csOpen[cid]; } catch (e) {}
+  var st = physP1FoldMem[cid];
+  if (isOpen) {
+    if (!st || !st.open) st = physP1FoldMem[cid] = { s: 0, p: 0, b: 0, open: 1 };
+  } else if (st) {
+    st.open = 0;
+  } else {
+    st = { s: 0, p: 0, b: 0, open: 0 };
+  }
+  return st;
+}
+function foldOpenHtml107(key, label, open) {
+  return '<section class="cs-simfold cs-simfold-' + key + '" data-simfold="' + key + '" data-open="' + (open ? 'true' : 'false') + '">' +
+    '<button type="button" class="cs-simfold-head" onclick="__physP1FoldToggle(this,\'' + key + '\')" aria-expanded="' + (open ? 'true' : 'false') + '"><span>' + label + '</span><span class="cs-simfold-chev">' + (open ? '▴ たたむ' : '▾ 開く') + '</span></button>' +
+    '<div class="cs-simfold-body">';
+}
+function __physP1FoldToggle(btn, key) {
+  var sec = (btn && btn.closest) ? btn.closest('[data-simfold]') : null;
+  if (!sec) return;
+  var open = sec.getAttribute('data-open') !== 'true';
+  sec.setAttribute('data-open', open ? 'true' : 'false');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var chev = sec.querySelector('.cs-simfold-chev');
+  if (chev) chev.textContent = open ? '▴ たたむ' : '▾ 開く';
+  try {
+    var box = btn.closest ? btn.closest('[data-sim]') : null;
+    var cid = box ? box.getAttribute('data-sim') : '';
+    if (cid) {
+      var st = physP1FoldState(cid);
+      if (key === 'settings') st.s = open ? 1 : 0;
+      else if (key === 'prediction') st.p = open ? 1 : 0;
+      else if (key === 'brake') st.b = open ? 1 : 0;
+    }
+  } catch (e) {}
+}
+window.__physP1FoldToggle = __physP1FoldToggle;
 /* trial thrust overrides, kept in memory per course (never saved,
    never written to the ledger). The select alone cannot hold the
    override: a panel re-render rebuilds it at the ledger value and
@@ -64364,15 +64592,26 @@ if (typeof csSimHtml === 'function') {
         return '<button type="button" class="cs-sim-coefbtn" data-coefset="' + name + '" onclick="__physP1SetCoef(\'' + cid + '\',\'' + name + '\')"' +
           ' style="padding:4px 10px;border-radius:6px;border:2px solid ' + (on ? '#e67e22' : '#bbb') + ';background:' + (on ? '#fdebd0' : '#fff') + ';font-weight:' + (on ? 'bold' : 'normal') + ';cursor:pointer">' + COEF_SETS[name].label + '</button>';
       };
-      var crow = '<div class="cs-simrow"><label>係数セット</label>' + coefBtn('current') + ' ' + coefBtn('favor') + ' ' + coefBtn('favc') + ' ' + coefBtn('worse') + ' ' + coefBtn('corner') + ' ' + coefBtn('roll') +
+      var crow = '<div class="cs-simrow cs-sim-coefrow"><label>係数セット</label><div class="cs-sim-coefgrid">' + coefBtn('current') + coefBtn('favor') + coefBtn('favc') + coefBtn('worse') + coefBtn('corner') + coefBtn('roll') + '</div>' +
         '<span class="cs-sim-note cs-sim-coefvals">' + coefValsText() + '</span></div>';
       var nrow = '<div class="cs-simrow"><span class="cs-sim-note cs-sim-coefnote">⚠ 注意：模擬走行の係数は、あくまでアプリ製作者の実走と物理計算に基づいて収集したデータが元になります</span></div>'; /* p1exp12 (TODO 273 + the user's 2026-12-13 17:58 amendment): the mainline caution wording as the base, the brake premise kept, and the coefficients stated as all provisional */
-      h = h.replace('<div class="cs-sim-out"', row + trow + brow + rrow + crow + nrow + '<div class="cs-sim-out"');
+      var foldSt107 = physP1FoldState(cid);
+      var setOpen107 = foldOpenHtml107('settings', '試走の設定', foldSt107.s);
+      var predOpen107 = foldOpenHtml107('prediction', '物理予測', foldSt107.p);
+      h = h.replace('<div class="cs-sim-out"', setOpen107 + row + trow + brow + rrow + crow + nrow + '</div></section><div class="cs-sim-out"');
+      var oi107 = h.indexOf('<div class="cs-sim-out"');
+      if (oi107 >= 0) {
+        var oe107 = h.indexOf('</div>', oi107);
+        if (oe107 > oi107) h = h.slice(0, oi107) + predOpen107 + h.slice(oi107, oe107 + 6) + '</div></section>' + h.slice(oe107 + 6);
+      }
       /* brake comparison block, directly under the prediction text;
          refreshed by the csSimUpdate wrapper whenever it exists */
       var cmpMark = '<div class="cs-simrow"><span class="cs-sim-time" id="csSimTime-' + cid + '"';
       if (h.indexOf(cmpMark) >= 0) {
-        h = h.replace(cmpMark, '<div class="cs-sim-brakecmp" id="csSimBrakeCmp-' + cid + '" style="font-size:12.5px;line-height:1.55;color:#ffd9ae;margin:2px 0 8px">' + brakeCmpHtml(cid) + '</div>' + cmpMark);
+        var cmpHtml107 = brakeCmpHtml(cid);
+        var brakeOpen107 = foldOpenHtml107('brake', 'ブレーキ比較', foldSt107.b);
+        if (!cmpHtml107) brakeOpen107 = brakeOpen107.replace('<section class="cs-simfold', '<section style="display:none" class="cs-simfold');
+        h = h.replace(cmpMark, brakeOpen107 + '<div class="cs-sim-brakecmp" id="csSimBrakeCmp-' + cid + '" style="font-size:12.5px;line-height:1.55;color:#ffd9ae;margin:2px 0 8px">' + cmpHtml107 + '</div></div></section>' + cmpMark);
       }
     } catch (e) {}
     return h;
@@ -64487,7 +64726,12 @@ if (typeof csSimUpdate === 'function') {
     var r = origUpdate.apply(null, arguments);
     try {
       var cmp = document.getElementById('csSimBrakeCmp-' + id);
-      if (cmp) cmp.innerHTML = brakeCmpHtml(id);
+      if (cmp) {
+        cmp.innerHTML = brakeCmpHtml(id);
+        var bsec107 = (cmp.closest) ? cmp.closest('[data-simfold="brake"]') : null;
+        if (bsec107) bsec107.style.display = cmp.innerHTML ? '' : 'none';
+      }
+      physP1FinishHeadRefresh109(id);
     } catch (e) {}
     return r;
   };
@@ -64666,7 +64910,7 @@ if (typeof csSimHtml === 'function') {
          machine select (read on the outgoing DOM, the same pattern
          the thrust row uses) */
       var urowM = rec ? null : unitRowForCfg(cid);
-      var mrow = '<div class="cs-simrow"><label>マシン</label><select class="cs-sim-machine"' + (urowM ? ' disabled' : '') + ' onchange="__physP1MachinePick(\'' + cid + '\', this)">' + mopts + '</select>' +
+      var mrow = '<div class="cs-simrow cs-sim-machine-row"><label>マシン</label><select class="cs-sim-machine"' + (urowM ? ' disabled' : '') + ' onchange="__physP1MachinePick(\'' + cid + '\', this)">' + mopts + '</select>' +
         '<span class="cs-sim-note cs-sim-machnote">' + (rec ? '台帳のマシンを使用中：モーター・RPM・ギヤ・タイヤは台帳の値です' : 'マシン台帳から選ぶと、モーター・ギヤ・タイヤは台帳の値になります') + '</span></div>';
       var anchorM = '<div class="cs-simrow"><select class="cs-sim-unit"';
       if (h.indexOf(anchorM) >= 0) h = h.replace(anchorM, mrow + anchorM);
@@ -67299,10 +67543,9 @@ try {
       '.cs-card.open .cs-body>.cs-viewrow{grid-column:1;grid-row:1;}' +
       '.cs-card.open .cs-body>.cs-svgbox{grid-column:1;grid-row:2;}' +
       '.cs-card.open .cs-body>.cs-kv{grid-column:1;grid-row:3;}' +
-      '.cs-card.open .cs-body>.cs-statsbox{grid-column:1;grid-row:4;}' +
-      '.cs-card.open .cs-body>.cs-catrow212{grid-column:1;grid-row:5;}' +
-      '.cs-card.open .cs-body>.cs-sim{grid-column:2;grid-row:1/span 5;margin-top:0 !important;}' +
-      '.cs-card.open .cs-body>.cs-btnrow{grid-column:1/-1;grid-row:6;}' +
+      '.cs-card.open .cs-body>.cs-catrow212{grid-column:1;grid-row:4;}' +
+      '.cs-card.open .cs-body>.cs-sim{grid-column:2;grid-row:1/span 4;margin-top:0 !important;}' +
+      '.cs-card.open .cs-body>.cs-btnrow{grid-column:1/-1;grid-row:5;}' +
       /* course editor: lift the centred 430px caps and lay
          the scroll content out as two columns */
       '#csb108.tab280-on .tab280-headin{max-width:none !important;}' +
@@ -72873,6 +73116,17 @@ window.__p1exp98 = true;
 window.__p1exp99 = true;
 window.__p1exp100 = true;
 window.__p1exp101 = true;
+window.__p1exp102 = true;
+window.__p1exp103 = true;
+window.__p1exp104 = true;
+window.__p1exp105 = true;
+window.__p1exp106 = true;
+window.__p1exp107 = true;
+window.__p1exp108 = true;
+window.__p1exp109 = true;
+window.__p1exp110 = true;
+window.__p1exp111 = true;
+window.__p1exp112 = true;
 </script>
 
 <style>
@@ -74133,6 +74387,16 @@ function sndTrig92Eval() {
   if (now - base < 3000) return;
   var lowBase = Math.max(sndTrig92.lowSince, R.lastEndAt || 0);
   if (now - lowBase < 3000) return;
+  /* p1exp111: form 2 is a MID-RUN trigger. A run that
+     has never detected is plan C's ground (the
+     from-start guidance in the p1exp111 payload):
+     form 2 must not start the ladder there, or the
+     guidance could never be what the user sees.
+     The saw test mirrors sndRecTick90's own (the
+     run's _okAt against runStartAt, 60 ms grace). */
+  var saw111 = false;
+  try { saw111 = !!R.sawDet || (okAt && okAt >= (R.runStartAt || 0) - 60); } catch (e) {}
+  if (!saw111) return;
   /* fire: the same caps, interval and deferred start
      as sndRecTick90's trigger */
   if (R.total >= 10) {
@@ -76204,4 +76468,403 @@ p1exp72:
    so this !important rule wins at any document position. */
 .brand-bar { margin-top: calc(-3px + (max(10px, calc(env(safe-area-inset-top, 0px) + 2px)) - calc(env(safe-area-inset-top, 0px) + 2px))) !important; }
 </style>
+<script>
+/* ===== proto102 (p1exp102): the save modal shows the
+   numbers it will save =====
+   Item 1 of the four-AI check fixes (the user's
+   decision, 2026-12-22): the confirmation screen
+   names the numbers -- the MAX rpm and the AVG --
+   computed exactly as the confirm handler builds the
+   new entry (rpm = the locked MAX, else the current
+   rpm; rpmAvg = currentAvgRpm()). The line hides in
+   history mode and whenever an append target is
+   ticked, because then the save appends instead of
+   creating, and the line must never describe the
+   wrong thing. Painting is language-aware (proto213
+   pattern): the stored rpmLang picks the wording, so
+   the generic EN walker never sees a half-translated
+   composed string. (The item-6 note is painted
+   language-aware in the confirm handler itself, for
+   the same reason.) */
+(function () {
+  function langEn102() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function appendTicked102() {
+    var ids = ['saveAppendChk', 'saveAppendAbChk', 'saveAppendLatestChk'];
+    for (var i = 0; i < ids.length; i++) {
+      var c = document.getElementById(ids[i]);
+      if (c && c.checked) return true;
+    }
+    return false;
+  }
+  function paint102() {
+    var el = document.getElementById('saveNums102');
+    if (!el) return;
+    var hist = (window.__saveMode81 || 'new') === 'hist';
+    if (hist || appendTicked102()) { el.style.display = 'none'; return; }
+    var rpm = 0, avg = null;
+    try {
+      rpm = Math.round((typeof maxRpmVal === 'number' && maxRpmVal > 0) ? maxRpmVal : ((typeof currentRpm === 'number') ? currentRpm : 0));
+      if (typeof currentAvgRpm === 'function') { var a = currentAvgRpm(); avg = (a == null || !isFinite(a)) ? null : Math.round(a); }
+    } catch (e) {}
+    var rpmS = rpm.toLocaleString('ja-JP');
+    var avgS = (avg == null) ? '―' : avg.toLocaleString('ja-JP');
+    el.textContent = langEn102()
+      ? ('Numbers to save: RPM (MAX) ' + rpmS + ' / AVG ' + avgS)
+      : ('保存する数字：回転数（MAX）' + rpmS + ' ／ 平均 ' + avgS);
+    el.style.display = 'block';
+  }
+  window.__saveNumsPaint102 = paint102;
+  var sb = document.getElementById('saveBtn');
+  if (sb) sb.addEventListener('click', function () { paint102(); });
+  ['saveAppendChk', 'saveAppendAbChk', 'saveAppendLatestChk'].forEach(function (id) {
+    var c = document.getElementById(id);
+    if (c) c.addEventListener('change', paint102);
+  });
+  if (typeof window.__rpmApplySaveMode81 === 'function') {
+    var baseApply102 = window.__rpmApplySaveMode81;
+    window.__rpmApplySaveMode81 = function () { var r = baseApply102.apply(this, arguments); paint102(); return r; };
+  }
+})();
+</script>
+<script>
+/* ===== proto103 (p1exp103): the numbers line also
+   lives on the picker screen =====
+   Item 1 of the p1exp102 device-check fixes (the
+   user's decision, 2026-12-22, in his words: the
+   「この記録を保存」 screen shows the numbers line).
+   The p1exp102 line sits inside the old save modal,
+   which the picker flow opens and auto-confirms
+   inside a single click, so in a normal save it is
+   never seen. This line lives in the picker card
+   itself, under the unit list, so the numbers are on
+   screen while the user chooses how to save -- in
+   the registered-motor flow and in the new-
+   registration flow alike (both rebuild only the
+   list's innerHTML; the line is the list's sibling
+   and survives). The numbers are computed exactly as
+   the save body builds the entry (the locked MAX,
+   else the current value; the average is
+   currentAvgRpm()) -- the same computation as the
+   modal line, which stays where it is. The picker
+   line hides under the same conditions as the modal
+   line (history mode, or an append target ticked),
+   because then the save does not create a new entry
+   with these numbers. Painting is language-aware
+   (proto213 pattern). While the picker is open the
+   line repaints on a short interval, because a
+   measurement may still be running behind it. */
+(function () {
+  function langEn103() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function appendTicked103() {
+    var ids = ['saveAppendChk', 'saveAppendAbChk', 'saveAppendLatestChk'];
+    for (var i = 0; i < ids.length; i++) {
+      var c = document.getElementById(ids[i]);
+      if (c && c.checked) return true;
+    }
+    return false;
+  }
+  function ensureRow103() {
+    var el = document.getElementById('saveNumsPicker103');
+    if (el) return el;
+    var m = document.getElementById('shellUnitModal');
+    if (!m) return null;
+    var card = m.querySelector('.sm-card');
+    var list = document.getElementById('shellUnitList');
+    if (!card || !list) return null;
+    el = document.createElement('p');
+    el.id = 'saveNumsPicker103';
+    el.style.cssText = 'display:none;margin:10px 0 0;font-size:13.5px;font-weight:700;';
+    card.insertBefore(el, list.nextSibling);
+    return el;
+  }
+  function paintPicker103() {
+    var el = ensureRow103();
+    if (!el) return;
+    var hist = (window.__saveMode81 || 'new') === 'hist';
+    if (hist || appendTicked103()) { el.style.display = 'none'; return; }
+    var rpm = 0, avg = null;
+    try {
+      rpm = Math.round((typeof maxRpmVal === 'number' && maxRpmVal > 0) ? maxRpmVal : ((typeof currentRpm === 'number') ? currentRpm : 0));
+      if (typeof currentAvgRpm === 'function') { var a = currentAvgRpm(); avg = (a == null || !isFinite(a)) ? null : Math.round(a); }
+    } catch (e) {}
+    var rpmS = rpm.toLocaleString('ja-JP');
+    var avgS = (avg == null) ? '―' : avg.toLocaleString('ja-JP');
+    el.textContent = langEn103()
+      ? ('Numbers to save: RPM (MAX) ' + rpmS + ' / AVG ' + avgS)
+      : ('保存する数字：回転数（MAX）' + rpmS + ' ／ 平均 ' + avgS);
+    el.style.display = 'block';
+  }
+  window.__saveNumsPickerPaint103 = paintPicker103;
+  if (typeof shellOpenUnitModal === 'function') {
+    var baseOpen103 = shellOpenUnitModal;
+    shellOpenUnitModal = function () { var r = baseOpen103.apply(this, arguments); paintPicker103(); return r; };
+  }
+  if (typeof shellUnitType27 === 'function') {
+    var baseType103 = shellUnitType27;
+    shellUnitType27 = function () { var r = baseType103.apply(this, arguments); paintPicker103(); return r; };
+  }
+  setInterval(function () {
+    var m = document.getElementById('shellUnitModal');
+    if (!m) return;
+    if (m.classList.contains('open') || m.style.display === 'flex') paintPicker103();
+  }, 500);
+})();
+</script>
+<script>
+/* ===== proto104 (p1exp104): saving is refused at the
+   entrance when nothing is measured =====
+   The user's decision (2026-12-22, through the
+   tower). p1exp102's item 6 put the guard at the
+   head of the confirm handler: the save was stopped,
+   but only at the very end -- pressing 保存 with
+   nothing measured opened the picker 「この記録を
+   保存」 exactly like a normal save, nothing on the
+   way said "not measured", and in the new-
+   registration flow the ledger registration itself
+   completed before the refusal. The refusal now
+   sits at the entrance: with no numbers remaining,
+   the press shows the note on the spot, under the
+   RPM buttons, and the picker never opens -- so the
+   registration flow is unreachable in that state and
+   the ledger-only side effect cannot happen. The
+   yardstick is the final guard's own function,
+   rpmNothingMeasured144() ("numbers remain": a
+   locked value, a session max, a live value, or a
+   current average). Measured-then-stopped keeps its
+   numbers, so the picker opens exactly as before.
+   The final guard stays where it is, as the
+   backstop.
+   The listener sits on window in the capture phase,
+   so it runs before the document-level interceptor
+   (proto49) that opens the picker. The picker's own
+   re-click of the save button is exempt
+   (window.__shellSaveGo49, the same exemption
+   proto49 and proto52 use); the final guard covers
+   that path. The note is painted language-aware
+   (proto213 pattern) with exactly the final guard's
+   wording in both languages. */
+(function () {
+  'use strict';
+  var NOTE_ID = 'saveGateNote104';
+  function langEn104() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function nothing104() {
+    try { return typeof window.rpmNothingMeasured144 === 'function' && window.rpmNothingMeasured144(); } catch (e) { return false; }
+  }
+  function ensureNote104() {
+    var el = document.getElementById(NOTE_ID);
+    if (el) return el;
+    var row = document.querySelector('.realtime-btn-row');
+    var btn = document.getElementById('saveBtn');
+    var host = (row && row.parentElement) || (btn && btn.parentElement);
+    if (!host) return null;
+    el = document.createElement('p');
+    el.id = NOTE_ID;
+    el.style.cssText = 'display:none;margin:8px 0 0;font-size:13px;font-weight:700;color:#ff6961;text-align:center;';
+    if (row && row.parentElement === host) host.insertBefore(el, row.nextSibling);
+    else host.appendChild(el);
+    return el;
+  }
+  function showNote104() {
+    var el = ensureNote104();
+    if (!el) return;
+    el.textContent = langEn104()
+      ? 'Nothing has been measured yet. Measure first, then save.'
+      : 'まだ測れていません。計測してから保存してください。';
+    el.style.display = 'block';
+  }
+  function hideNote104() {
+    var el = document.getElementById(NOTE_ID);
+    if (el) el.style.display = 'none';
+  }
+  window.__saveGateNote104 = { show: showNote104, hide: hideNote104 };
+  window.addEventListener('click', function (e) {
+    if (window.__shellSaveGo49) return;
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('#saveBtn')) return;
+    if (!nothing104()) { hideNote104(); return; }
+    e.stopPropagation();
+    e.preventDefault();
+    showNote104();
+  }, true);
+  /* starting a measurement retires the note */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#startBtn')) hideNote104();
+  }, false);
+  /* once numbers exist, the note's premise is gone */
+  setInterval(function () {
+    var el = document.getElementById(NOTE_ID);
+    if (el && el.style.display !== 'none' && !nothing104()) hideNote104();
+  }, 500);
+})();
+</script>
+<style>
+/* p1exp111: the settings module's bold rule (the user's
+   decision, 2026-12-22). Inside the assembled settings
+   home, headings alone are bold; values, explanations
+   and button contents are not. Scoped to the settings
+   home card only -- no other screen is touched. The
+   group heading's count keeps its 400 (a value at the
+   heading's right end), and the nav-style preview
+   keeps its own 900 (a preview of another UI, not a
+   settings item). */
+#shellOverlay29 .shell-wn-card[data-tidy-home12], #shellOverlay29 .shell-wn-card[data-tidy-home12] *, #shellOverlay29 .shell-wn-card.tidy-home12, #shellOverlay29 .shell-wn-card.tidy-home12 * { font-weight: 400 !important; }
+#shellOverlay29 .shell-wn-card[data-tidy-home12] h3, #shellOverlay29 .shell-wn-card.tidy-home12 h3 { font-weight: 700 !important; }
+#shellOverlay29 .shell-wn-card[data-tidy-home12] .tidy-sec12-h, #shellOverlay29 .shell-wn-card.tidy-home12 .tidy-sec12-h { font-weight: 800 !important; }
+#shellOverlay29 .shell-wn-card[data-tidy-home12] .tidy-rowlab12, #shellOverlay29 .shell-wn-card.tidy-home12 .tidy-rowlab12, #shellOverlay29 .shell-wn-card[data-tidy-home12] .tidy-flip-lab12, #shellOverlay29 .shell-wn-card.tidy-home12 .tidy-flip-lab12, #shellOverlay29 .shell-wn-card[data-tidy-home12] .tidy-sub12, #shellOverlay29 .shell-wn-card.tidy-home12 .tidy-sub12, #shellOverlay29 .shell-wn-card[data-tidy-home12] .shell-set-h29, #shellOverlay29 .shell-wn-card.tidy-home12 .shell-set-h29, #shellOverlay29 .shell-wn-card[data-tidy-home12] .shell-grp-h30, #shellOverlay29 .shell-wn-card.tidy-home12 .shell-grp-h30 { font-weight: 700 !important; }
+#shellOverlay29 .shell-wn-card[data-tidy-home12] .shell-grp-h30 :not(.cnt), #shellOverlay29 .shell-wn-card.tidy-home12 .shell-grp-h30 :not(.cnt) { font-weight: 700 !important; }
+#shellOverlay29 .shell-wn-card[data-tidy-home12] .shell-grp-h30 .cnt, #shellOverlay29 .shell-wn-card.tidy-home12 .shell-grp-h30 .cnt { font-weight: 400 !important; }
+#shellOverlay29 .shell-wn-card[data-tidy-home12] #navPrevTab256, #shellOverlay29 .shell-wn-card.tidy-home12 #navPrevTab256 { font-weight: 900 !important; }
+</style>
+<script>
+/* ===== p1exp111: plan C (the from-start guidance)
+   and the mid-run death backstop. 2026-12-22. =====
+   Both sit outside detection, on the same diagnostic
+   tick as plan A (this payload wraps micDiagTick132
+   once more, outermost; its evaluation runs after
+   the whole existing chain each tick, throttled to
+   the same 250 ms cadence). Nothing here touches
+   detection, the thresholds, the confidence
+   judgement, plan C's record-side guard, or the
+   records.
+
+   Plan C (the spec's yardstick C, closing the
+   rotation audit's P6 hole): when 6000 ms have
+   passed since the run started with still no first
+   detection, and the detection-band maximum has
+   stayed below the "sound is arriving" guide
+   (byte 6) for the last 3000 ms, the guidance is
+   shown on the status line -- stop and measure
+   again (reset); if that does not fix it, reopen
+   the page (restart) -- and the rebuild ladder
+   does not run for this state: trigger form 2
+   gained a saw-detection gate in this build, form
+   1 already required a detection, and the state-
+   anomaly triggers (yardstick D) are unchanged
+   per the spec. While the guidance owns the line,
+   the old diagnostic's silence text does not
+   repaint it (micDiag132._guideSuppress111,
+   maintained here; the silence alert itself is
+   already suppressed while the watchdog is on
+   duty, p1exp92). The mic label shows the existing
+   confirmed no-input text. The guidance retires
+   when a detection arrives (the line returns to
+   MEASURING), when the band reaches the arriving
+   guide (the state line's own weak-arrival line
+   takes over the description), or when the ladder
+   takes the line (a state anomaly fired it).
+
+   The mid-run backstop (the delegated yardstick's
+   hole-closing half): the yardstick for "the
+   sound has stopped" is yardstick B -- no
+   successful detection for 3000 ms with the band
+   maximum below 6 -- and its notice is the
+   ladder's failure line at the caps, as built in
+   p1exp90. But a detected run can also die with
+   residual noise holding the band at 6-11, where
+   neither form 1 (whole maximum <= 3) nor form 2
+   (band < 6) can ever fire, and a ladder success
+   judged on band height alone can leave a run
+   detectionless with no notice. So when a
+   detected run has had no successful detection
+   for 15000 ms, with the band maximum below 12
+   (the ladder's own "meaningful height") for the
+   last 3000 ms, and the ladder is neither running
+   nor latched, this payload latches the failure
+   state itself; sndRecPaint90 paints the existing
+   failure line and the no-input label, exactly as
+   a ladder latch does. */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined') return;
+  if (typeof micDiagTick132 !== 'function' || !window.__sndRec90) return;
+
+  var GUIDE_JA = '最初から音が届いていません。計測を止めて、もう一度計測してください。直らない時は、ページを開き直してから試してください。';
+  var G = { gen: -1, runStartAt: 0, lastEvalAt: 0, lowSince: null, low12Since: null, guiding: false };
+  window.__sndGuide111 = G;
+
+  function text111(ja) {
+    try { if (typeof window.tr === 'function') return window.tr(ja); } catch (e) {}
+    return ja;
+  }
+  function band111() { try { return sndBandMax(); } catch (e) { return 0; } }
+  function okAt111(R) {
+    var okAt = 0;
+    try { okAt = (typeof sndState !== 'undefined' && sndState && sndState._okAt) || 0; } catch (e) {}
+    return (okAt && okAt >= (R.runStartAt || 0) - 60) ? okAt : 0;
+  }
+  function setSuppress111(on) {
+    try { if (typeof micDiag132 !== 'undefined' && micDiag132) micDiag132._guideSuppress111 = !!on; } catch (e) {}
+  }
+  function paintGuide111() {
+    var sl = null, fl = null;
+    try { sl = UI.statusLine; fl = UI.fftStatusLabel; } catch (e) {}
+    if (sl) { var t = text111(GUIDE_JA); if (sl.textContent !== t) sl.textContent = t; }
+    if (fl) { var lt = text111('マイク入力なし'); if (fl.textContent !== lt) fl.textContent = lt; }
+  }
+  function retireGuide111(restore) {
+    G.guiding = false;
+    setSuppress111(false);
+    if (!restore) return;
+    var sl = null, fl = null;
+    try { sl = UI.statusLine; fl = UI.fftStatusLabel; } catch (e) {}
+    if (sl && sl.textContent === text111(GUIDE_JA)) sl.textContent = 'MEASURING — 解析中';
+    if (fl && fl.textContent === text111('マイク入力なし')) fl.textContent = 'ACTIVE';
+  }
+  function eval111() {
+    var R = null;
+    try { R = window.__sndRec90; } catch (e) {}
+    if (!R || !R.runActive) {
+      if (G.guiding) retireGuide111(false);
+      G.gen = -1; G.runStartAt = 0; G.lowSince = null; G.low12Since = null;
+      return;
+    }
+    var now = performance.now();
+    if (G.gen !== R.gen || G.runStartAt !== (R.runStartAt || 0)) {
+      if (G.guiding) retireGuide111(false);
+      G.gen = R.gen; G.runStartAt = R.runStartAt || now;
+      G.lowSince = null; G.low12Since = null;
+    }
+    if (now - G.lastEvalAt < 250) return;
+    G.lastEvalAt = now;
+    var bm = band111();
+    if (bm < 6) { if (!G.lowSince) G.lowSince = Math.max(G.runStartAt, now - 250); }
+    else G.lowSince = null;
+    if (bm < 12) { if (!G.low12Since) G.low12Since = now; }
+    else G.low12Since = null;
+    var okAt = okAt111(R);
+    var saw = !!okAt || !!R.sawDet;
+    if (!saw) {
+      /* ---- plan C: the from-start guidance ---- */
+      if (G.guiding) {
+        if (R.latched || R.state !== 'idle') { G.guiding = false; setSuppress111(false); }
+        else if (bm >= 6) retireGuide111(true);
+        else paintGuide111();
+      } else if (now - G.runStartAt >= 6000 && G.lowSince && now - G.lowSince >= 3000 && !R.latched && R.state === 'idle') {
+        G.guiding = true;
+        setSuppress111(true);
+        paintGuide111();
+      }
+      return;
+    }
+    if (G.guiding) retireGuide111(true);
+    /* ---- the mid-run backstop ---- */
+    if (R.latched || R.state !== 'idle') return;
+    if (okAt && now - okAt >= 15000 && G.low12Since && now - G.low12Since >= 3000) {
+      R.latched = true; R.state = 'failed';
+      var cs = null;
+      try { cs = (typeof audioContext !== 'undefined' && audioContext) ? audioContext.state : null; } catch (e) {}
+      R.stuck = !!(cs && cs !== 'running');
+      try { sndRecPaint90(); } catch (e) {}
+    }
+  }
+  var prevTick111 = micDiagTick132;
+  micDiagTick132 = function () {
+    var r = prevTick111.apply(this, arguments);
+    try { eval111(); } catch (e) {}
+    return r;
+  };
+  window.__p1exp111snd = true;
+})();
+</script>
 </html>
