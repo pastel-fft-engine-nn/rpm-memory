@@ -34411,7 +34411,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp112';
+    div.textContent = '2.0-p1exp113';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -68262,6 +68262,7 @@ try {
     'body.theme-sharp .g76.mag3 > .g76-bar, body.theme-classic .g76.mag3 > .g76-bar { display: none; }',
     '.mag3-row .mag3-btn { width: 100%; height: 29px !important; min-height: 29px !important; padding: 7px 4px !important; box-sizing: border-box; font-size: 11px !important; font-weight: 400 !important; line-height: 1.2 !important; white-space: nowrap; overflow: hidden; background: #ffffff !important; color: #6b4a26 !important; border: 1px solid #a79b89 !important; border-radius: 999px !important; }',
     'body.theme-sharp .g76.mag3:not(.open) { border: 0 !important; background: transparent !important; border-radius: 0 !important; margin: 4px 0 -6px !important; }',
+    '@media (max-height: 620px) { body.theme-sharp .g76.mag3:not(.open) { margin-bottom: 4px !important; } }',
     'body.theme-classic .g76.mag3:not(.open) { border: 0 !important; background: transparent !important; border-radius: 0 !important; margin: 4px 0 !important; }'
   ].join('\n');
   var st = document.createElement('style');
@@ -73127,6 +73128,7 @@ window.__p1exp109 = true;
 window.__p1exp110 = true;
 window.__p1exp111 = true;
 window.__p1exp112 = true;
+window.__p1exp113 = true;
 </script>
 
 <style>
@@ -75648,6 +75650,25 @@ and styles the pair from a later stylesheet). */
     '.mode-seg224 button#numSizeDown306 { border-left: 0; }',
     '.mode-seg224 button#numSizeDown306.ns-off306, .mode-seg224 button#numSizeUp306.ns-off306 { color: #8e8e8e; opacity: .45; }'
   ];
+  /* p1exp113 change 2 (user decision, 2026-12-22,
+     through the tower): at height 620px and below
+     the step sizes do not apply (proto107 rules
+     alone), so the two size buttons would show but
+     not work. Hide them there and give the segment
+     its no-switcher form back: Easy and Standard
+     return to their natural widths and side
+     paddings (the proto273 values numSize306 fixed
+     at 80px / 0), and Standard takes the pill end
+     again. The saved step itself is untouched: the
+     body class and localStorage 'rpmNumSize' stay,
+     and the step applies again at 621px and
+     above. */
+  css.push('@media (max-height: 620px) {');
+  css.push('.mode-seg224 button#numSizeDown306, .mode-seg224 button#numSizeUp306 { display: none; }');
+  css.push('.mode-seg224 button#modeEasy224, .mode-seg224 button#modeStd224 { flex: 0 1 auto; width: auto; padding-left: 11px; padding-right: 11px; }');
+  css.push('.mode-seg224 button#modeEasy224.on, .mode-seg224 button#modeStd224.on { padding-left: 14px; padding-right: 14px; }');
+  css.push('.mode-seg224 button#modeStd224 { border-radius: 0 999px 999px 0; }');
+  css.push('}');
   function stepRules(themeCls, curArr) {
     var out = [];
     STEPS.forEach(function (s, i) {
