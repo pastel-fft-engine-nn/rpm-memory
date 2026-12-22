@@ -2172,7 +2172,7 @@ body.shell-at-runs > *:not(#shellRunsWrap):not(#shellHomeBtn):not(#shellModBtn) 
 #shellAnalysisWrap { display: none; }
 body.shell-at-analysis #shellAnalysisWrap { display: block; }
 body.shell-at-analysis #shellHomeBtn { display: block; }
-body.shell-at-analysis > *:not(#shellAnalysisWrap):not(#shellHomeBtn):not(#shellModBtn) { display: none !important; }
+body.shell-at-analysis > *:not(#shellAnalysisWrap):not(#shellHomeBtn):not(#shellModBtn):not(#mt27FsLayer) { display: none !important; }
 #shellAnalysisWrap { position: fixed; inset: 0; z-index: 400; background: #0d0d0f; overflow-y: auto; }
 .an-inner { max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 34px) 14px 40px; box-sizing: border-box; color: #fff; }
 .an-title { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
@@ -2522,7 +2522,7 @@ window.dispType29 = function (name) {
 </div>
 
 <div id="speedBlock">
-<div class="section-kicker kicker-speed"><span class="kicker-main">SPEED (km/h)</span><button type="button" class="qmark" id="speedHelpBtn" aria-label="速度の説明">?</button><span class="kicker-note">現設定：<span id="capGear">3.7:1</span>、<span id="capTire">22.5mm</span><br>基準：3.7:1、22.5mm</span></div>
+<div class="section-kicker kicker-speed"><span class="kicker-main">SPEED (km/h)</span><button type="button" class="qmark" id="speedHelpBtn" aria-label="速度の説明">?</button><span class="kicker-note">現設定：<span id="capGear">3.7:1</span><span id="capSep">、</span><span id="capTire">22.5mm</span><br>基準：3.7:1、22.5mm</span></div>
 <div class="speed-basis" id="speedBasis" hidden="">音の回転をギヤ比で車軸に落とし、タイヤの円周で km/h にしています。校正と走行負荷は、変えたときだけ掛かります。</div>
 <div class="realtime-stats">
 <div class="stat-block stat-current">
@@ -2562,6 +2562,11 @@ window.dispType29 = function (name) {
 </div>
 <div class="realtime-center" id="statusLine">計測待機中<span class="status-sub">マシン　未設定</span></div>
 <div id="sndStateLine" class="snd-state-line" hidden></div>
+<div id="sndDropCard96" class="snd-drop-card96" hidden></div>
+<style>
+.snd-drop-card96{margin:10px 2px 2px;padding:10px 12px;border:2px solid #ff7a00;border-radius:10px;background:rgba(255,122,0,.08);font-size:14.5px;font-weight:700;line-height:1.55;text-align:center}
+body.dark-mode .snd-drop-card96{background:rgba(255,122,0,.16)}
+</style>
 
 <div id="tireStrip" hidden>
 <div class="tire-head">シャーシ <span id="tireChassisName">―</span></div>
@@ -2761,7 +2766,7 @@ window.dispType29 = function (name) {
 <p class="help-note">RPM Memory はモーター音の高さから回転数を推定する測定アプリです。値は推定と机上計算です。公式回転計の代替ではありません。下の項目は「基本情報」「応用情報」「発展情報」の順に並んでいます。閉じたまま並んでいて、知りたい名前を押すと、その場で開きます。大項目の名前を押すと、そのグループ全体をたたんだり開いたりできます。</p>
 
 
-<div class="help-acc toc-acc"> <button type="button">アプリ内容一覧</button> <div class="help-body"> <p>このアプリに入っている機能の一覧です。基本・応用・発展は、説明がガイドのどのグループにあるかで分けています。項目を押すと、その説明の場所まで移動します（説明のないものは押せません）。</p> <h4>基本</h4> <ul class="toc-list"><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="MOTOR RPM">RPM表示（現在・MAX・MIN・AVG）</button></li><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="SPEED (km/h)">速度表示（回転数からの机上計算）</button></li><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="スペクトラム">スペクトラム表示</button></li><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="マイクの棒と READY">マイクの棒と状態の文字</button></li><li><span class="toc-none">初回だけ出る使い方の案内</span></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="計測開始 / 計測停止">計測開始／停止</button></li><li><button type="button" class="toc-link" data-acc="平均">平均（安定してから数える）</button></li><li><button type="button" class="toc-link" data-acc="平均">回転の安定度（変動%）</button></li><li><button type="button" class="toc-link" data-acc="目標回転">目標回転数</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン">信頼度バッジ</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="ロック">ロック</button></li><li><button type="button" class="toc-link" data-acc="下の文字" data-h4="リセット">リセット</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="保存">保存</button></li><li><button type="button" class="toc-link" data-acc="下の文字" data-h4="マシン設定">基準／設定のペア表示</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">タイヤ付（駆動ロス）</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">この記録でタイヤ付計測</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">記録への追加保存</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="A/B比較">A/B比較</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">車輪音の疑い警告</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="共有">共有</button></li></ul> <h4>応用</h4> <ul class="toc-list"><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="外観">外観テーマ（11種）</button></li><li><span class="toc-none">ボタンの押し込みアニメーション</span></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="ダーク">ダークモード</button></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="言語">言語切り替え（日本語／英語）</button></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="その下">使い方ガイド（この画面）</button></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="その下">審査用デモモード</button></li><li><button type="button" class="toc-link" data-acc="引き下げて更新">引き下げて更新</button></li><li><button type="button" class="toc-link" data-acc="集音フィルタ">集音フィルタ</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目">マシン設定</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目" data-h4="育成の電圧とアンペア">育成の電圧とアンペア</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目" data-h4="個体">モーター個体管理</button></li><li><button type="button" class="toc-link" data-acc="設定のお気に入り">設定のお気に入り</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目" data-h4="通常表示に戻す">通常表示に戻す</button></li><li><button type="button" class="toc-link" data-acc="比較表・履歴・逆算">逆算</button></li><li><button type="button" class="toc-link" data-acc="比較表・履歴・逆算" data-h4="ギヤ×タイヤ一覧表">ギヤ×タイヤ一覧表</button></li><li><button type="button" class="toc-link" data-acc="簡易比較と保存の名前">ロック時の電圧別比較表</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">履歴カード</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">絞り込み・並び替え・検索</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">お気に入りと最高記録（★）</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">CSV書き出し</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">RPM 0 を削除</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">シャーシ別ロス集計</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">2件の差分表示</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">2件を並べて比較</button></li><li><button type="button" class="toc-link" data-acc="書き出しと復元">バックアップの書き出し／復元</button></li></ul> <h4>発展</h4> <ul class="toc-list"><li><button type="button" class="toc-link" data-acc="ノイズ閾値">ノイズ閾値（TH）</button></li><li><button type="button" class="toc-link" data-acc="スペクトルの TH">スペクトルの TH</button></li><li><button type="button" class="toc-link" data-acc="RPM校正係数">RPM校正係数</button></li><li><button type="button" class="toc-link" data-acc="逆算の必要トルクとジャンプ" data-h4="必要トルク mN・m">必要トルク</button></li><li><button type="button" class="toc-link" data-acc="逆算の必要トルクとジャンプ" data-h4="ジャンプ（飛距離）">ジャンプ（飛距離）</button></li><li><span class="toc-none">保存ページの自己修復（裏側の仕組み）</span></li></ul> </div> </div> 
+<div class="help-acc toc-acc"> <button type="button">アプリ内容一覧</button> <div class="help-body"> <p>このアプリに入っている機能の一覧です。基本・応用・発展は、説明がガイドのどのグループにあるかで分けています。項目を押すと、その説明の場所まで移動します（説明のないものは押せません）。</p> <h4>基本</h4> <ul class="toc-list"><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="MOTOR RPM">RPM表示（現在・MAX・MIN・AVG）</button></li><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="SPEED (km/h)">速度表示（回転数からの机上計算）</button></li><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="スペクトラム">スペクトラム表示</button></li><li><button type="button" class="toc-link" data-acc="トップ画面の名前" data-h4="マイクの棒と READY">マイクの棒と状態の文字</button></li><li><span class="toc-none">初回だけ出る使い方の案内</span></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="計測開始 / 計測停止">計測開始／停止</button></li><li><button type="button" class="toc-link" data-acc="平均">平均（安定してから数える）</button></li><li><button type="button" class="toc-link" data-acc="平均">回転の安定度（変動%）</button></li><li><button type="button" class="toc-link" data-acc="目標回転">目標回転数</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="信頼度とは">信頼度バッジ</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="ロック">ロック</button></li><li><button type="button" class="toc-link" data-acc="下の文字" data-h4="リセット">リセット</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="保存">保存</button></li><li><button type="button" class="toc-link" data-acc="下の文字" data-h4="マシン設定">基準／設定のペア表示</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">タイヤ付（駆動ロス）</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">この記録でタイヤ付計測</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">記録への追加保存</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="A/B比較">A/B比較</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="タイヤ付（駆動ロス）">車輪音の疑い警告</button></li><li><button type="button" class="toc-link" data-acc="上の4つのボタン" data-h4="共有">共有</button></li></ul> <h4>応用</h4> <ul class="toc-list"><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="外観">外観テーマ（11種）</button></li><li><span class="toc-none">ボタンの押し込みアニメーション</span></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="ダーク">ダークモード</button></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="言語">言語切り替え（日本語／英語）</button></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="その下">使い方ガイド（この画面）</button></li><li><button type="button" class="toc-link" data-acc="設定の外観・言語・ダーク・使い方" data-h4="その下">審査用デモモード</button></li><li><button type="button" class="toc-link" data-acc="引き下げて更新">引き下げて更新</button></li><li><button type="button" class="toc-link" data-acc="集音フィルタ">集音フィルタ</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目">マシン設定</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目" data-h4="育成の電圧とアンペア">育成の電圧とアンペア</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目" data-h4="個体">モーター個体管理</button></li><li><button type="button" class="toc-link" data-acc="設定のお気に入り">設定のお気に入り</button></li><li><button type="button" class="toc-link" data-acc="マシン設定の項目" data-h4="通常表示に戻す">通常表示に戻す</button></li><li><button type="button" class="toc-link" data-acc="比較表・履歴・逆算">逆算</button></li><li><button type="button" class="toc-link" data-acc="比較表・履歴・逆算" data-h4="ギヤ×タイヤ一覧表">ギヤ×タイヤ一覧表</button></li><li><button type="button" class="toc-link" data-acc="簡易比較と保存の名前">ロック時の電圧別比較表</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">履歴カード</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">絞り込み・並び替え・検索</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">お気に入りと最高記録（★）</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">CSV書き出し</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">RPM 0 を削除</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">シャーシ別ロス集計</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">2件の差分表示</button></li><li><button type="button" class="toc-link" data-acc="履歴の画面">2件を並べて比較</button></li><li><button type="button" class="toc-link" data-acc="書き出しと復元">バックアップの書き出し／復元</button></li></ul> <h4>発展</h4> <ul class="toc-list"><li><button type="button" class="toc-link" data-acc="ノイズ閾値">ノイズ閾値（TH）</button></li><li><button type="button" class="toc-link" data-acc="スペクトルの TH">スペクトルの TH</button></li><li><button type="button" class="toc-link" data-acc="RPM校正係数">RPM校正係数</button></li><li><button type="button" class="toc-link" data-acc="逆算の必要トルクとジャンプ" data-h4="必要トルク mN・m">必要トルク</button></li><li><button type="button" class="toc-link" data-acc="逆算の必要トルクとジャンプ" data-h4="ジャンプ（飛距離）">ジャンプ（飛距離）</button></li><li><span class="toc-none">保存ページの自己修復（裏側の仕組み）</span></li></ul> </div> </div> 
 <div class="help-group hg1">基本情報<span class="hg-sub">まずここから</span></div> <div data-g="1" class="help-acc open">
 <button type="button">このアプリは何をするか</button>
 <div class="help-body">
@@ -2801,6 +2806,10 @@ window.dispType29 = function (name) {
 <p>その回転から計算した机上の速度です。CURRENT のすぐ下の AVG が、同じ区間の平均速度です。MAX がこの計測の最高、MIN が最低です。安定してから数えるがオンなら、MAX・MIN・AVG も立ち上がりを入れません。実走の速度計ではありません。</p>
 <h4>状態の文字</h4>
 <p>数字の下の READY や MEASURING は、今が待機か計測中かを示す一行です。</p>
+<p>計測中にマイクの音が届かなくなると、アプリは音の流れを自動で作り直します。その間は「音の流れを作り直しています…」と出て、戻れば「音の流れを作り直しました」と出ます。作り直しの間も計測は止まらず、それまでの MAX・MIN・AVG はそのまま残ります。</p>
+<p>作り直しても戻らないときは「マイクの音が届かなくなりました。計測を止めて、ページを開き直してから、もう一度計測してください」と出ます。マイクの表示が「マイク入力なし」になることもあります。そのときは、計測を止めてページを開き直してください。</p>
+<h4>数字の大きさ</h4>
+<p>シャープ・丸み・シンプルの画面では、Standard ボタンの横にある「小」「大」のボタンで、回転数と速度の数字の大きさを5段階に変えられます。特小・小・中・大・特大です。選んだ大きさは端末に残ります。Easy の画面では使えません。</p>
 <p class="onboard-en">Top of the screen: the spectrum is the live sound, MOTOR RPM is the estimate (current / max / min), SPEED is a desk calculation, not a track speed.</p>
 </div>
 </div>
@@ -2817,6 +2826,16 @@ window.dispType29 = function (name) {
 <h4>タイヤ付（駆動ロス）</h4>
 <p>このアプリは本来、モーター単体の音を拾って回転数を測るものです。タイヤ付はおまけの機能で、ギヤやタイヤを組み付けた状態では単体からどれくらい回転数が落ちるのか、その割合（駆動ロス）を % で見るために使います。</p><p>流れは、「タイヤ付」ボタンを押す → 単体で測ってロックする → 組み付けて測ってロックする → 落ちた割合が % で出る、です。ボタンを押すと、単体・タイヤ付・駆動ロス（落ちた割合 %）の帯が出て、ボタンが黄色く点灯します。帯の枠は左から順に埋まります。いま光っている枠が、次に埋まる枠です。帯の下には、次にやることが1行で出ます。左の「単体」の枠は最初は空で、単体で測ってロックすると、その回転数がこの枠に入ります。次に真ん中の「タイヤ付」の枠で組み付けた状態を測り、ロックすると右の枠に駆動ロスが出ます。もう一度ボタンを押すと帯が消えます。リセットを押すと、単体も含めてトップ画面の数値はすべて消えます。</p><p>「単体」の値は端末に残るので、組み直している間に画面を閉じても、続きから測れます。取り直したいときは、帯に出ている「単体」の表示を押してください。そのとき画面に出ている回転数が、新しい「単体」として控え直されます。</p><p>帯が出ている状態で保存すると、単体・タイヤ付・ロス%も履歴に残ります。履歴のカードの「この記録でタイヤ付計測」を押すと、その記録の値（単体値がある記録は単体値、ない記録はRPM）が単体の基準になって帯が開きます。たとえば、慣らしをする前の記録を単体にして、今の落ち具合と比べることができます。単体のラベルに出典の日付と電圧が出て、保存すると新しい記録に出典も残ります。その状態で保存画面を開くと保存画面で「履歴に追加」を選ぶと、追加先の記録をプルダウンで選べます。選んで保存すると、新規登録せず、選んだ記録にタイヤ付・ロス%が追加されます。</p><p>なお、タイヤを空転させたときの負荷は駆動系の抵抗だけなので、実走の負荷とは別物です。また、組み付けた状態はモーター音が拾いにくくなることがあります。数値が大きく跳ねる場合は、集音フィルタの範囲を狭めると安定します。タイヤ付は、どの外観でもボタンと帯が出ます。</p><h4>A/B比較</h4><p>「基準」を1つ決めておいて、いまの回転数がそれより何 % 高いか・低いかを見続けるための機能です。下の文字の並びにある「A/B比較」を押すと、基準・今・差の帯が出ます。もう一度押すと帯が消えます。タイヤ付の帯と同時に出すこともできます。A/B比較も、どの外観でも下のほうにボタンと帯が出ます（中身は標準画面と同じです）。</p><p>使い方です。（1）基準にしたい状態で測ります。（2）帯の「基準」の表示を押すと、そのとき画面に出ている回転数が基準として控えられ、名前を聞かれるので付けます（例：慣らし前、ギヤ交換前）。帯を開いて測り、ロックしたときも、その回転数が基準になります（その場合、名前は聞かれません）。（3）条件を変えて測ると、「今」にいまの回転数が出て、ロックすると「差」に基準との差 %（今 ÷ 基準 − 1）が出ます。リセットを押すと基準も消えます。プラスなら基準より高く、マイナスなら低く回っています。名前だけ変えたいときは、帯の名前のボタンを押します。基準は端末に残るので、帯を閉じて開き直しても続きから比べられます。</p><p>何に使うか：慣らしの前後、ギヤやタイヤを換える前後、電池を変えたときなど、「前と比べてどう変わったか」をその場で見るためのものです。タイヤ付が「単体 → 組み付け」専用の比べ方なのに対して、A/B は比べる相手を自由に決められます。過去の記録と比べたいときは、履歴のカードの「この記録と比較」を押すと、その記録の RPM が基準になって帯が開きます（名前は「M/Dの記録・x.xV」と自動で付きます）。</p><p>帯が出ている状態で保存すると、基準・今・差%・基準名も履歴に残り、カードの下の段に出ます。基準を過去の記録から取ったときは、保存画面に保存画面で「履歴に追加」を選ぶと、追加先の記録をプルダウンで選べます。選んで保存すると、新規登録せず、選んだ記録に結果が追加されます。注意として、基準と今とで電圧やギヤ・負荷%が違うと、その違いも差 % に混ざります。比べたいもの以外は条件を揃えてください。</p>
 <p>慣らしの前後で使う流れ：①慣らし前を測って保存する。②履歴のカードで「この記録と比較」を押す。③慣らしをする。④もう一度測る。⑤保存画面で「履歴に追加」を選び、慣らし前の記録を選んで保存する。慣らし前の記録に差%が入ります（新しい記録は作られません）。「新規登録」を選ぶと、新しい記録として残ります。</p><p>タイヤ付で「車輪音の疑い」と出たら：計測中の回転数が「単体 ÷ ギヤ比」とほぼ一致（±3%以内）して、単体よりはっきり低いとき、帯の下に赤字で警告が出ます。モーターの音ではなく、タイヤが1回転するごとの音を回転数として拾っている疑いです。信頼度（高・中・低）が「拾った音の質」を見るのに対して、こちらは「音の出どころ」を見ます。きれいに拾えた車輪音は信頼度「高」のまま出ることがあるので、この警告が目印です。出たら、単体でもう一度測り直すか、集音フィルタの範囲を絞ってみてください。</p>
+<h4>信頼度とは</h4>
+<p>信頼度は、いま測っている回転数が、どれくらい信用できるかの目安です。信頼度が低くても、回転数の数字その物は変わりません。数字はそのまま出して、横に目安だけを付けます。</p>
+<p>アプリは、モーターの音の中でいちばん強い音の山を1つ拾って、回転数に変えています。信頼度は、その拾い方がどれくらい確かだったかを見ています。見る所は2つです。</p>
+<p>1つ目は、山の高さの余裕です。モーターの音の山が、周りの雑音の底からどれだけ高く飛び出しているかを見ます。山がはっきり高ければ、音はよく届いています。山が低くて雑音に埋もれかけていると、別の音と間違えやすくなります。</p>
+<p>2つ目は、半分の位置と2倍の位置にある山の強さです。いま拾っている山の、ちょうど半分の高さの音の位置と、ちょうど2倍の高さの音の位置に、強い山が無いかを見ます。</p>
+<p>高い時は、モーターの音がいちばんはっきり聞き取れている時です。山が雑音から大きく飛び出していて、半分と2倍の位置に強い山が無いときです。拾った山がモーターの基本の音だと、はっきり言いやすい状態です。</p>
+<p>中になるのは、大きく2つの時です。1つは、半分や2倍の位置に強い山があるときです。モーターの音には、もとの音の仲間の音がつきもので、正常に測れていても中になる事があります。もう1つは、山の飛び出しが中くらいしかないときです。</p>
+<p>低になるのは、モーターの音が小さい時と周りの音が多い時、それと、回転数が急に2倍や半分へ跳んだ時です。その直後は、本当の音を取り直すまで低くなります。</p>
+<p>半分と2倍の位置が大事な理由です。モーターの音には、基本の音と一緒に、その2倍の高さの音が混ざって出ることがあります。2倍の音の山の方が強くなると、アプリはそちらを拾ってしまい、本当の回転数の2倍の数字が出ます。逆に、半分の位置に強い山があるときは、いま拾っている山が基本の音なのか、それとも2倍の音なのかが決めにくくなります。どちらの場合も、数字だけでは取り違えに気づけません。そこで、半分と2倍の位置に強い山があるときは、数字はそのままにして、信頼度を中までに下げることにしています。</p>
+<p>目安の使い方です。高が続いていれば、そのまま測って大丈夫です。中でも、同じモーターを何度か測って同じくらいの数字なら、その数字は使えます。低が続く時は、静かな所で、モーターに近づけて、測り直してみてください。</p>
 <p class="onboard-en">Start uses the mic. Lock freezes the number for the chart. Save writes a record on this device only. Tire compares a motor-only reading with the assembled car and shows the drive loss %. If readings jump when assembled, narrow the mic filter band. A/B keeps one named baseline RPM and shows the live difference % against it.</p>
 </div>
 </div>
@@ -2853,6 +2872,7 @@ window.dispType29 = function (name) {
 <li>次の計測開始とリセットで消える</li>
 </ul>
 <p>履歴のカードでは、1行目の右に RPM AVG、2行目の右に速度 AVG として残ります。</p>
+<p>急に大きく変わった値が来たときは、その値が1.5秒ほど続くまでは、MAX・MIN・AVG に入れません。一瞬だけ別の音を拾っても、平均や最小が壊れないための守りです。新しい値が続くと分かったら、その値で数え直します。CURRENT は、来た値をそのまま出します。</p>
 <p class="onboard-en">AVG is the stable part of this run only. Spin-up and gaps are left out. It is not a lap average.</p>
 </div>
 </div>
@@ -2902,6 +2922,7 @@ window.dispType29 = function (name) {
 <p>同じ周波数（±6%以内）が150ms続いて初めて採用。一瞬の物音やノイズでは反応しません。計測開始直後の133msも無視します。</p>
 <h4>マイクの加工を全部オフ</h4>
 <p>エコー除去・ノイズ抑制・自動ゲインを切って、生のモーター音を入れるようにしています（取れない環境では通常設定にフォールバック）。</p>
+<p>計測の途中で端末側の音声処理がオンに切り替わると、「音声処理がオンのまま取り込まれています。モーターの音が消えてしまうことがあります」という警告が出て、マイクの表示も「ACTIVE ⚠音声処理ON」になります。音声処理がオンだと、モーターの音が雑音と間違われて消えてしまうことがあるためです。警告が出たら、その計測の数字は当てにしすぎず、計測を止めてから測り直してください。アプリは警告と合わせて、音の流れの作り直しも自動で試みます。</p>
 <h4>信頼度は「値には触らず」判定だけ</h4>
 <p>半分／2倍の位置にも強い山がある、急に約2倍／半分へ跳んだ、音が弱い――を検出して 信頼度 高／中／低 に出すだけで、回転数の値は変えません。</p>
 <h4>MAX／MIN／AVG側の安定ゲート（別レイヤー）</h4>
@@ -3332,6 +3353,155 @@ The microphone is used to measure motor RPM from sound frequency. Audio is proce
 <h4>A separate stability gate on the MAX/MIN/AVG side</h4>
 <p>Recording starts after 8,000 rpm or more stays stable for 0.6 s. AVG is time-weighted and is not shown until more than 1 s of stable data has accumulated.</p>
 <p>In short, it is not a multi-peak design: it narrows the range and takes the single strongest peak carefully, with interpolation, smoothing and a hold.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">How to measure</button>
+<div class="help-body">
+<p>Measuring a bare motor and measuring with tires on are both fine. Point the microphone at the motor and keep about 10 cm of distance. Holding it too close can overload the sound, and the built-in fan cools the motor, so do not run it for long.</p>
+<p>The motor warms up and its RPM drops. Measure with the same routine every time: the same warm-up and the same number of seconds after starting.</p>
+<p>Battery voltage matters too. For comparisons, match the battery state, or use the 3.0 V normalized display.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Target RPM</button>
+<div class="help-body">
+<h4>How to set it</h4>
+<p>Set it from the button under the RPM display. The setting is kept even after you close the app.</p>
+<h4>Display</h4>
+<p>When MAX reaches the target, MAX turns red. It is a marker for aiming at your goal, not a limit or an alarm.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">When measurement fails</button>
+<div class="help-body">
+<ul>
+<li>Make sure no other app is using the microphone.</li>
+<li>Quiet the sounds around you: TV, fan, voices.</li>
+<li>Fix the distance: not too close, not too far.</li>
+<li>Reset the pickup filter to its default.</li>
+<li>Restart the device.</li>
+</ul>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Pickup filter</button>
+<div class="help-body">
+<p>The band under the spectrum is the motor-sound range. It starts at 5,000 to 50,000 Hz, wide enough for the motor's base tone and its double tone.</p>
+<p>Keep only the range that contains the base tone's peak. Narrow it too far and the peak itself disappears; leave it too wide and noise comes in too.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Noise threshold</button>
+<div class="help-body">
+<p>The noise threshold is the lower line of the pickup level. Peaks under it are not measured. It is separate from the yellow line on the spectrum; that one is for the spectrum's display and judgement.</p>
+<h4>How to set it</h4>
+<p>While the motor is stopped, raise the threshold to a little above the room's noise. In a quiet room the default of 8 is fine; outdoors or at a venue with announcements, raise it.</p>
+<p>Raising it too far makes the motor sound itself unreachable. If the numbers stop appearing, lower it back.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Spectrum TH</button>
+<div class="help-body">
+<p>Drag the yellow line on the spectrum up or down. The TH number is that line's height, and it affects the judgement of whether a peak is sound or noise.</p>
+<p>The peak detection is multi-stage: peaks over the yellow line are candidates, and the SNR and the half/double checks are also applied. The display and the MAX/MIN side use their own separate gates.</p>
+<p>It returns to the default when the page is reloaded.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">RPM calibration coefficient</button>
+<div class="help-body">
+<p>Apply it from the RPM coefficient button under the RPM display. It multiplies the measured value. At 1.00 nothing changes.</p>
+<p>With the reference set to 1.00, compare against a trustworthy tachometer and set the ratio. For example, if the reference shows 30,000 and this app shows 29,400, the coefficient is about 1.02.</p>
+<p>Once set, it applies to everything: the display, saving, and run records. If you compare with other people's numbers, check whether a coefficient is in play.</p>
+<p>The coefficient is a guide. The tachometer's own error is included, so be careful when comparing numbers measured against a different reference.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Running load</button>
+<div class="help-body">
+<p>On a real course the RPM drops under load. The load rate is an estimate of how much of the no-load RPM remains.</p>
+<p>Use it to guess a loaded RPM from a bench RPM. It is an estimate, and varies with the course and the machine.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Why the speed is a desk value</button>
+<div class="help-body">
+<p>Speed comes from RPM, gear ratio and tire circumference: a desk calculation. It does not include tire slip or load loss.</p>
+<p>The gear and tire settings come from the Machine Setup. If the setup and the real machine differ, the number differs too.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">The three settings</button>
+<div class="help-body">
+<p>Apply Machine Setup, Reflect in calculation, and the RPM measurement checkbox are three separate switches.</p>
+<p>Apply: the chosen gear and tire are used for the speed calculation. Reflect: the voltage-by-gear matrix is shown. Measurement: whether to record with that setup when you lock.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Machine Setup vs the matrix</button>
+<div class="help-body">
+<p>Machine Setup is the machine in front of you now: one set of gear, tire, motor and voltage. The voltage-by-gear matrix, shown when you lock, is a what-if table: what speed each combination would give at the current RPM.</p>
+<p>Changing the setup does not rewrite the table; the table is calculated from the current RPM, and the setup is the record of the machine you actually run.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Drivetrain loss assumption</button>
+<div class="help-body">
+<p>Dual-shaft: the loss is put at 2 percent, so the efficiency is 98 percent. The loss is only the gears and bearings; tire slip is not included.</p>
+<p>Single-shaft: calculated as 86.6/97 of the dual-shaft value, giving an efficiency of about 87.5 percent. This is the app's own assumption, not an official value.</p>
+<p>Use it as a guide for the speed estimate. It is not a number that says which shaft is better.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Pull to refresh</button>
+<div class="help-body">
+<p>On screens with a list, pull down from the top of the screen to rebuild the display. If numbers or lists look stale, try this first.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Setup favorites</button>
+<div class="help-body">
+<p>Frequently used combinations of gear, tire and voltage can be saved as favorites and called back with one tap. Use them when you swap between machines.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Simple comparison and save names</button>
+<div class="help-body">
+<p>When you apply the Machine Setup and close it, a simple comparison table appears at the top. The upper row is gear ratios, the lower row is tire sizes.</p>
+<h4>The gear row</h4>
+<p>The desk speeds if you switched to 3.5:1, 3.7:1, 4.0:1, 4.2:1 or 5:1 at the current RPM. The column of the gear you are using is coloured. Changing the gear also changes the real RPM, so the speed is not guaranteed.</p>
+<h4>The tire row</h4>
+<p>At the current gear: the speed with the tire 0.5 mm smaller, the current size, and 0.5 mm larger.</p>
+<h4>Sliders after locking</h4>
+<p>When you lock and the voltage matrix appears, voltage and gear-ratio sliders quietly appear under the table. The row of the voltage you move lights up.</p>
+<h4>Save names</h4>
+<p>When you save, the name field is filled with Motor 1. The next save becomes Motor 2, then Motor 3. You can change the name by hand before saving.</p>
+<h4>Spectrum</h4>
+<p>The spectrum table can be folded smaller. When folded, the current TH number remains.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">Appearance, language, dark mode and the guide</button>
+<div class="help-body">
+<p>There are 11 appearance themes. Sharp, Rounded and Simple use the standard screens: Sharp is orange based, Rounded has round corners, and Simple keeps decoration low. Universe, Pop, Cute, Night, Cool, Sakura, Party and Elegant each have their own dedicated screens.</p>
+<p>Dark mode switches between always dark, always light, and following the device.</p>
+<p>With the language buttons in Settings, the display switches between Japanese and English. This help text also switches to English.</p>
+<p>The guide shows one module at a time. It is meant to be read while you use the app.</p>
+</div>
+</div>
+<div class="help-acc">
+<button type="button">What confidence means</button>
+<div class="help-body">
+<p>Confidence is a guide to how much the RPM being measured now can be trusted. Even when confidence is low, the RPM number itself does not change. The number is shown as it is, with only the guide mark beside it.</p>
+<p>The app picks the single strongest peak in the motor's sound and turns it into an RPM. Confidence looks at how sure that pick was. It watches two things.</p>
+<p>The first is the peak's height margin: how far the motor sound's peak stands above the floor of the surrounding noise. If the peak stands clearly high, the sound is arriving well. If the peak is low and nearly buried in noise, it is easier to mistake another sound for it.</p>
+<p>The second is the strength of the peaks at the half and double positions: whether there is a strong peak at exactly half the pitch of the peak being picked, and at exactly twice the pitch.</p>
+<p>High is when the motor sound is heard most clearly: the peak stands far above the noise, and there are no strong peaks at the half and double positions. The picked peak can be called the motor's base tone with confidence.</p>
+<p>Medium happens in two main cases. One is when there is a strong peak at the half or double position. A motor's sound always carries companion tones of the original sound, so it can be Medium even when measuring normally. The other is when the peak stands only moderately above the noise.</p>
+<p>Low happens when the motor sound is small, when there is a lot of sound around, and right after the RPM suddenly jumps to double or half. It stays Low until the true sound is picked up again.</p>
+<p>Why the half and double positions matter. A motor's sound can include, together with the base tone, a tone at twice the pitch. If the double tone's peak becomes stronger, the app picks that one instead, and the number shown is twice the true RPM. Conversely, when there is a strong peak at the half position, it becomes hard to tell whether the peak being picked is the base tone or the double tone. In both cases the number alone cannot reveal the mistake. So when there is a strong peak at the half or double position, the number is left as it is and confidence is lowered to Medium at most.</p>
+<p>How to use the guide. If High continues, you can keep measuring as you are. Even at Medium, if the same motor measures about the same number several times, that number can be used. If Low continues, try measuring again in a quiet place, closer to the motor.</p>
 </div>
 </div>
 </div>
@@ -3792,6 +3962,36 @@ function resetSpeedAvg() {
   avgStableMs = 0;
   paintSpeedAvg();
 }
+/* p1exp96: MAX / MIN are cleared when a measurement
+   starts (the user's decision, 2026-12-21; until now
+   they survived from the previous run until the reset
+   button was pressed). Called from startMic only --
+   the reset button already clears the same values,
+   plan A's rebuild never passes through startMic (so
+   records stay preserved across a rebuild, as
+   decided), and the narashi per-point average reset
+   must not clear them mid-run. AVG and the other
+   records are not touched here: resetSpeedAvg, called
+   alongside in startMic, handles AVG exactly as
+   before. */
+function clearMaxMin96() {
+  maxRpmVal = 0;
+  minRpmVal = Infinity;
+  maxRpmRaw = 0;
+  minRpmRaw = Infinity;
+  maxSpeedVal = 0;
+  minSpeedVal = Infinity;
+  maxSpeedRaw = 0;
+  minSpeedRaw = Infinity;
+  UI.rpmMax.textContent = "--";
+  UI.rpmMin.textContent = "--";
+  UI.rpmMaxRaw.textContent = "";
+  UI.rpmMinRaw.textContent = "";
+  UI.speedTop.textContent = "--";
+  UI.speedMin.textContent = "--";
+  UI.speedTopRaw.textContent = "";
+  UI.speedMinRaw.textContent = "";
+}
 function currentAvgSpeed() {
   if (avgSpeedMs < 1000) return null;
   return avgSpeedSum / avgSpeedMs;
@@ -4140,7 +4340,16 @@ function micDiagTick132() {
   if (now - micDiag132._confirmSince < conf) return;
   if (!micDiag132.silenceDetected) {
     micDiag132.silenceDetected = true;
-    if (!micDiag132._alertShown && !micDiagNarashi132()) {
+    // p1exp92: while the plan A watchdog is on duty (and
+    // after its cap), the modal silence alert stays down:
+    // it freezes the page in the middle of the rebuild
+    // ladder and crushes the ladder's judgement. The
+    // status-line text below is unchanged; the recovery
+    // failure line carries the advice. The flag is
+    // maintained by the p1exp92 payload; when the
+    // watchdog is off duty the flag is off and this
+    // alert behaves exactly as before.
+    if (!micDiag132._alertShown && !micDiagNarashi132() && !micDiag132._recSuppress92) {
       micDiag132._alertShown = true;
       // proto278: if no sound has ever been heard in this run,
       // the likely cause is a pipeline that is not ready yet --
@@ -4205,6 +4414,7 @@ try {
     analyser = { getByteFrequencyData: function() { fillDemoSpectrum(); } };
     ignoreUntil = performance.now() + 33;
     resetSpeedAvg();
+    clearMaxMin96();
     UI.fftStatusLabel.textContent = "DEMO";
     UI.statusLine.textContent = "DEMO — マイクなしの見本波形";
     UI.startBtn.textContent = "計測停止";
@@ -4267,6 +4477,7 @@ try {
 
   ignoreUntil = performance.now() + 133;
   resetSpeedAvg();
+  clearMaxMin96();
   UI.fftStatusLabel.textContent = "ACTIVE";
   UI.statusLine.textContent = "MEASURING — 解析中";
   micDiagNoteSettings132();
@@ -4640,7 +4851,13 @@ if (dispNow !== "--") {
 const rpmNum = Number(dispNow);
 const gate = noteStable(rpmNum);
 const ready = gate.ready;
-const count = !stableGateOn() || ready;
+/* p1exp90 plan C: the record-side guard. A value far
+   from the current stable value is withheld from
+   MAX / MIN / AVG until it persists (sndGuardAdmit90
+   in the p1exp90 payload). CURRENT above is untouched
+   and stays immediate. */
+const admit90 = sndGuardAdmit90(rpmNum, ready);
+const count = admit90 && (!stableGateOn() || ready);
 if (count) {
 if (maxRpmVal === 0 || rpmNum > maxRpmVal) maxRpmVal = rpmNum;
 if (minRpmVal === Infinity || rpmNum < minRpmVal) minRpmVal = rpmNum;
@@ -4651,7 +4868,7 @@ if (minRpmRaw === Infinity || rawRpm < minRpmRaw) minRpmRaw = rawRpm;
 if (maxSpeedRaw === 0 || rawSpeed > maxSpeedRaw) maxSpeedRaw = rawSpeed;
 if (minSpeedRaw === Infinity || rawSpeed < minSpeedRaw) minSpeedRaw = rawSpeed;
 }
-if (ready) addSpeedSample(speed, rpmNum, gate.dt);
+if (ready && admit90) addSpeedSample(speed, rpmNum, gate.dt);
 }
 
 // 表示（負荷適用後 = メイン表示）
@@ -8802,6 +9019,18 @@ function applyStaticLang(lang) {
     keys.forEach(function(k) { if (aout.indexOf(k) >= 0) aout = aout.split(k).join(map[k]); });
     if (el.getAttribute("aria-label") !== aout) el.setAttribute("aria-label", aout); /* p1exp23 fix point 1 */
   });
+  /* p1exp89: two captions the sentence map cannot carry.
+     The SPEED kicker's separator (capSep) is a text node
+     whose Japanese original is a single reading mark, so
+     no map key can express its English form; and the
+     calendar venue strip's label is built as a fixed
+     heading that word-level replacement tears in two.
+     Like the fold button below, both are set directly
+     here, after the walk, in the language of the moment. */
+  const capSep89 = document.getElementById("capSep");
+  if (capSep89) { const csT = en ? ", " : "、"; if (capSep89.textContent !== csT) capSep89.textContent = csT; }
+  const cvLab89 = document.querySelector(".cal-vlabel270");
+  if (cvLab89) { const cvT = en ? "Course place" : "コース地"; if (cvLab89.textContent !== cvT) cvLab89.textContent = cvT; }
   const fold = document.getElementById("histFoldBtn");
   if (fold) {
     const open = document.getElementById("histFoldBody") && document.getElementById("histFoldBody").classList.contains("open");
@@ -8878,6 +9107,29 @@ Object.assign(window.EN_MAP, {
   '音は届いていますが、回転が安定せず数字にできません': 'Sound is reaching the microphone, but the rotation is not steady enough to measure.',
   '音声処理がオンのまま取り込まれています。モーターの音が消えてしまうことがあります': 'Audio is being captured with sound processing on. The motor sound may be removed.',
   '音は届いていますが小さめです。安定するか見ています': 'Sound is reaching the microphone, but it is on the quiet side. Watching to see if it becomes steady.'
+});
+/* p1exp89: the motor ledger's sort button label carries a
+   full-width colon inside the same text node, and the
+   existing key for the label's head alone left that colon
+   behind in English ('Sort' + full-width colon). This
+   longer key (label head + colon -> 'Sort: ') wins the
+   longest-first matching. Assigned here, ahead of trText,
+   for the same reason as the p1exp29/p1exp35 blocks. */
+Object.assign(window.EN_MAP, {
+  '並び替え：': 'Sort: '
+});
+/* p1exp90: English renderings for the sound recovery
+   lines (plan A). Assigned here, ahead of trText, for
+   the same reason as the blocks above. PROVISIONAL
+   wording, pending the user's confirmation; the
+   Japanese sentences are the spec's draft wording,
+   likewise not yet confirmed. */
+Object.assign(window.EN_MAP, {
+  '音の流れを作り直しています…': 'Rebuilding the sound stream...',
+  '音の流れを作り直しました': 'The sound stream was rebuilt.',
+  'マイクの音が届かなくなりました。計測を止めて、ページを開き直してから、もう一度計測してください': 'The microphone sound is no longer reaching the app. Stop the measurement, reopen the page, and measure again.',
+  '画面を一度触ってから、もう一度試してください。': 'Tap the screen once, then try again.',
+  'マイク入力なし': 'NO MIC INPUT'
 });
 function trText(src) {
   var map = window.EN_MAP; if (!map || !src) return src;
@@ -20892,11 +21144,12 @@ function calFilterBuild50() {
     + '<div class="flt-row50"><label>年月日</label><input type="date" id="calFDate50"><button type="button" class="flt-go50" id="calFGo50">この日へ</button></div>'
     + '</div>';
   wrap.insertBefore(box, wrap.firstChild);
+  box.querySelector('.flt-chev50').textContent = f.open ? '▴' : '▾'; /* p1exp94: the calendar bar's own chevron form (down = closed, up = open); the shared builder's form stays for the other screens */
   document.getElementById('calFMod50').value = f.mod;
   box.querySelector('.flt-head50').addEventListener('click', function() {
     f.open = !f.open;
     box.querySelector('.flt-body50').classList.toggle('open', f.open);
-    box.querySelector('.flt-chev50').textContent = f.open ? '▾' : '▸';
+    box.querySelector('.flt-chev50').textContent = f.open ? '▴' : '▾';
   });
   document.getElementById('calFMod50').addEventListener('change', function() {
     var v = this.value;
@@ -24383,14 +24636,42 @@ svg.leaflet-image-layer.leaflet-interactive path {
         'RPMで測った履歴は自動で集計され、個体ごとのベストや平均が出ます',
         '慣らし前後・電圧・電流・抵抗などの手入力、状態やメモも残せます',
         '履歴に出てきたモーターも、種類を選んでそのまま個体登録できます',
-        '登録したモーターは、保存や走行記録のときの選択肢になります'
+        '登録したモーターは、保存や走行記録のときの選択肢になります',
+        '個体ごとに「磁力の記録」があり、磁力測定で測った記録を見られます'
       ],
       linesEn: [
         'Register each motor you own, one by one, by motor type.',
         'Results from RPM measurements are totalled automatically, showing each motor\'s best and average.',
         'You can also record break-in before/after figures, voltage, current, resistance, condition and notes by hand.',
         'A motor that appears in your history can be registered as a unit right from there.',
-        'Registered motors become choices when saving measurements and run records.'
+        'Registered motors become choices when saving measurements and run records.',
+        'Each unit also has Magnetism Records, where its magnetism measurements are kept.'
+      ]},
+    { key: 'machine', ja: '🏎️ マシン台帳', en: '🏎️ Machine Ledger',
+      lines: [
+        'その日に走らせたマシンの構成を、日ごとに記録する場所です',
+        'モーター・ギヤ比・タイヤ径などを残せて、理論時速も自動で計算されます',
+        'モーターはモーター台帳の個体と結び付けられます',
+        '写真も付けられます'
+      ],
+      linesEn: [
+        'Record the setup of the machine you ran, day by day.',
+        'Keep the motor, gear ratio and tire size; the theoretical speed is calculated automatically.',
+        'The motor can be linked to a unit in the Motor Ledger.',
+        'Photos can be attached too.'
+      ]},
+    { key: 'tire', ja: '🛞 タイヤ台帳', en: '🛞 Tire Ledger',
+      lines: [
+        'タイヤとホイールの組み合わせを、セットで登録する場所です',
+        '前と後に分けて、径・素材・形状・履き方・摩耗の状態まで残せます',
+        'タイヤ径・素材・履き方で絞り込みができます',
+        'マシン台帳の記録からも、登録したセットを選べます'
+      ],
+      linesEn: [
+        'Register tire and wheel combinations as sets.',
+        'Front and rear are kept separately, with diameter, material, shape, mounting and wear state.',
+        'Filter sets by tire diameter, material and mounting.',
+        'Registered sets can also be picked from a Machine Ledger record.'
       ]},
     { key: 'course', ja: '🧩 コース作成', en: '🧩 Course Builder',
       lines: [
@@ -24412,7 +24693,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         'ロックで数字を確定、保存で履歴に残ります。保存のとき使うモーターを選べます',
         'SPEEDの表示を押すと使うモーターの選択、MOTOR RPMの表示を押すと目標RPMの設定が出ます',
         'タイヤ付ボタンで、タイヤを付けた状態との差（駆動ロス）を測れます',
-        '逆算ツールで必要トルクやジャンプの飛距離の目安も出せます'
+        '逆算ツールで必要トルクやジャンプの飛距離の目安も出せます',
+        '「磁力測定」ボタンで、モーターの磁力を測る画面へ行けます'
       ],
       linesEn: [
         'The heart of the app: measure a motor\'s RPM from its sound.',
@@ -24420,7 +24702,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         'Lock fixes the number; Save keeps it in the history. You choose the motor when saving.',
         'Tap the SPEED readout to choose the motor in use; tap the MOTOR RPM readout to set a target RPM.',
         'The tire-fitted button measures the drive loss compared with the bare motor.',
-        'The reverse calculator estimates required torque and jump distance.'
+        'The reverse calculator estimates required torque and jump distance.',
+        'The Magnetism button opens the screen for measuring motor magnetism.'
       ]},
     { key: 'analysis', ja: '📊 解析', en: '📊 Analysis',
       lines: [
@@ -24452,26 +24735,39 @@ svg.leaflet-image-layer.leaflet-interactive path {
       lines: [
         'シグナル付きのスタート練習と、ラップ計測ができます',
         'ストップすると記録は自動で保存され、GPSで場所ごとに振り分けられます',
-        '種別はレース／練習。Bluetoothリモコンのラップにも対応しています（設定でON）',
+        '種別はレース／練習。Bluetoothリモコンのラップにも対応。切り替えはストップウォッチ画面の「リモコンラップ」ボタンです',
         '記録は走行記録とカレンダーにも反映されます'
       ],
       linesEn: [
         'Signal-start practice and lap timing.',
         'Stopping saves the record automatically, filed by place via GPS.',
-        'Type is Race or Practice. Bluetooth remote lap is supported (turn it on in Settings).',
+        'Type is Race or Practice. Bluetooth remote lap is supported too; switch it with the remote lap button on the stopwatch screen.',
         'Records also appear in Run Records and the Calendar.'
+      ]},
+    { key: 'vlap', ja: '🎬 動画ラップタイマー', en: '🎬 Video Lap Timer',
+      lines: [
+        '走行の動画から、周ごとのラップタイムを取る道具です',
+        '端末の動画を読み込むか、その場で撮影して計測できます',
+        '再生しながら周回の境目でラップを押すとピンが立ちます',
+        '1コマ戻る・進むで、ピンの位置を細かく合わせられます'
+      ],
+      linesEn: [
+        'Take lap times from a run video, one lap at a time.',
+        'Load a video from your device, or shoot and measure on the spot.',
+        'Play the video and tap Lap at each lap boundary to drop a pin.',
+        'Step one frame back or forward to fine-tune each pin.'
       ]},
     { key: 'map', ja: '🗾 地図', en: '🗾 Map',
       lines: [
         '地理院タイルの地図です（開いたときだけ通信します）',
-        'ピンの色：自分の会場＝オレンジ、公式イベント＝赤、ステーション（全国480店）＝青',
-        '最初は自分の会場だけ。公式とステーションはチップを押すと出ます',
+        'ピンの色：自分の会場＝オレンジ、公式イベント＝赤、ステーション＝青、ステチャレ＝白、コジマレースとコジマ店舗＝緑',
+        '最初は自分の会場だけ。他のピンはチップを押すと出ます。チップは7つあり、検索もできます',
         'ピンの「この場所の履歴」からカレンダーへ、カレンダーの公式予定から地図へ飛べます'
       ],
       linesEn: [
         'A map using Geospatial Information Authority of Japan tiles (it loads only while the map is open).',
-        'Pin colours: your venues in orange, official events in red, Mini 4WD stations (480 across Japan) in blue.',
-        'Only your venues show at first; tap the chips to add official events and stations.',
+        'Pin colours: your venues in orange, official events in red, stations in blue, Station Challenge in white, and Kojima races and Kojima stores in green.',
+        'Only your venues show at first; tap the chips to add the other pins. There are seven chips, including search.',
         'Jump from a pin\'s history to the calendar, and from official events in the calendar back to the map.'
       ]},
     { key: 'photos', ja: '🖼️ 写真', en: '🖼️ Photos',
@@ -24491,14 +24787,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
         '計測・走行・モーター登録・コース作成などが「その日のできごと」に出ます',
         '予定の追加もできます。タミヤ公式の日程は最初から入っています',
         '行を押すと元の記録へジャンプします。場所のある日は地図へのリンクも出ます',
-        '丸の色：自分の記録＝オレンジ、公式イベント＝青、新商品の発売日＝赤、ステチャレ＝白、保存した記録＝紫、コジマレース＝緑'
+        '丸の色：公式イベント＝青、新商品＝赤、ステチャレ＝白、保存記録＝紫、予定・活動＝オレンジ、コジマレース＝緑',
+        'サブカレンダーのボタンで、その月の公式レース・ステチャレ・コジマレース・新商品を日付順に一覧できます'
       ],
       linesEn: [
         'A monthly calendar where everything from each day gathers.',
         'Measurements, runs, motor registrations and course builds appear as that day\'s events.',
         'You can add your own events. Tamiya\'s official schedule is built in.',
         'Tap a row to jump to the original record. Days with a place also get a map link.',
-        'Dot colors: orange = your records, blue = official events, red = new product release days, white = Station Challenge, purple = saved records, green = Kojima races.'
+        'Dot colors: blue = official events, red = new products, white = Station Challenge, purple = saved records, orange = plans and activity, green = Kojima races.',
+        'The sub-calendar button lists the official races, Station Challenge, Kojima races and new products of the month in date order.'
       ]},
     { key: 'settings', ja: '⚙️ 設定', en: '⚙️ Settings',
       lines: [
@@ -24506,14 +24804,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
         'CSV出力（出力する項目を選べます）、バックアップの保存と復元ができます',
         '起動時の画面、解析の表示ON／OFFもここです',
         'この「使い方」と、お問い合わせ（RPM内蔵のフォーム）もここにあります',
-        '言語の切り替えは、この設定の「言語」ボタンです'
+        '言語の切り替えは、この設定の「言語」ボタンです',
+        '「モジュールの並びと表示」で、引き出しの並び替えと、モジュールの表示／非表示を変えられます',
+        '新しい情報はアプリの更新で取り込みます。お知らせはベルの中にあります'
       ],
       linesEn: [
         'Settings shared by all modules.',
         'CSV export (choose the columns), plus backup save and restore.',
         'The start-up screen and the analysis on/off switches live here too.',
         'This guide and the contact form (the one built into RPM) are here as well.',
-        'Switch languages with the Language buttons in these settings.'
+        'Switch languages with the Language buttons in these settings.',
+        'Module order and visibility lets you reorder the drawer and show or hide modules.',
+        'New information arrives through app updates. Notices are kept in the bell.'
       ]}
   ];
   window.shellOpenGuide65 = function () {
@@ -26358,11 +26660,14 @@ body.theme-sharp .g76.open .g76-body { border-radius: 0; }
   /* ---------- content ---------- */
   var TOUR86 = [
     { card: 'モーター台帳', icon: '📒', text: '測ったモーターの台帳。個体ごとに記録がたまって、調子の変化が見えるよ。' },
+    { card: 'マシン台帳', icon: '🏎️', text: 'その日のマシンの構成の記録。モーターやギヤ、タイヤを残せるよ。' },
+    { card: 'タイヤ台帳', icon: '🛞', text: 'タイヤとホイールのセットの台帳。前と後に分けて残せるよ。' },
     { card: 'コース作成', icon: '🧩', text: 'コースのレイアウトをピースで組む道具。一周の長さも自動で出るよ。' },
     { card: 'RPM', icon: '📈', text: 'このアプリの主役。モーターの音で回転数を測るよ。' },
     { card: '解析', icon: '📊', text: 'たまった記録を集計して、ランキングやロスの傾向を結論つきで見せてくれるよ。' },
     { card: '走行記録', icon: '🏁', text: '走った記録の一覧。大会の登録や、手入力での追加もここから。' },
     { card: 'ストップウォッチ', icon: '⏱️', text: '合図（シグナル）つきのストップウォッチ。スタート練習にも使えるよ。' },
+    { card: '動画ラップタイマー', icon: '🎬', text: '動画から周ごとのラップを取る道具。再生しながらピンで区切るよ。' },
     { card: '地図', icon: '🗾', text: '会場と、全国のステーションの地図。行った場所がピンになるよ。' },
     { card: '写真', icon: '🖼️', text: '写真の置き場。台帳やコース、記録にくっつけて整理できるよ。' },
     { card: 'カレンダー', icon: '📅', text: '大会・計測・走行が日ごとに集まるハブ。見返す時はここ。' },
@@ -26399,20 +26704,35 @@ body.theme-sharp .g76.open .g76-body { border-radius: 0; }
       { sel: '#swHistoryBtn', title: '履歴', text: '測った記録はここ。場所や写真もあとからつけられるよ。' }
     ],
     map: [
-      { sel: '.map-ctrl60', title: 'ピンの切り替え', text: '表示するピンはここで切り替えるよ。自分の会場はオレンジ、店は青、公式イベントは赤。' }
+      { sel: '.map-ctrl60', title: 'ピンの切り替え', text: '表示するピンはここで切り替えるよ。自分の会場はオレンジ、店は青、公式イベントは赤、ステチャレは白、コジマは緑。' }
     ],
     photos: [
       { sel: '[onclick="phPick59(false)"]', title: '写真を入れる', text: '端末の写真を取り込むのはここ。アプリの中で撮る時は「📷 撮影する」から。' },
       { sel: '#shellPhotosWrap45 img', title: '写真の使い道', text: '写真は台帳・コース・記録にくっつけられるよ。タップで大きく見える。' }
     ],
     calendar: [
-      { sel: '.cal-grid39', title: 'カレンダー', text: '大会・計測・走行があった日はオレンジの枠がつくよ。日をタップすると、その日の記録が開く。' },
-      { sel: '.cal-panel39', title: 'その日の記録', text: '選んだ日の記録がここに出るよ。行をタップすると、元の画面に飛べる。' }
+      { sel: '.cal-grid39', title: 'カレンダー', text: '大会・計測・走行があった日は、日の下に色の丸がつくよ。丸の色で種類が分かる。日をタップすると、その日の記録が開く。' },
+      { sel: '.cal-panel39', title: 'その日の記録', text: '選んだ日の記録がここに出るよ。行をタップすると、元の画面に飛べる。' },
+      { sel: '.cal-grid39', title: 'サブカレンダー', text: '画面右上の丸いボタンから、その月の公式レース・ステチャレ・コジマレース・新商品を、日付順に一覧できるよ。行を押すとその日が選ばれる。' }
     ],
     settings: [
       { sel: '#shellSetGuide65', title: '使い方ガイド', text: '全モジュールの説明はここから読めるよ。各モジュールの「？ 使い方」でも、その場で説明が出る。' },
       { sel: '#shellSetContact55', title: '問い合わせ', text: '困った時の問い合わせはここから。' },
       { sel: '.shell-wn-close', title: '閉じる', text: '設定を閉じる時はここ。' }
+    ],
+    machine: [
+      { sel: '.ml-add', title: 'マシンを記録', text: 'その日に走らせたマシンの構成はここから記録。モーター・ギヤ比・タイヤ径などを残せるよ。' },
+      { sel: '.ml-card', title: '記録を開く', text: '記録をタップすると中身が開くよ。モーター台帳のモーターと結び付けると、理論時速も自動で計算される。' }
+    ],
+    tire: [
+      { sel: '#tl214Add', title: 'タイヤセットを登録', text: 'タイヤとホイールの組み合わせはここから登録。前と後に分けて、径や素材、履き方まで残せるよ。' },
+      { sel: '#tlHier19Box', title: '絞り込み', text: 'タイヤ径・素材・履き方で、セットを絞り込めるよ。' },
+      { sel: '.tl214-card', title: 'セットを開く', text: 'セットをタップすると中身が開くよ。直したり消したりもここから。' }
+    ],
+    vlap: [
+      { sel: '.vl-modes', title: '動画の入れ方', text: '端末の動画から読み込むか、その場で撮影して計測するかを選ぶよ。' },
+      { sel: '#vlLapBtn', title: 'ラップを切る', text: '動画を再生して、周回の境目でラップを押すとピンが立つよ。1コマ戻る・進むで位置を細かく合わせられる。' },
+      { sel: '#vlLapTable', title: '周ごとの秒数', text: 'ピンとピンの間が1周の秒数。ここに並ぶよ。' }
     ]
   };
 
@@ -26582,6 +26902,7 @@ body.theme-sharp .g76.open .g76-body { border-radius: 0; }
   function currentModule86() {
     var b = document.body.classList;
     if (b.contains('shell-at-rpm')) return 'rpm';
+    if (b.contains('vl-open')) return 'vlap';
     if (b.contains('shell-at-sw')) return 'sw';
     if (b.contains('shell-at-ledger')) return 'ledger';
     if (b.contains('shell-at-runs')) {
@@ -26593,6 +26914,8 @@ body.theme-sharp .g76.open .g76-body { border-radius: 0; }
     if (b.contains('shell-at-calendar')) return 'calendar';
     if (b.contains('shell-at-photos')) return 'photos';
     if (b.contains('shell-at-map')) return 'map';
+    if (b.contains('shell-at-machine')) return 'machine';
+    if (b.contains('shell-at-tire')) return 'tire';
     return null;
   }
   function modalOpen86() {
@@ -30754,31 +31077,48 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
      reads shellModuleLayout111 directly on every open. */
   /* ---------- customize UI ---------- */
   function mlEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  /* p1exp89: this screen built its strings as fixed
+     Japanese, so in English only the heading (an EN_MAP
+     sentence key) switched, the rest stayed Japanese, and
+     word-level replacement corrupted parts of it. The
+     screen now picks its strings by language at build
+     time. The English module names reuse the drawer
+     registry's names (DR_MODS, proto113); the heading
+     reuses the settled EN_MAP rendering. */
+  function mlEn111() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  var ML_EN111 = { photos: 'Photos', calendar: 'Calendar', rpm: 'RPM', analysis: 'Analysis', runs: 'Run Records', sw: 'Stopwatch', vlap: 'Video Lap Timer', settings: 'Settings', ledger: 'Motor Ledger', tire: 'Tire Ledger', course: 'Course Builder', map: 'Map' };
+  function mlName111(m, en) { return en && ML_EN111[m.key] ? ML_EN111[m.key] : m.name; }
+  var ML_STR111 = {
+    ja: { head: 'モジュールの並びと表示', note: '▲▼で並び替え、スイッチで表示／非表示を切り替えます。設定だけは隠せません（隠すと設定を開けなくなるため）。', always: '常に表示', tgl: '表示切替', shown: '表示', hidden: '非表示', reset: '並びを元に戻す', note2: '隠してもデータは消えません。入口が消えるだけです。他の画面からのジャンプ（カレンダー→台帳など）は今まで通り動きます。', back: '‹ 設定に戻る', confirm: 'モジュールの並びと表示を、最初の状態に戻しますか？' },
+    en: { head: 'Module order & visibility', note: 'Use ▲▼ to reorder, and the switches to show or hide each module. Settings is the only module that cannot be hidden (hiding it would leave you unable to open Settings).', always: 'Always shown', tgl: 'Toggle visibility', shown: 'Shown', hidden: 'Hidden', reset: 'Reset the order', note2: 'Hiding a module does not delete its data. Only its entrance disappears. Jumps from other screens (for example, Calendar to Ledger) work just as before.', back: '‹ Back to Settings', confirm: 'Reset the module order and visibility to the initial state?' }
+  };
   window.shellMlOpen111 = function () {
     var st = mlLoad();
-    var h = '<div style="font-weight:700;font-size:16px;margin-bottom:4px">モジュールの並びと表示</div>' +
-      '<div class="shell-unit-note" style="margin-bottom:10px">▲▼で並び替え、スイッチで表示／非表示を切り替えます。設定だけは隠せません（隠すと設定を開けなくなるため）。</div>';
+    var en111 = mlEn111();
+    var L = en111 ? ML_STR111.en : ML_STR111.ja;
+    var h = '<div style="font-weight:700;font-size:16px;margin-bottom:4px">' + L.head + '</div>' +
+      '<div class="shell-unit-note" style="margin-bottom:10px">' + L.note + '</div>';
     st.order.forEach(function (k, i) {
       var m = mlMod(k);
       var isHidden = st.hidden.indexOf(k) >= 0;
       h += '<div style="display:flex;align-items:center;gap:10px;background:#141519;border:1px solid #26272e;border-radius:12px;padding:9px 12px;margin-bottom:8px' + (isHidden ? ';opacity:.55' : '') + '">' +
         '<div style="font-size:20px;width:28px;text-align:center">' + m.icon + '</div>' +
-        '<div style="font-size:15px;font-weight:600;flex:1">' + mlEsc(m.name) + '</div>' +
+        '<div style="font-size:15px;font-weight:600;flex:1">' + mlEsc(mlName111(m, en111)) + '</div>' +
         '<div style="display:flex;flex-direction:column;gap:4px">' +
           '<button type="button" data-ml111="up" data-k="' + k + '" style="width:34px;height:22px;border-radius:6px;border:1px solid #3a3b44;background:#1d1e24;color:#d8d8de;font-size:11px' + (i === 0 ? ';opacity:.3' : '') + '">▲</button>' +
           '<button type="button" data-ml111="down" data-k="' + k + '" style="width:34px;height:22px;border-radius:6px;border:1px solid #3a3b44;background:#1d1e24;color:#d8d8de;font-size:11px' + (i === st.order.length - 1 ? ';opacity:.3' : '') + '">▼</button>' +
         '</div>' +
         (k === 'settings'
-          ? '<div style="font-size:11px;color:#ffb066;border:1px solid #6b4420;padding:6px 8px;border-radius:8px;white-space:nowrap">常に表示</div>'
+          ? '<div style="font-size:11px;color:#ffb066;border:1px solid #6b4420;padding:6px 8px;border-radius:8px;white-space:nowrap">' + L.always + '</div>'
           : '<div style="flex:none;text-align:center">'
-        + '<button type="button" data-ml111="tgl" data-k="' + k + '" aria-label="表示切替" style="width:52px;height:28px;border-radius:14px;border:none;position:relative;padding:0;background:' + (isHidden ? '#3a3b44' : '#ff7a00') + '">'
+        + '<button type="button" data-ml111="tgl" data-k="' + k + '" aria-label="' + L.tgl + '" style="width:52px;height:28px;border-radius:14px;border:none;position:relative;padding:0;background:' + (isHidden ? '#3a3b44' : '#ff7a00') + '">'
         + '<span style="position:absolute;top:3px;' + (isHidden ? 'left:3px' : 'right:3px') + ';width:22px;height:22px;border-radius:50%;background:' + (isHidden ? '#8b8b93' : '#fff') + ';display:block"></span></button>'
-        + '<div style="font-size:10px;color:#9a9aa2;margin-top:3px">' + (isHidden ? '非表示' : '表示') + '</div></div>') +
+        + '<div style="font-size:10px;color:#9a9aa2;margin-top:3px">' + (isHidden ? L.hidden : L.shown) + '</div></div>') +
         '</div>';
     });
-    h += '<button type="button" data-ml111="reset" style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #3a3b44;background:#17181d;color:#e8e8ec;font-size:14px;font-weight:600">並びを元に戻す</button>' +
-      '<div class="shell-unit-note" style="margin-top:10px">隠してもデータは消えません。入口が消えるだけです。他の画面からのジャンプ（カレンダー→台帳など）は今まで通り動きます。</div>' +
-      '<button type="button" data-ml111="back" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #3a3b44;background:#17181d;color:#e8e8ec;font-size:14px;font-weight:600">‹ 設定に戻る</button>';
+    h += '<button type="button" data-ml111="reset" style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #3a3b44;background:#17181d;color:#e8e8ec;font-size:14px;font-weight:600">' + L.reset + '</button>' +
+      '<div class="shell-unit-note" style="margin-top:10px">' + L.note2 + '</div>' +
+      '<button type="button" data-ml111="back" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #3a3b44;background:#17181d;color:#e8e8ec;font-size:14px;font-weight:600">' + L.back + '</button>';
     if (typeof shellOverlay29 === 'function') shellOverlay29(h);
     var ov = document.getElementById('shellOverlay29');
     if (!ov) return;
@@ -30796,7 +31136,7 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
           if (hi >= 0) cur.hidden.splice(hi, 1); else if (k !== 'settings') cur.hidden.push(k);
           mlSave(cur); window.shellMlOpen111();
         } else if (act === 'reset') {
-          if (!confirm('モジュールの並びと表示を、最初の状態に戻しますか？')) return;
+          if (!confirm(L.confirm)) return;
           try { localStorage.setItem(ML_KEY, JSON.stringify({ order: ['photos', 'calendar', 'rpm', 'sw', 'vlap', 'ledger', 'machine', 'tire', 'runs', 'analysis', 'map', 'course', 'settings'], hidden: [] })); } catch (e) {}
           window.shellMlOpen111();
         } else if (act === 'back') {
@@ -33993,7 +34333,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp87';
+    div.textContent = '2.0-p1exp101';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -34569,7 +34909,21 @@ if (typeof window.renderSwHistory === 'function') {
       row.id = 'shellLangRow51';
       row.innerHTML = '<div class="shell-langcell51"><button type="button" id="shellLangJa51" class="shell-langbtn51" onclick="shellSetLang51(\'ja\')">Japanese</button><button type="button" id="shellLangEn51" class="shell-langbtn51" onclick="shellSetLang51(\'en\')">English</button></div><div></div><div></div>';
     }
-    if (row.parentElement !== card) {
+    var pair142 = card.querySelector('#tidyPairDarkLang12');
+    if (pair142) {
+      /* p1exp101 (settings shake fix, plan 3): once tidy12
+         has assembled the settings home in this card, the
+         language row follows tidy12's placement -- inside
+         the dark/language pair -- and is never dragged
+         back out to the card top level. The inline margin
+         and flex the settled row carries today are set
+         here too, so the settled home looks the same. */
+      if (row.parentElement !== pair142) {
+        row.style.marginTop = '14px';
+        row.style.flex = '1 1 46%';
+        pair142.appendChild(row);
+      }
+    } else if (row.parentElement !== card) {
       row.style.marginTop = '14px';
       var stamp = card.querySelector('#shellVerStamp133');
       if (stamp) card.insertBefore(row, stamp); else card.appendChild(row);
@@ -35667,6 +36021,13 @@ if (typeof window.renderSwHistory === 'function') {
   var NOSRV_NOTICE151 = '本アプリはサーバーを持たないため、レース日程などの新しい情報は、アプリのアップデートで取り込みます。そのため、アップデートの頻度が高くなる場合があります。';
   var NOSRV_NOTICE_EN151 = 'This app has no server, so new information such as race schedules is brought in through app updates. As a result, updates may be released more frequently.';
   function nosrvText151() { try { return localStorage.getItem('rpmLang') === 'en' ? NOSRV_NOTICE_EN151 : NOSRV_NOTICE151; } catch (e) { return NOSRV_NOTICE151; } }
+  /* p1exp96: the gear-interference note, always in
+     the bell. The Japanese is the user's draft
+     wording, verbatim; the English is p1exp96's
+     translation (listed in the build report). */
+  var GEAR_NOTE151 = '高回転のモーターが急に4桁になるケースがあります。その時は閾値調整、周りの環境もありますが、ギヤの干渉も気にしてみてください。ピニオンと何かがあたっていると負荷が強く回転が落ちているように集音してしまいます。';
+  var GEAR_NOTE_EN151 = 'A high-RPM motor can suddenly read in the 4-digit range. When that happens, besides the threshold adjustment and your surroundings, check for gear interference too. If the pinion is touching something, the load grows and the sound is picked up as if the rotation had dropped.';
+  function gearText151() { try { return localStorage.getItem('rpmLang') === 'en' ? GEAR_NOTE_EN151 : GEAR_NOTE151; } catch (e) { return GEAR_NOTE151; } }
   var BTN_ID = 'shellNoticeBtn151';
   var PANEL_ID = 'shellNoticePanel151';
   var BELL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9.5a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>';
@@ -35721,6 +36082,11 @@ if (typeof window.renderSwHistory === 'function') {
       'background:#f5f5f7;font-size:12px;line-height:1.6;' +
       'padding:9px 11px;border-radius:10px;margin:0 0 12px;}' +
       'body.dark-mode #' + PANEL_ID + ' .notice-nosrv151{background:#26272c;}';
+    st.textContent +=
+      '#' + PANEL_ID + ' .notice-gear151{border:2px solid #ff7a00;border-radius:10px;' +
+      'background:rgba(255,122,0,.07);font-size:12.5px;font-weight:700;line-height:1.6;' +
+      'padding:9px 11px;margin:0 0 12px;}' +
+      'body.dark-mode #' + PANEL_ID + ' .notice-gear151{background:rgba(255,122,0,.15);}';
     /* proto286 (TODO 195, the user's approval of
        mock285 on 2026-12-09; star marks added the
        same evening): hierarchy presentation rules.
@@ -35766,6 +36132,13 @@ if (typeof window.renderSwHistory === 'function') {
     nosrv151.className = 'notice-nosrv151';
     nosrv151.textContent = nosrvText151();
     card.appendChild(nosrv151);
+    /* p1exp96: the gear-interference note, permanently
+       in the bell under the no-server note, in an
+       orange frame so it stands out a little. */
+    var gear151 = document.createElement('div');
+    gear151.className = 'notice-gear151';
+    gear151.textContent = gearText151();
+    card.appendChild(gear151);
     var t = document.createElement('div');
     t.className = 'notice-title151';
     t.textContent = SHELL_NOTICE151.title;
@@ -41130,7 +41503,7 @@ return r170;
        (Item 3a in the proto270 block) */
     var lab268 = document.createElement('span');
     lab268.className = 'cal-vlabel270';
-    lab268.textContent = 'コース地';
+    lab268.textContent = (function () { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } })() ? 'Course place' : 'コース地';
     strip.appendChild(lab268);
     venues.forEach(function (l) {
       var name = vname268(l);
@@ -47957,6 +48330,37 @@ if (document.body && document.body.classList.contains('shell-at-analysis')) an23
 .lg-cmp-line234 .l{color:var(--shell-sub,#9aa3ad);flex:none}
 .lg-cmp-line234 .r{font-weight:700;color:var(--shell-ink,#f2f2f2);text-align:right}
 .lg-cmp-verdict234{font-size:13px;margin-top:8px;color:var(--shell-ink,#f2f2f2)}
+/* p1exp101: the two ledgers take the mock's 案A＋太字なし
+   look (the user's decision, 2026-12-22). Scoped to
+   #shellLedgerWrap and #shellTireWrap214 only. */
+/* the motor ledger's filter stages (mock .stage) */
+#shellLedgerWrap .lgh19-stage { background: transparent !important; border: none !important; border-top: 1px solid #2c2f36 !important; border-radius: 0 !important; padding: 12px 2px 12px !important; }
+#shellLedgerWrap .lgh19-resetrow + .lgh19-stage { border-top: none !important; }
+/* the motor tiles (mock .tile) */
+#shellLedgerWrap .lg-card { background: transparent !important; border: none !important; border-bottom: 1px solid #2c2f36 !important; border-radius: 0 !important; }
+/* the detail small boxes and their rows (mock .dbox / .drow) */
+#shellLedgerWrap .lg-box234 { background: transparent !important; border-radius: 0 !important; padding: 2px 0 !important; }
+#shellLedgerWrap .lg-row2-234, #shellLedgerWrap .lg-row3-234 { border-top: 1px solid #2c2f36 !important; padding-top: 8px !important; }
+/* the measured-values box and its rows (mock .listbox / .lrow) */
+#shellLedgerWrap .lg-listbox234 { background: transparent !important; border-radius: 0 !important; padding: 2px 0 !important; }
+#shellLedgerWrap .lg-lrow234 { border-bottom: 1px solid #2c2f36 !important; padding: 6px 0 !important; }
+/* fills only off, frames kept (mock .cmpsel / .usedbox) */
+#shellLedgerWrap .lg-cmp-sel234 { background: transparent !important; }
+#shellLedgerWrap .lg-used217 { background: transparent !important; }
+/* the video-lap frame (mock .vlap-bar) */
+#shellLedgerWrap .lgx-frame301 { background: transparent !important; border: none !important; border-top: 1px solid #2c2f36 !important; border-radius: 0 !important; padding: 14px 2px !important; }
+/* the tire ledger's filter stages (mock .stage.tire) */
+#shellTireWrap214 .tlh19-stage { background: transparent !important; border: none !important; border-top: 1px solid #2c2f36 !important; border-radius: 0 !important; padding: 12px 2px 12px !important; }
+#shellTireWrap214 .tlh19-resetrow + .tlh19-stage { border-top: none !important; }
+/* the tire set cards (mock .tcard) */
+#shellTireWrap214 .tl214-card { background: transparent !important; border: none !important; border-bottom: 1px solid #2c2f36 !important; border-radius: 0 !important; padding: 12px 2px !important; }
+/* the gear x tire chart's outer box (mock .chartbox) */
+#shellTireWrap214 #gtTlWrap242 .tl214-box { background: transparent !important; border: none !important; border-radius: 0 !important; padding: 4px 0 !important; }
+/* no bold anywhere inside the two ledger screens
+   (mock .look-a2); the floating home and module
+   buttons join in while either ledger is on screen */
+#shellLedgerWrap, #shellLedgerWrap *, #shellTireWrap214, #shellTireWrap214 * { font-weight: 400 !important; }
+body.shell-at-ledger #shellHomeBtn, body.shell-at-ledger #shellModBtn, body.shell-at-tire #shellHomeBtn, body.shell-at-tire #shellModBtn { font-weight: 400 !important; }
 </style>
 <script>
 /* proto234: changelog entries (appended only; existing entries untouched) */
@@ -53828,7 +54232,7 @@ function apply259() {
   setT259('.cal-fa-date259', dateLabel259(day, en));
   setT259('.cal-fa-count259', en ? ('Races & new products: ' + cards.length) : ('レース・新商品 ' + cards.length + '件'));
   var btn = frame.querySelector('.cal-fa-btn259');
-  var btnT259 = stA259.open ? (en ? 'Close' : '閉じる') : (en ? 'Open' : '開く');
+  var btnT259 = stA259.open ? (en ? '▴ Close' : '▴ 閉じる') : (en ? '▾ Open' : '▾ 開く');
   if (btn.textContent !== btnT259) btn.textContent = btnT259;
   btn.classList.toggle('open', stA259.open);
   var btnD259 = cards.length ? '' : 'none';
@@ -54275,7 +54679,7 @@ body:not(.dark-mode) .cal-bcount261{color:#8a8378}
       var n261 = recCount261();
       var head261 = '<div class="cal-bhead261"><span class="cal-btitle259">' + (en ? "The day's records" : 'その日の記録') + '</span>'
         + '<span class="cal-bcount261">' + (en ? ('Records: ' + n261) : ('記録 ' + n261 + '件')) + '</span>'
-        + '<button type="button" class="cal-bbtn261' + (stB261.open ? ' open' : '') + '" id="calOpenBtn261" onclick="calFrameBToggle261()">' + (stB261.open ? (en ? 'Close' : '閉じる') : (en ? 'Open' : '開く')) + '</button></div>';
+        + '<button type="button" class="cal-bbtn261' + (stB261.open ? ' open' : '') + '" id="calOpenBtn261" onclick="calFrameBToggle261()">' + (stB261.open ? (en ? '▴ Close' : '▴ 閉じる') : (en ? '▾ Open' : '▾ 開く')) + '</button></div>';
       if (!stB261.open) return head261;
       var cats261 = [['all', '全て'], ['rpm', 'RPM'], ['measure', '計測'], ['run', '走行'], ['time', 'タイム'], ['motor', 'モーター'], ['course', 'コース'], ['machine', 'マシン台帳'], ['photo', '写真']];
       var seg261 = '<div class="cal-seg259" role="group">'
@@ -54789,7 +55193,7 @@ body:not(.dark-mode) .cal-bcount261{color:#8a8378}
       var n263 = count263();
       var head263 = '<div class="cal-bhead261"><span class="cal-btitle259">' + (en ? "The day's records" : 'その日の記録') + '</span>'
         + '<span class="cal-bcount261">' + (en ? ('Records: ' + n263) : ('記録 ' + n263 + '件')) + '</span>'
-        + '<button type="button" class="cal-bbtn261' + (stB263.open ? ' open' : '') + '" id="calOpenBtn261" onclick="calFrameBToggle261()">' + (stB263.open ? (en ? 'Close' : '閉じる') : (en ? 'Open' : '開く')) + '</button></div>';
+        + '<button type="button" class="cal-bbtn261' + (stB263.open ? ' open' : '') + '" id="calOpenBtn261" onclick="calFrameBToggle261()">' + (stB263.open ? (en ? '▴ Close' : '▴ 閉じる') : (en ? '▾ Open' : '▾ 開く')) + '</button></div>';
       if (!stB263.open) return head263;
       var seg263 = '<div class="cal-seg259" role="group">'
         + '<button type="button" class="cal-segbtn259' + (window.calView103 === 'card' ? '' : ' on') + '" onclick="calSetView103(\'list\')">' + (en ? 'List' : 'リスト') + '</button>'
@@ -60007,12 +60411,12 @@ var qrcode = function() {
   /* ---------- English strings (EN_MAP + trText.keys,
      the proto209/proto277 pattern) ---------- */
   var EN282 = {
-    'mini図書館': 'mini Library',
+    'mini図書館': 'Mini Library',
     '投稿する': 'SUBMIT',
     '投稿': 'Submit',
     'どれを投稿しますか？コースを開いて投稿ボタンをお願いします！': 'Which course will you submit? Open a course and press its submit button!',
     'このコースを投稿しますか？': 'Submit this course?',
-    '投稿すると、コース名と共有コードが管理者に送られます。内容を確認して、採用されたコースだけが mini図書館に載ります。名前のクレジットはフォームで選べます。': 'The course name and share code are sent to the manager. Only courses the manager checks and accepts are listed in the mini Library. You choose the name credit on the form.',
+    '投稿すると、コース名と共有コードが管理者に送られます。内容を確認して、採用されたコースだけが mini図書館に載ります。名前のクレジットはフォームで選べます。': 'The course name and share code are sent to the manager. Only courses the manager checks and accepts are listed in the Mini Library. You choose the name credit on the form.',
     'このコースは旧形式のため、投稿できません。': 'This course is in the old format, so it cannot be submitted.',
     '読み込み中…': 'Loading…',
     '今は読めません。通信環境を確認して、もう一度開いてください。': 'The library cannot be loaded right now. Check your connection and open it again.',
@@ -60605,6 +61009,20 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     return '';
   }
   var MODNAME = { rpm: 'RPM', sw: 'ストップウォッチ', vlap: '動画ラップタイマー', ledger: 'モーター台帳', machine: 'マシン台帳', tire: 'タイヤ台帳', runs: '走行記録', course: 'コース作成', analysis: '解析', calendar: 'カレンダー', photos: '写真', map: '地図', settings: '設定' };
+  /* p1exp89: the return bar picks its names by language,
+     the same pattern groupLabel below uses for the drawer
+     groups; the English names reuse the drawer registry
+     (DR_MODS). The calendar form carries its date in
+     English form via fmtDayEn. */
+  var MODNAME_EN = { rpm: 'RPM', sw: 'Stopwatch', vlap: 'Video Lap Timer', ledger: 'Motor Ledger', machine: 'Machine Ledger', tire: 'Tire Ledger', runs: 'Run Records', course: 'Course Builder', analysis: 'Analysis', calendar: 'Calendar', photos: 'Photos', map: 'Map', settings: 'Settings' };
+  function barEn() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  function fmtDayEn(key) {
+    if (!key) return '';
+    var p = String(key).split('-');
+    if (p.length !== 3) return key;
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return MON[Number(p[1]) - 1] + ' ' + Number(p[2]);
+  }
 
   function tidyGo(key) {
     try {
@@ -60772,9 +61190,13 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
     var cur = tidyCurrent();
     if (!cur || cur === ctx.from) { hideBar(); return; }
     if (cur === 'runs' && ctx.from === 'calendar') { hideBar(); return; } /* runs has calBack57 already */
-    var label = (ctx.from === 'calendar' && ctx.calDate)
-      ? '← カレンダーの ' + fmtDay(ctx.calDate) + ' へ戻る'
-      : '← ' + (MODNAME[ctx.from] || ctx.from) + ' へ戻る';
+    var label = barEn()
+      ? ((ctx.from === 'calendar' && ctx.calDate)
+        ? '← Back to Calendar (' + fmtDayEn(ctx.calDate) + ')'
+        : '← Back to ' + (MODNAME_EN[ctx.from] || MODNAME[ctx.from] || ctx.from))
+      : ((ctx.from === 'calendar' && ctx.calDate)
+        ? '← カレンダーの ' + fmtDay(ctx.calDate) + ' へ戻る'
+        : '← ' + (MODNAME[ctx.from] || ctx.from) + ' へ戻る');
     if (retBtn.textContent !== label) retBtn.textContent = label;
     bar.style.setProperty('display', 'flex', 'important');
   }
@@ -68321,6 +68743,13 @@ try {
        end of the card. */
     var row = card.querySelector('#tidyOsdLvRow10');
     if (!row) return;
+    /* p1exp101 (settings shake fix, plan 3): once tidy12
+       has assembled the settings home in this card (its
+       display section exists), the fade row follows
+       tidy12's placement -- inside the display section.
+       This re-check then leaves the row where tidy12
+       put it; tidy12's own regroup moves a late row in. */
+    if (card.querySelector('#tidySecDisp12')) return;
     var anchor = card.querySelector('#shellLangRow51') || card.querySelector('#lookGroup');
     if (anchor && anchor.nextSibling !== row) anchor.parentNode.insertBefore(row, anchor.nextSibling);
   }
@@ -70717,6 +71146,15 @@ try {
 table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: 12.5px; }
 .mt27-table th, .mt27-table td { padding: 7px 8px; border-bottom: 1px solid rgba(127,127,127,.25); text-align: right; white-space: nowrap; vertical-align: middle; }
 .mt27-table thead th { border-bottom: 2px solid rgba(127,127,127,.5); font-size: 12px; vertical-align: top; }
+/* p1exp100: inside the big table's box only, the heading
+   text runs a step smaller (12px -> 11px, unit spans
+   10.5px -> 9.5px) and the heading button does not wrap,
+   so the one-line headings stay on one line and their
+   columns follow the heading width. The other tables
+   keep the size and the wrapping they had. */
+.mt27-scroll[data-mt27-box="big"] table.mt27-table thead th { font-size: 11px; }
+.mt27-scroll[data-mt27-box="big"] table.mt27-table thead th .mt27-unit { font-size: 9.5px; }
+.mt27-scroll[data-mt27-box="big"] table.mt27-table .mt27-sort { white-space: nowrap; }
 #anPanelTable table.mt27-table thead th { color: #f4f4f2; background: #26272c; }
 #anPanelTable table.mt27-table tbody td { color: #f4f4f2; }
 .mt27-table th:first-child, .mt27-table td:first-child { position: sticky; left: 0; background: #1c1c1e; z-index: 2; text-align: left; font-weight: 700; }
@@ -70753,6 +71191,58 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
 .mt27-gpick { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 10px; }
 .mt27-gpick label { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
 .mt27-gpick input { width: 16px; height: 16px; margin: 0; }
+/* p1exp95: the decided form （案1) */
+.mt27-purpose { border: 1.5px solid #ff7a00; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; background: rgba(255,122,0,.07); color: #f4f4f2; }
+.mt27-purpose .pt { font-size: 15.5px; font-weight: 800; margin-bottom: 3px; }
+.mt27-purpose .pd { font-size: 12.5px; line-height: 1.65; opacity: .9; }
+#anPanelTable .an-verdict .mt27-diff { color: #ff7a00; font-weight: 800; }
+.mt27-table tr.mt27-rank1 td:first-child { box-shadow: inset 3px 0 0 #ff7a00; }
+.mt27-table td.mt27-best { color: #ff7a00; font-weight: 800; }
+.mt27-secttl { font-size: 13px; font-weight: 700; opacity: .85; margin: 14px 0 8px; color: #f4f4f2; }
+.mt27-fold { border: 1px solid rgba(255,255,255,.18); border-radius: 10px; margin-bottom: 8px; background: #1c1c1e; color: #f4f4f2; }
+.mt27-foldhead { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; background: none; border: none; color: inherit; font: inherit; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; }
+.mt27-foldhead .arr { color: #ff7a00; flex: none; }
+.mt27-foldsum { margin-left: auto; font-size: 12px; font-weight: 400; opacity: .8; text-align: right; }
+.mt27-foldbody { padding: 2px 12px 12px; border-top: 1px solid rgba(255,255,255,.12); }
+.mt27-subh { font-size: 13.5px; font-weight: 800; margin: 14px 0 6px; }
+.mt27-trend { border: 1px solid rgba(127,127,127,.4); border-radius: 10px; overflow: hidden; margin-bottom: 6px; }
+.mt27-trend .sw { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.mt27-tdiff { font-weight: 800; }
+.mt27-tdiff.up { color: #ff8f1f; }
+.mt27-tdiff.down { color: #6db3e8; }
+.mt27-tdiff.same { color: #a8a8a3; }
+/* p1exp97: the decided full-screen form */
+.mt27-widebtn { margin-left: auto; flex: none; min-height: 36px; padding: 5px 12px; border-radius: 9px; border: 1.5px solid #ff7a00; background: rgba(255,122,0,.12); color: #ffb066; font-size: 13px; font-weight: 700; cursor: pointer; }
+.mt27-cntrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.mt27-cntrow .mt27-sub { margin: 0; }
+.mt27-subhrow { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; }
+.mt27-subhrow .mt27-subh { margin: 0; }
+#mt27FsLayer { position: fixed; inset: 0; z-index: 30000; background: #0d0d0f; color: #f4f4f2; display: none; flex-direction: column; }
+#mt27FsLayer.open { display: flex; }
+#mt27FsLayer .mt27-fsbar { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 10px calc(12px + env(safe-area-inset-left, 0px)); border-bottom: 1px solid rgba(255,255,255,.15); flex: none; }
+#mt27FsLayer .mt27-fstitle { font-size: 15px; font-weight: 800; }
+#mt27FsLayer .mt27-fsclose { margin-left: auto; min-height: 40px; padding: 6px 16px; border-radius: 10px; border: 1px solid #ff7a00; background: #ff7a00; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+#mt27FsLayer .mt27-fsbody { flex: 1; padding: 10px; min-height: 0; display: flex; }
+#mt27FsLayer .mt27-fsbody .mt27-scroll { flex: 1; overflow: auto; margin: 0; }
+#mt27FsLayer .mt27-fsbody .mt27-trend { flex: 1; overflow: auto; margin: 0; }
+#mt27FsLayer .mt27-fschart { flex: 1; overflow: auto; min-height: 0; width: 100%; }
+#mt27FsLayer table.mt27-table thead th { color: #f4f4f2; background: #26272c; }
+#mt27FsLayer table.mt27-table tbody td { color: #f4f4f2; }
+/* in full screen only, the header row also sticks to the top */
+#mt27FsLayer .mt27-table thead th { position: sticky; top: 0; z-index: 4; }
+#mt27FsLayer .mt27-table thead th:first-child { z-index: 5; }
+/* p1exp98: the rescue close -- a round button
+   pinned to the layer's bottom-right corner, wired
+   to the same close as the bar button, for anyone
+   who does not notice the bar button. */
+#mt27FsLayer .mt27-fsfab { position: absolute; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid #ff7a00; background: rgba(18,18,20,.94); color: #fff; font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer; z-index: 6; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+/* p1exp98: in landscape the big table's rows run
+   narrower (device-check note). Only the big
+   table, only landscape; type sizes stay. */
+@media (orientation: landscape) {
+  .mt27-scroll[data-mt27-box="big"] table.mt27-table th, .mt27-scroll[data-mt27-box="big"] table.mt27-table td { padding-top: 3px; padding-bottom: 3px; line-height: 1.25; }
+  .mt27-scroll[data-mt27-box="big"] table.mt27-table .mt27-sort { line-height: 1.25; }
+}
 </style>
 <script>
 /* ===== p1exp27: motor confirmation table (item 907), analysis tab 'table'.
@@ -70842,7 +71332,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
     }
   } catch (e) {}
   function save27() { try { localStorage.setItem(KEY27, JSON.stringify(store27)); } catch (e) {} }
-  var ui27 = { screen: 1, sortKey: null, sortDir: 1, filtersOpen: false, filt: null, openGroups: null };
+  var ui27 = { screen: 1, sortKey: null, sortDir: 1, filtersOpen: false, filt: null, openGroups: null, foldItems: false, foldCond: false, gpickOpen: false, selCount: 0, foldBigT: true, foldMiniT: true, foldTrendT: true };
   var cur27 = null; // { rows, sel: [{row, agg}], bounds, disp: [{row, agg}] }
   var rowsCache27 = null;
   function mt27KeyOfIdx(idx) { var rows = rowsCache27 || mt27Rows(); var r = rows[parseInt(idx, 10)]; return r ? r.key : null; }
@@ -70953,6 +71443,21 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
     };
   }
 
+  /* p1exp100: the Kt cell shows its value in scientific
+     form, the exponent fitted to the value (the user's
+     decision, 2026-12-22): 0.000778 reads 7.78×10⁻⁴ and
+     0.001129 reads 1.13×10⁻³, the exponent written in
+     superscript characters. Display only: agg.kt itself
+     and every calculation keep the full value. */
+  function fmtKt100(v) {
+    if (v == null || !isFinite(v) || v === 0) return '―';
+    var sup = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v / Math.pow(10, e);
+    if (Math.abs(m) >= 9.995) { m /= 10; e += 1; }
+    var es = String(e).split('').map(function (ch) { return sup[ch] || ch; }).join('');
+    return m.toFixed(2) + '×10' + es;
+  }
   function mt27Cell(key, agg) {
     switch (key) {
       case 'rpmAve': return fmtInt27(agg.rpmAve);
@@ -70964,7 +71469,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
       case 'ampMeas': return fmt27(agg.ampMeas, 2);
       case 'ampNoLoad': return fmt27(agg.ampNoLoad, 2);
       case 'kv': return fmtInt27(agg.kv);
-      case 'kt': return fmt27(agg.kt, 6);
+      case 'kt': return fmtKt100(agg.kt);
       case 'torque': return fmt27(agg.torque, 3);
       case 'before': return fmtInt27(agg.before);
       case 'after': return fmtInt27(agg.after);
@@ -71025,6 +71530,17 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         if (bv == null) return -1;
         return (av - bv) * dir;
       });
+    } else {
+      /* p1exp95: the initial order is converted RPM, largest
+         first (the decided form). Nulls go last, as in the
+         heading-tap sorting above. */
+      disp = disp.slice().sort(function (a, c) {
+        var av = a.agg.convRpm, bv = c.agg.convRpm;
+        if (av == null && bv == null) return 0;
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        return bv - av;
+      });
     }
     cur27.disp = disp;
   }
@@ -71053,27 +71569,61 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
   }
 
   /* ---- screens ---- */
-  function stepsHtml27() {
-    var labels = [T27('表示項目を選ぶ', 'Select display items'), T27('タイヤ径・ギヤ比・モーターを選ぶ', 'Tire, gear ratio and motors'), T27('表を確認する', 'Check the table')];
-    var h = '<div class="mt27-steps">';
-    for (var n = 1; n <= 3; n++) h += '<button type="button" class="mt27-stepbtn" data-mt27-step="' + n + '" aria-selected="' + (ui27.screen === n) + '"><span class="num">' + n + '</span>' + labels[n - 1] + '</button>';
+  /* p1exp95: the decided form. The panel opens on the table
+     itself: the purpose heading, a one-line verdict in the
+     an-verdict construction the other analysis tabs use, then
+     the table card. The selections sit below the table in
+     folded headings whose right end carries a summary of the
+     current selection. The step buttons are gone. */
+  function mt27PurposeHtml() {
+    return '<div class="mt27-purpose"><div class="pt">' + T27('モーターを、同じ条件で比べる表です', 'A table for comparing motors under the same conditions') + '</div><div class="pd">' + T27('測った電圧が違う記録を、同じボルト数に直して並べます。どのモーターが速いか、慣らしやタイヤでどれだけ変わったかを、1つの表で見比べる所です。', 'Records measured at different voltages are converted to the same voltage and lined up side by side. This is where you compare, in one table, which motor is fastest and how much break-in and tires changed each motor.') + '</div></div>';
+  }
+  /* p1exp98: the verdict line was removed from
+     both views by the user's decision (2026-12-22);
+     its function went with it. */
+  function mt27FoldHtml(id, label, sumText, open, bodyHtml) {
+    var h = '<div class="mt27-fold"><button type="button" class="mt27-foldhead" data-mt27-fold="' + id + '" aria-expanded="' + open + '"><span class="arr">' + (open ? '▾' : '▸') + '</span>' + label + '<span class="mt27-foldsum" id="mt27Sum-' + id + '">' + sumText + '</span></button>';
+    if (open) h += '<div class="mt27-foldbody">' + bodyHtml + '</div>';
     return h + '</div>';
+  }
+  function mt27ItemsSumText() {
+    var sel = store27.prefs.cols;
+    var n = !sel ? COLS27.length : sel.length;
+    return n + ' / ' + COLS27.length + (en27() ? ' items' : ' 項目');
+  }
+  function mt27CondSumText(n) {
+    var p = store27.prefs;
+    return p.tire.toFixed(1) + 'mm' + (en27() ? ' / ' : ' ／ ') + gearLabel27(p.gear) + (en27() ? ' / ' : ' ／ ') + n + (en27() ? ' motors' : '件');
+  }
+  function mt27SyncCondSum() {
+    var el = document.getElementById('mt27Sum-cond');
+    if (el) el.textContent = mt27CondSumText(ui27.selCount == null ? 0 : ui27.selCount);
+  }
+  /* p1exp97: the full-screen form's parts. Every
+     table (and the chart) carries the same wide
+     button; the heading rows put it at the right
+     end. The button's wording is the decided name;
+     the English is this build's translation (listed
+     in the build report). */
+  function wideBtn27(kind) {
+    return '<button type="button" class="mt27-widebtn" data-mt27-wide="' + kind + '">⛶ ' + T27('広く見る', 'View wider') + '</button>';
+  }
+  function mt27SubhRow27(label, kind) {
+    return '<div class="mt27-subhrow"><div class="mt27-subh">' + label + '</div>' + wideBtn27(kind) + '</div>';
   }
   function helpHtml27(text) {
     return '<button type="button" class="mt27-help" data-mt27-help aria-label="説明">?</button>';
   }
-  function scr1Html() {
+  function scr1BodyHtml() {
     var sel = store27.prefs.cols;
     var items = COLS27.map(function (c) {
       var on = !sel || sel.indexOf(c.key) >= 0;
       return '<div class="mt27-check"><input type="checkbox" class="mt27-col-check" data-key="' + c.key + '"' + (on ? ' checked' : '') + '><div class="mt27-check-main"><div class="mt27-check-line"><span>' + esc27(colLabel27(c)) + '</span>' + helpHtml27() + '</div><span class="mt27-pop" hidden>' + esc27(colHelp27(c)) + '</span></div></div>';
     }).join('');
     var n = !sel ? COLS27.length : sel.length;
-    return '<section class="mt27-card"><h3 class="mt27-h">' + T27('1. 表示項目を選ぶ', '1. Select display items') + '</h3>'
-      + '<p class="mt27-sub">' + T27('表に出す項目を選びます。項目の説明は、丸い ? ボタンの中にあります。', 'Choose the items to show in the table. Each item\'s explanation is inside the round ? button.') + '</p>'
+    return '<p class="mt27-sub">' + T27('表に出す項目を選びます。項目の説明は、丸い ? ボタンの中にあります。', 'Choose the items to show in the table. Each item\'s explanation is inside the round ? button.') + '</p>'
       + '<div class="mt27-row" style="margin-bottom:10px"><button type="button" class="mt27-mini" data-mt27-cols-all>' + T27('全て選択', 'Select all') + '</button><button type="button" class="mt27-mini" data-mt27-cols-none>' + T27('選択外す', 'Clear selection') + '</button><span class="mt27-count" id="mt27ColCount">' + n + ' / ' + COLS27.length + T27(' 項目', ' items') + '</span></div>'
-      + '<div class="mt27-checkgrid">' + items + '</div>'
-      + '<button type="button" class="mt27-next" data-mt27-step="2">' + T27('次へ。タイヤ径・ギヤ比・モーターを選ぶ', 'Next: tire diameter, gear ratio and motors') + '</button></section>';
+      + '<div class="mt27-checkgrid">' + items + '</div>';
   }
   function mt27GroupOpen(type) {
     if (!ui27.openGroups) return false;
@@ -71100,17 +71650,15 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
       return head + '<div class="mt27-groupbody">' + body + '</div></div>';
     }).join('');
   }
-  function scr2Html(rows) {
+  function scr2BodyHtml(rows) {
     var p = store27.prefs;
     var gears = GEARS27.map(function (g) { return '<button type="button" class="mt27-gear" data-mt27-gear="' + g + '" aria-pressed="' + (p.gear === g) + '">' + gearLabel27(g) + '</button>'; }).join('');
     var selCount = rows.filter(function (r) { return !store27.motorOff[r.key]; }).length;
-    return '<section class="mt27-card"><h3 class="mt27-h">' + T27('2. タイヤ径・ギヤ比・モーターを選ぶ', '2. Tire diameter, gear ratio and motors') + '</h3>'
-      + '<div class="mt27-field mt27-field-compact"><div class="mt27-flabel">' + T27('タイヤ径：', 'Tire diameter: ') + '<span class="mt27-fval" id="mt27TireVal">' + p.tire.toFixed(1) + ' mm</span>' + helpHtml27() + '</div><span class="mt27-pop" hidden>' + T27('加速度（mm/s²）の計算に使う前提です。モーターの傾きをギヤ比で割って車輪側の傾きに直し、タイヤの半径（タイヤ径の半分）を掛けると、mm/s² になります。タイヤ径が大きいほど、同じ傾きでも加速度は大きく出ます。22.0mmから35.0mmまで、0.1mm刻みです。', 'The premise for the acceleration (mm/s\u00b2) calculation. The motor slope is divided by the gear ratio to get the wheel-side slope, and multiplying by the tire radius (half the tire diameter) gives mm/s\u00b2. A larger tire diameter gives a larger acceleration for the same slope. From 22.0mm to 35.0mm in 0.1mm steps.') + '</span><input type="range" class="mt27-range" id="mt27Tire" min="22" max="35" step="0.1" value="' + p.tire + '"></div>'
+    return '<div class="mt27-field mt27-field-compact"><div class="mt27-flabel">' + T27('タイヤ径：', 'Tire diameter: ') + '<span class="mt27-fval" id="mt27TireVal">' + p.tire.toFixed(1) + ' mm</span>' + helpHtml27() + '</div><span class="mt27-pop" hidden>' + T27('加速度（mm/s²）の計算に使う前提です。モーターの傾きをギヤ比で割って車輪側の傾きに直し、タイヤの半径（タイヤ径の半分）を掛けると、mm/s² になります。タイヤ径が大きいほど、同じ傾きでも加速度は大きく出ます。22.0mmから35.0mmまで、0.1mm刻みです。', 'The premise for the acceleration (mm/s\u00b2) calculation. The motor slope is divided by the gear ratio to get the wheel-side slope, and multiplying by the tire radius (half the tire diameter) gives mm/s\u00b2. A larger tire diameter gives a larger acceleration for the same slope. From 22.0mm to 35.0mm in 0.1mm steps.') + '</span><input type="range" class="mt27-range" id="mt27Tire" min="22" max="35" step="0.1" value="' + p.tire + '"></div>'
       + '<div class="mt27-field mt27-field-compact"><div class="mt27-flabel">' + T27('ギヤ比', 'Gear ratio') + helpHtml27() + '</div><span class="mt27-pop" hidden>' + T27('加速度（mm/s²）の計算に使う前提です。モーターの傾きはギヤで減速されて車輪に伝わるため、モーターの傾きをギヤ比で割ってからタイヤ径を使います。ギヤ比が大きいほど、車輪側の加速度は小さく出ます。片軸と両軸に振り分けず、1つの一覧から選びます。', 'The premise for the acceleration (mm/s\u00b2) calculation. The motor slope reaches the wheels reduced by the gears, so the motor slope is divided by the gear ratio before the tire diameter is applied. A larger gear ratio gives a smaller wheel-side acceleration. Chosen from one list, not split by single or dual shaft.') + '</span><div class="mt27-gears">' + gears + '</div></div>'
       + '<div class="mt27-field"><div class="mt27-flabel">' + T27('表示するモーター', 'Motors to show') + '</div>'
       + '<div class="mt27-row" style="margin-bottom:8px"><button type="button" class="mt27-mini" data-mt27-motors-all>' + T27('全て選択', 'Select all') + '</button><button type="button" class="mt27-mini" data-mt27-motors-none>' + T27('選択外す', 'Clear selection') + '</button><button type="button" class="mt27-help" data-mt27-help aria-label="説明" style="margin-left:0">?</button><span class="mt27-pop" hidden style="flex-basis:100%">' + T27('モーターの種類ごとのグループです。見出しを押すと開閉できます。各モーターの右の欄は、セレクター負荷の自由記入欄です。', 'Groups by motor type. Tap a heading to open or close it. The field at the right of each motor is the free-text field for the selector load.') + '</span><span class="mt27-count" id="mt27MotorCount">' + (en27() ? ('<span id="mt27SelCount">' + selCount + '</span> selected') : ('選択中 <span id="mt27SelCount">' + selCount + '</span> 件')) + '</span></div>'
-      + '<div id="mt27MotorZone">' + motorGroupsHtml(rows) + '</div></div>'
-      + '<div class="mt27-row"><button type="button" class="mt27-back" data-mt27-step="1">' + T27('戻る。項目を選ぶ', 'Back: choose items') + '</button><button type="button" class="mt27-next" data-mt27-step="3">' + T27('表を見る', 'See the table') + '</button></div></section>';
+      + '<div id="mt27MotorZone">' + motorGroupsHtml(rows) + '</div></div>';
   }
   function filtGroupHtml(id, label, b, lo, hi, step, fmtFn) {
     return '<div class="mt27-filtgroup"><div class="mt27-flabel">' + label + T27('：', ': ') + '<span id="mt27FVal-' + id + '">' + fmtFn(lo) + ' \u301c ' + fmtFn(hi) + '</span></div>'
@@ -71120,20 +71668,50 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
   function tableZoneHtml() {
     var p = store27.prefs, disp = cur27.disp;
     var cols = COLS27.filter(function (c) { return !p.cols || p.cols.indexOf(c.key) >= 0; });
-    var h = '<p class="mt27-sub" style="margin-bottom:6px">' + (en27() ? ('Showing ' + disp.length + ' motors (' + cur27.sel.length + ' selected). Tap a column heading to sort.') : ('表示中 ' + disp.length + ' 件（選択したモーター ' + cur27.sel.length + ' 件）。列の見出しを押すと並び替えできます。')) + '</p>';
+    var cntTxt27 = (en27() ? ('Showing ' + disp.length + ' motors (' + cur27.sel.length + ' selected). Tap a column heading to sort.') : ('表示中 ' + disp.length + ' 件（選択したモーター ' + cur27.sel.length + ' 件）。列の見出しを押すと並び替えできます。'));
+    var h = '<p class="mt27-sub" style="margin-bottom:6px">' + cntTxt27 + '</p>';
+    if (disp.length) h = '<div class="mt27-cntrow"><p class="mt27-sub">' + cntTxt27 + '</p>' + wideBtn27('big') + '</div>';
+    /* p1exp99: on the accumulated view this row keeps
+       the count only (the user's decision, 2026-12-22).
+       The wide button on the row belongs to the big
+       table, whose box is not built on this view, so
+       there it opened nothing, and the sort sentence
+       speaks of the big table's column headings. Both
+       go, on this view only; the count itself stays,
+       in the same words. The big-table view keeps the
+       row, the button and the sentence exactly as
+       they were. */
+    if (p.view === 'small') {
+      var cntOnly99 = (en27() ? ('Showing ' + disp.length + ' motors (' + cur27.sel.length + ' selected).') : ('表示中 ' + disp.length + ' 件（選択したモーター ' + cur27.sel.length + ' 件）'));
+      h = '<p class="mt27-sub" style="margin-bottom:6px">' + cntOnly99 + '</p>';
+    }
     if (!disp.length) return h + '<p class="mt27-empty">' + T27('条件に合うモーターがありません。絞り込みの範囲を広げてください。', 'No motors match the filters. Widen the filter ranges.') + '</p>';
     var thead = '<tr><th>' + T27('名前', 'Name') + '</th>' + cols.map(function (c) {
       var head = colHead27(c) + (c.dynV ? '<br><span class="mt27-unit">' + p.convV.toFixed(1) + 'V</span>' : '');
-      var sorted = ui27.sortKey === c.key;
-      var arr = sorted ? (ui27.sortDir === 1 ? '▲' : '▼') : '↕';
+      /* p1exp100: the big table's headings sit on one
+         line (the user's decision, 2026-12-22: the font
+         may go smaller, the line breaks go). The words
+         themselves are unchanged; the breaks inside the
+         heading are joined -- a space before a unit
+         span and after a Latin word, nothing between
+         Japanese words. This thead is composed only
+         for the big table; the small tables compose
+         their own heads and keep theirs. */
+      head = head.replace(/<br><span class="mt27-unit">/g, ' <span class="mt27-unit">').replace(/([A-Za-z])<br>/g, '$1 ').replace(/<br>/g, '');
+      var sorted = (ui27.sortKey || 'convRpm') === c.key;
+      var arr = sorted ? ((ui27.sortKey ? ui27.sortDir : -1) === 1 ? '▲' : '▼') : '↕';
       return '<th class="mt27-hashelp"><button type="button" class="mt27-sort" data-mt27-sort="' + c.key + '">' + head + ' <span class="arr">' + arr + '</span></button> ' + helpHtml27() + '<span class="mt27-pop" hidden>' + esc27(colHelp27(c)) + '</span></th>';
     }).join('') + '</tr>';
+    var topVal = null;
+    disp.forEach(function (x) { if (x.agg.convRpm != null && (topVal == null || x.agg.convRpm > topVal)) topVal = x.agg.convRpm; });
     var tbody = disp.map(function (x) {
+      var isTop = topVal != null && x.agg.convRpm === topVal;
       var tds = cols.map(function (c) {
         if (c.key === 'selector') return '<td class="mt27-sel"><input type="text" class="mt27-sel-input" data-kidx="' + x.row.idx + '" value="' + esc27(store27.selector[x.row.key] || '') + '" placeholder="' + T27('自由記入', 'Free text') + '"></td>';
+        if (c.key === 'convRpm' && isTop) return '<td class="mt27-best">' + mt27Cell(c.key, x.agg) + '</td>';
         return '<td>' + mt27Cell(c.key, x.agg) + '</td>';
       }).join('');
-      return '<tr><td>' + esc27(x.row.dispName) + '</td>' + tds + '</tr>';
+      return '<tr' + (isTop ? ' class="mt27-rank1"' : '') + '><td>' + esc27(x.row.dispName) + '</td>' + tds + '</tr>';
     }).join('');
     if (p.view === 'small') {
       var shown = mt27ShownDisp();
@@ -71143,21 +71721,23 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         return '<label><input type="checkbox" class="mt27-gpick-check" data-kidx="' + x.row.idx + '"' + (!store27.graphOff[x.row.key] ? ' checked' : '') + '>' + esc27(x.row.dispName) + '</label>';
       }).join('');
       var series = series27().filter(function (s) { return shownKeys[s.key]; });
-      var h2 = '<div class="mt27-flabel">' + T27('表とグラフに出すモーター', 'Motors for the table and graph') + '</div><div class="mt27-gpick">' + pick + '</div>';
+      var h2 = mt27FoldHtml('gpick', T27('表とグラフに出すモーター', 'Motors for the table and graph'), shown.length + (en27() ? ' motors' : '件'), ui27.gpickOpen, '<div class="mt27-gpick" style="margin-bottom:0">' + pick + '</div>');
       if (series.length) {
-        h2 += trendsHtml27(series) + chartHtml27(series);
+        h2 += trendsHtml27(series) + mt27SubhRow27(T27('蓄積の折れ線グラフ', 'Accumulation line graph'), 'chart') + chartHtml27(series);
       } else {
-        h2 += '<p class="mt27-empty">' + T27('まだ蓄積がありません。この小さい表が表示されるたびに記録が残り、折れ線グラフが伸びていきます。', 'No records yet. Each time this small table is shown, a record is kept and the line graph grows.') + '</p>';
+        h2 += '<p class="mt27-empty">' + T27('まだ蓄積がありません。この画面が表示されるたびに記録が残り、折れ線グラフが伸びていきます。', 'No records yet. Each time this view is shown, a record is kept and the line graph grows.') + '</p>';
       }
       var mini = shown.map(function (x) {
         return '<tr><td>' + esc27(x.row.dispName) + '</td><td>' + fmtInt27(x.agg.convRpm) + '</td><td>' + fmt27(x.agg.ampNoLoad, 2) + '</td></tr>';
       }).join('');
-      h2 += '<h4 class="mt27-h" style="font-size:13.5px">' + T27('小さい表（グラフを作るための数値置き場）', 'Small table (the numbers store for the graph)') + '</h4>'
-        + '<div class="mt27-scroll"><table class="mt27-table"><thead><tr><th>' + T27('名前', 'Name') + '</th><th>' + T27('変換RPM', 'Converted RPM') + '<br><span class="mt27-unit">' + p.convV.toFixed(1) + 'V</span></th><th>' + T27('負荷なし', 'No-load') + '<br><span class="mt27-unit">A</span></th></tr></thead><tbody>' + mini + '</tbody></table></div>'
-        + '<p class="mt27-sub">' + T27('この小さい表が表示されるたびに、下の「蓄積の記録」にその時点の内容が残ります。', 'Each time this small table is shown, its contents are kept in the records below.') + '</p>';
+      var miniBody98 = '<div class="mt27-cntrow">' + wideBtn27('mini') + '</div>'
+        + '<div class="mt27-scroll" data-mt27-box="mini"><table class="mt27-table"><thead><tr><th>' + T27('名前', 'Name') + '</th><th>' + T27('変換RPM', 'Converted RPM') + '<br><span class="mt27-unit">' + p.convV.toFixed(1) + 'V</span></th><th>' + T27('負荷なし', 'No-load') + '<br><span class="mt27-unit">A</span></th></tr></thead><tbody>' + mini + '</tbody></table></div>'
+        + '<p class="mt27-sub">' + T27('この画面が表示されるたびに、下の「蓄積の記録」にその時点の内容が残ります。', 'Each time this view is shown, its contents are kept in the records below.') + '</p>';
+      h2 += mt27FoldHtml('minit', T27('いまの数値（グラフの元になる数値）', 'Current values (the numbers behind the graph)'), shown.length + (en27() ? ' motors' : ' 件'), ui27.foldMiniT, ui27.foldMiniT ? miniBody98 : '');
       return h + h2 + historyHtml27();
     }
-    return h + '<div class="mt27-scroll"><table class="mt27-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table></div>';
+    var bigBox98 = '<div class="mt27-scroll" data-mt27-box="big"><table class="mt27-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table></div>';
+    return mt27FoldHtml('bigt', T27('大きな表（項目の表）', 'Big table (items)'), disp.length + (en27() ? ' motors' : ' 件'), ui27.foldBigT, ui27.foldBigT ? (h + bigBox98) : '');
   }
   function series27() {
     var byKey = {}, order = [];
@@ -71172,8 +71752,15 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
     order.forEach(function (k, i) { var s = byKey[k]; s.pts.sort(function (a, b) { return a[0] - b[0]; }); s.color = COLORS27[i % COLORS27.length]; out.push(s); });
     return out;
   }
-  function chartHtml27(series) {
-    var W = 640, H = 280, L = 66, R = 16, T = 14, B = 30, xw = W - L - R, yh = H - T - B;
+  function chartHtml27(series, wOpt, labOpt) {
+    /* p1exp97: the width and the date-label cap are
+       parameters so the full-screen copy can be drawn
+       at the layer's real width with more date
+       labels. The defaults are the long-standing
+       values, so the normal display is exactly what
+       it was. Height, margins, text, points and line
+       width never change. */
+    var W = wOpt || 640, H = 280, L = 66, R = 16, T = 14, B = 30, xw = W - L - R, yh = H - T - B;
     var tsSet = {};
     series.forEach(function (s) { s.pts.forEach(function (p) { tsSet[p[0]] = 1; }); });
     var tsList = Object.keys(tsSet).map(Number).sort(function (a, b) { return a - b; });
@@ -71182,7 +71769,11 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
     series.forEach(function (s) { s.pts.forEach(function (p) { if (lo == null || p[1] < lo) lo = p[1]; if (hi == null || p[1] > hi) hi = p[1]; }); });
     if (lo == null) { lo = 0; hi = 1; }
     var pad = Math.max((hi - lo) * 0.08, 200); lo -= pad; hi += pad;
-    function X(ts) { return tsList.length <= 1 ? L + xw / 2 : L + rank[ts] / (tsList.length - 1) * xw; }
+    /* p1exp95: the horizontal axis is the measurement date.
+       Points are positioned in proportion to the date, not
+       spaced by record order. */
+    var tMin27 = tsList.length ? tsList[0] : 0, tMax27 = tsList.length ? tsList[tsList.length - 1] : 0;
+    function X(ts) { return (tsList.length <= 1 || !(tMax27 > tMin27)) ? L + xw / 2 : L + (ts - tMin27) / (tMax27 - tMin27) * xw; }
     function Y(v) { return T + (1 - (v - lo) / (hi - lo)) * yh; }
     var g = '';
     for (var i = 0; i <= 4; i++) {
@@ -71196,12 +71787,19 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
       return line + circles;
     }).join('');
     var legend = series.map(function (s) { return '<span><span class="sw" style="background:' + s.color + '"></span>' + esc27(s.name) + '</span>'; }).join('');
-    return '<svg class="mt27-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T27('変換RPMの蓄積グラフ', 'Accumulated converted RPM graph') + '">' + g + lines + '</svg><div class="mt27-legend">' + legend + '</div>';
+    var xlStep = Math.max(1, Math.ceil(tsList.length / (labOpt || 6)));
+    var xl = tsList.map(function (t, i) {
+      if (i % xlStep !== 0 && i !== tsList.length - 1) return '';
+      var d = new Date(t), x = X(t);
+      var lb = ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2);
+      return '<line x1="' + x.toFixed(1) + '" y1="' + (T + yh) + '" x2="' + x.toFixed(1) + '" y2="' + (T + yh + 6) + '" stroke="rgba(127,127,127,.6)" stroke-width="1"/><text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="currentColor">' + lb + '</text>';
+    }).join('');
+    return '<svg class="mt27-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T27('変換RPMの蓄積グラフ', 'Accumulated converted RPM graph') + '">' + g + xl + lines + '</svg><div class="mt27-legend">' + legend + '</div>';
   }
   function historyHtml27() {
     var snaps = store27.snaps;
     if (!snaps.length) return '';
-    var h = '<h4 class="mt27-h" style="font-size:13.5px">' + T27('蓄積の記録', 'Accumulation records') + '</h4>';
+    var h = mt27SubhRow27(T27('蓄積の記録', 'Accumulation records'), 'hist');
     if (snaps.length) {
       var keys = [], seen = {};
       snaps.forEach(function (s) { Object.keys(s.vals || {}).forEach(function (k) { if (!seen[k]) { seen[k] = 1; keys.push(k); } }); });
@@ -71219,52 +71817,230 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         }).join('');
         return '<tr><td>' + ds + '</td><td>' + (s.convV != null ? s.convV.toFixed(1) + 'V' : '―') + '</td>' + cells + '</tr>';
       }).join('');
-      h += '<div class="mt27-scroll"><table class="mt27-table"><thead><tr><th>' + T27('表示した日時', 'Date shown') + '</th><th>' + T27('変換V', 'Conv. V') + '</th>' + head2 + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+      h += '<div class="mt27-scroll" data-mt27-box="hist"><table class="mt27-table"><thead><tr><th>' + T27('表示した日時', 'Date shown') + '</th><th>' + T27('変換V', 'Conv. V') + '</th>' + head2 + '</tr></thead><tbody>' + body + '</tbody></table></div>';
     }
     return h;
   }
   function trendsHtml27(series) {
-    var trends = series.filter(function (s) { return s.pts.length >= 2; }).map(function (s) {
-      var d = s.pts[s.pts.length - 1][1] - s.pts[0][1];
-      var w = Math.abs(d) < 1 ? T27('→ ほぼ変わりません', '\u2192 about the same') : (d > 0 ? T27('▲ 上がっています', '\u25b2 going up') : T27('▼ 下がっています', '\u25bc going down'));
-      return en27() ? (esc27(s.name) + ' is ' + w + ' (' + (d > 0 ? '+' : '') + fmtInt27(d) + ' RPM)') : (esc27(s.name) + ' は ' + w + '（' + (d > 0 ? '+' : '') + fmtInt27(d) + ' RPM）');
+    var rows = series.filter(function (s) { return s.pts.length >= 2; }).map(function (s) {
+      var first = s.pts[0][1], last = s.pts[s.pts.length - 1][1], d = last - first;
+      var cls = Math.abs(d) < 1 ? 'same' : (d > 0 ? 'up' : 'down');
+      var mark = cls === 'same' ? '\u2192' : (cls === 'up' ? '\u25b2' : '\u25bc');
+      var dtxt = mark + ' ' + (d > 0 ? '+' : '') + fmtInt27(d);
+      return '<tr><td><span class="sw" style="background:' + s.color + '"></span>' + esc27(s.name) + '</td><td>' + fmtInt27(first) + '</td><td>' + fmtInt27(last) + '</td><td class="mt27-tdiff ' + cls + '">' + dtxt + '</td></tr>';
     });
-    return trends.length ? '<p class="mt27-sub">' + (en27() ? ('First vs latest record: ' + trends.join(' / ') + '.') : ('蓄積の最初と最後の比べ方：' + trends.join('／') + '。')) + '</p>' : '';
+    if (!rows.length) return '';
+    var trendBody98 = '<div class="mt27-cntrow">' + wideBtn27('trend') + '</div>'
+      + '<div class="mt27-trend" data-mt27-box="trend"><table class="mt27-table"><thead><tr><th>' + T27('名前', 'Name') + '</th><th>' + T27('最初', 'First') + '<br><span class="mt27-unit">' + T27('変換RPM', 'Converted RPM') + '</span></th><th>' + T27('最後', 'Last') + '<br><span class="mt27-unit">' + T27('変換RPM', 'Converted RPM') + '</span></th><th>' + T27('差', 'Difference') + '<br><span class="mt27-unit">RPM</span></th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+      + '<p class="mt27-sub">' + T27('下がったときは ▼ を青で、ほぼ変わらないときは → をグレーで出します。', 'A fall is shown with a blue \u25bc, and almost no change with a grey \u2192.') + '</p>';
+    return mt27FoldHtml('trendt', T27('蓄積の最初と最後', 'First and latest records'), rows.length + (en27() ? ' motors' : ' 件'), ui27.foldTrendT, ui27.foldTrendT ? trendBody98 : '');
   }
-  function scr3Html() {
+  function mainHtml27(rows) {
     var p = store27.prefs, f = cur27.filt, b = cur27.bounds;
-    var filtHtml = '';
+    var filtBody = '';
     if (ui27.filtersOpen) {
-      filtHtml = '<div class="mt27-filt">'
-        + '<div class="mt27-filtgroup mt27-voltgroup"><div class="mt27-flabel">' + T27('変換するボルト数：', 'Convert to (V): ') + '<span id="mt27VoltVal">' + p.convV.toFixed(1) + ' V</span></div><input type="range" class="mt27-range" id="mt27VoltRange" min="0.5" max="5" step="0.1" value="' + p.convV + '" aria-label="' + T27('変換するボルト数', 'Conversion voltage') + '"></div>'
+      filtBody = '<div class="mt27-filtgroup mt27-voltgroup"><div class="mt27-flabel">' + T27('変換するボルト数：', 'Convert to (V): ') + '<span id="mt27VoltVal">' + p.convV.toFixed(1) + ' V</span></div><input type="range" class="mt27-range" id="mt27VoltRange" min="0.5" max="5" step="0.1" value="' + p.convV + '" aria-label="' + T27('変換するボルト数', 'Conversion voltage') + '"></div>'
         + filtGroupHtml('rpm', T27('RPMの範囲（RPM AVE）', 'RPM range (RPM AVE)'), b.rpm, f.rpmLo, f.rpmHi, 100, fmtInt27)
         + filtGroupHtml('amp', T27('測定後のアンペアの範囲（負荷なしアンペア）', 'Amp range (no-load amps)'), b.amp, f.ampLo, f.ampHi, 0.01, function (v) { return v.toFixed(2); })
-        + filtGroupHtml('conv', T27('変換RPMの範囲', 'Converted RPM range'), b.conv, f.convLo, f.convHi, 100, fmtInt27)
-        + '</div>';
+        + filtGroupHtml('conv', T27('変換RPMの範囲', 'Converted RPM range'), b.conv, f.convLo, f.convHi, 100, fmtInt27);
     }
-    return '<section class="mt27-card"><h3 class="mt27-h">' + T27('3. 表を確認する', '3. Check the table') + '</h3>'
-      + '<p class="mt27-sub">' + (en27() ? ('Premise: tire diameter ' + p.tire.toFixed(1) + ' mm, gear ratio ' + gearLabel27(p.gear) + ', calculated at ' + p.convV.toFixed(1) + ' V.') : ('前提：タイヤ径 ' + p.tire.toFixed(1) + ' mm、ギヤ比 ' + gearLabel27(p.gear) + '、変換 ' + p.convV.toFixed(1) + ' V で計算しています。')) + '</p>'
-      + '<p class="mt27-note">' + T27('実質トルクは Kt に測定時アンペアを掛けて計算しています。実質トルクは、どの電流を使うかで変わります。負荷なしアンペアで出すと、負荷なしのトルクの目安になります。', 'Effective torque is calculated as Kt \u00d7 the measured amps. It changes with which current is used; with the no-load amps it is a guide to the no-load torque.') + '</p>'
-      + '<div class="mt27-viewsw" role="tablist"><button type="button" class="mt27-viewbtn" data-mt27-view="big" aria-selected="' + (p.view !== 'small') + '">' + T27('大きな表（項目の表）', 'Big table (items)') + '</button><button type="button" class="mt27-viewbtn" data-mt27-view="small" aria-selected="' + (p.view === 'small') + '">' + T27('小さい表（変換ボルト軸）', 'Small table (conversion-voltage axis)') + '</button></div>'
-      + '<div class="mt27-row" style="margin-bottom:10px"><button type="button" class="mt27-mini" id="mt27FilterToggle" aria-expanded="' + ui27.filtersOpen + '">' + T27('絞り込み（全てスライダー）', 'Filters (all sliders)') + (ui27.filtersOpen ? T27('（開いています）', ' (open)') : T27('（閉じています）', ' (closed)')) + '</button></div>'
-      + filtHtml
+    var selCount = rows.filter(function (r) { return !store27.motorOff[r.key]; }).length;
+    ui27.selCount = selCount;
+    var card = '<section class="mt27-card">'
+
+      + '<div class="mt27-viewsw" role="tablist"><button type="button" class="mt27-viewbtn" data-mt27-view="big" aria-selected="' + (p.view !== 'small') + '">' + T27('大きな表（項目の表）', 'Big table (items)') + '</button><button type="button" class="mt27-viewbtn" data-mt27-view="small" aria-selected="' + (p.view === 'small') + '">' + T27('蓄積グラフと記録', 'Accumulation graph and records') + '</button></div>'
       + '<div id="mt27TableZone">' + tableZoneHtml() + '</div>'
-      + '<p class="mt27-sub">' + T27('加速度の前提：記録は音を拾ってから始まるため、完全に止まった所からではなく、記録に残った範囲での加速度です。', 'Acceleration premise: recording starts after the sound is picked up, so this is acceleration within the recorded range, not from a complete standstill.') + '</p>'
-      + '<div class="mt27-row"><button type="button" class="mt27-back" data-mt27-step="1">' + T27('項目を選び直す', 'Choose items again') + '</button><button type="button" class="mt27-back" data-mt27-step="2">' + T27('タイヤ径・ギヤ比・モーターを選び直す', 'Choose tire, gear and motors again') + '</button></div></section>';
+      + '<p class="mt27-sub">' + T27('加速度の前提：記録は音を拾ってから始まるため、完全に止まった所からではなく、記録に残った範囲での加速度です。', 'Acceleration premise: recording starts after the sound is picked up, so this is acceleration within the recorded range, not from a complete standstill.') + '</p></section>';
+    var folds = '<div class="mt27-secttl">' + T27('選び直す（普段は閉じたまま）', 'Change the selection (usually left closed)') + '</div>'
+      + mt27FoldHtml('items', T27('表示項目を選ぶ', 'Select display items'), mt27ItemsSumText(), ui27.foldItems, ui27.foldItems ? scr1BodyHtml() : '')
+      + mt27FoldHtml('cond', T27('タイヤ径・ギヤ比・モーターを選ぶ', 'Tire diameter, gear ratio and motors'), mt27CondSumText(selCount), ui27.foldCond, ui27.foldCond ? scr2BodyHtml(rows) : '')
+      + mt27FoldHtml('filt', T27('絞り込み（全てスライダー）', 'Filters (all sliders)'), ui27.filtersOpen ? T27('開いています', 'Open') : T27('閉じています', 'Closed'), ui27.filtersOpen, filtBody);
+    return mt27PurposeHtml() + card + folds;
+  }
+
+  /* ---- p1exp97: the full-screen form (decided) ----
+     One shared layer. Tables: their own scroll box
+     moves into the layer and back -- nothing is
+     rebuilt, so the sort state, the sticky first
+     column and the scroll positions come along.
+     Chart: a fresh copy drawn at the layer's width;
+     the original is never touched, and the copy is
+     generated by chartHtml27 alone, never through
+     the whole-panel render path, so opening or
+     closing the full screen cannot record a
+     snapshot. */
+  var fs27 = null;
+  var FS_TITLES27 = {
+    big: ['大きな表（項目の表）', 'Big table (items)'],
+    trend: ['蓄積の最初と最後', 'First and latest records'],
+    chart: ['蓄積の折れ線グラフ', 'Accumulation line graph'],
+    mini: ['いまの数値（グラフの元になる数値）', 'Current values (the numbers behind the graph)'],
+    hist: ['蓄積の記録', 'Accumulation records']
+  };
+  function fsTitle27(kind) { var t = FS_TITLES27[kind]; return t ? T27(t[0], t[1]) : ''; }
+  function fsLayer27() {
+    var el = document.getElementById('mt27FsLayer');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'mt27FsLayer';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.innerHTML = '<div class="mt27-fsbar"><span class="mt27-fstitle" id="mt27FsTitle"></span><button type="button" class="mt27-fsclose" id="mt27FsClose"></button></div><div class="mt27-fsbody" id="mt27FsBody"></div><button type="button" class="mt27-fsfab" id="mt27FsFab" aria-label="Close">✕</button>';
+    /* the layer lives at body level (see R0): inside
+       the analysis wrap it could never paint above
+       the floating shell buttons. */
+    document.body.appendChild(el);
+    el.querySelector('#mt27FsClose').addEventListener('click', function () { fsClose27(); });
+    /* p1exp98: the rescue close (the round button at
+       the layer's bottom-right corner) runs the very
+       same close, and so does the Escape key. */
+    el.querySelector('#mt27FsFab').addEventListener('click', function () { fsClose27(); });
+    document.addEventListener('keydown', function (ev) {
+      if (fs27 && ev.key === 'Escape') fsClose27();
+    });
+    /* the moved box leaves the panel's delegated
+       events behind: mirror the few controls that
+       live inside the boxes (sort headings, selector
+       inputs, help buttons). */
+    el.addEventListener('click', function (ev) {
+      var t = ev.target.closest('[data-mt27-sort]');
+      if (t) { fsSort27(t.getAttribute('data-mt27-sort')); return; }
+      t = ev.target.closest('[data-mt27-help]');
+      if (t) {
+        var scope = t.closest('.mt27-check, .mt27-motoritem, .mt27-field, th') || t.parentElement;
+        var pop = scope ? scope.querySelector('.mt27-pop') : null;
+        if (pop) pop.hidden = !pop.hidden;
+        return;
+      }
+    });
+    el.addEventListener('change', function (ev) { fsSelInput27(ev.target, false); });
+    el.addEventListener('input', function (ev) { fsSelInput27(ev.target, true); });
+    window.addEventListener('resize', function () {
+      if (fs27 && fs27.kind === 'chart') fsDrawChart27();
+    });
+    return el;
+  }
+  function fsSelInput27(el, isInput) {
+    if (!el || !el.classList || !el.classList.contains('mt27-sel-input')) return;
+    var key = mt27KeyOfIdx(el.getAttribute('data-kidx'));
+    if (!key) return;
+    store27.selector[key] = el.value; save27();
+    if (!isInput) {
+      panel27.querySelectorAll('.mt27-sel-input').forEach(function (inp) {
+        if (inp !== el && inp.getAttribute('data-kidx') === el.getAttribute('data-kidx')) inp.value = el.value;
+      });
+    }
+  }
+  function fsChartSeries27() {
+    var shown = mt27ShownDisp();
+    var keys = {};
+    shown.forEach(function (x) { keys[x.row.key] = 1; });
+    return series27().filter(function (s) { return keys[s.key]; });
+  }
+  function fsDrawChart27() {
+    var body = document.getElementById('mt27FsBody');
+    if (!body || !fs27 || fs27.kind !== 'chart') return;
+    var box = body.querySelector('.mt27-fschart');
+    if (!box) { box = document.createElement('div'); box.className = 'mt27-fschart'; body.appendChild(box); }
+    box.innerHTML = chartHtml27(fs27.series, box.clientWidth || 640, 12);
+  }
+  function fsOpen27(kind) {
+    if (fs27) return;
+    var layer = fsLayer27();
+    var body = document.getElementById('mt27FsBody');
+    var title = document.getElementById('mt27FsTitle');
+    var cb = layer.querySelector('#mt27FsClose');
+    if (cb) cb.textContent = T27('閉じる', 'Close');
+    var fb98 = layer.querySelector('#mt27FsFab');
+    if (fb98) fb98.setAttribute('aria-label', T27('閉じる', 'Close'));
+    if (kind === 'chart') {
+      var series = fsChartSeries27();
+      if (!series.length) return;
+      fs27 = { kind: 'chart', series: series };
+      title.textContent = fsTitle27('chart');
+      layer.classList.add('open');
+      fsDrawChart27();
+      return;
+    }
+    var box = panel27.querySelector('[data-mt27-box="' + kind + '"]');
+    if (!box) return;
+    var marker = document.createComment('mt27fs-home');
+    var saved = { left: box.scrollLeft, top: box.scrollTop };
+    box.parentNode.insertBefore(marker, box);
+    body.appendChild(box);
+    var wrap = document.getElementById('shellAnalysisWrap');
+    var wrapOf = wrap ? wrap.style.overflow : '';
+    if (wrap) wrap.style.overflow = 'hidden';
+    fs27 = { kind: kind, box: box, marker: marker, saved: saved, wrapOf: wrapOf };
+    title.textContent = fsTitle27(kind);
+    layer.classList.add('open');
+    /* the scroll position is restored only after the
+       layer is shown: while it is display:none the
+       box has no scrolling area and the values would
+       be dropped. */
+    box.scrollLeft = saved.left; box.scrollTop = saved.top;
+  }
+  function fsRestoreWrap27() {
+    var wrap = document.getElementById('shellAnalysisWrap');
+    if (wrap && fs27 && typeof fs27.wrapOf === 'string') wrap.style.overflow = fs27.wrapOf;
+  }
+  function fsClose27() {
+    if (!fs27) return;
+    var layer = document.getElementById('mt27FsLayer');
+    var body = document.getElementById('mt27FsBody');
+    if (fs27.kind === 'chart') {
+      if (body) body.innerHTML = '';
+    } else if (fs27.box && fs27.marker && fs27.marker.parentNode) {
+      fs27.marker.parentNode.insertBefore(fs27.box, fs27.marker);
+      fs27.marker.parentNode.removeChild(fs27.marker);
+      fs27.box.scrollLeft = fs27.saved.left; fs27.box.scrollTop = fs27.saved.top;
+    } else if (fs27.box && fs27.box.parentNode) {
+      fs27.box.parentNode.removeChild(fs27.box);
+    }
+    fsRestoreWrap27();
+    fs27 = null;
+    if (layer) layer.classList.remove('open');
+  }
+  /* sorting from inside the full screen: close
+     (which puts the box home), run the panel's own
+     sort through its normal refresh, then reopen on
+     the rebuilt box. One tap, no flicker: the layer
+     hides and shows inside the same task. */
+  function fsSort27(key) {
+    if (!fs27 || fs27.kind !== 'big') return;
+    var kind = fs27.kind;
+    fsClose27();
+    if (ui27.sortKey === key) ui27.sortDir = ui27.sortDir * -1;
+    else { ui27.sortKey = key; ui27.sortDir = -1; }
+    mt27RefreshTableZone();
+    fsOpen27(kind);
+  }
+  /* guard: a panel re-render replaces the zone the
+     moved box came from. If a full screen is open at
+     that moment, drop it first, so no stale box is
+     left behind in the layer (the render rebuilds
+     the box in its home). */
+  function fsDropIfOpen27() {
+    if (!fs27) return;
+    var layer = document.getElementById('mt27FsLayer');
+    var body = document.getElementById('mt27FsBody');
+    if (body) body.innerHTML = '';
+    fsRestoreWrap27();
+    fs27 = null;
+    if (layer) layer.classList.remove('open');
   }
 
   /* ---- render / navigation ---- */
   var panel27 = document.getElementById('anPanelTable');
   function mt27Render() {
     if (!panel27) return;
+    fsDropIfOpen27();
     var rows = mt27Rows();
-    var h = stepsHtml27();
-    if (ui27.screen === 1) h += scr1Html();
-    else if (ui27.screen === 2) h += scr2Html(rows);
-    else { mt27Prepare3(rows); h += scr3Html(); }
-    panel27.innerHTML = h;
+    mt27Prepare3(rows);
+    panel27.innerHTML = mainHtml27(rows);
   }
   function mt27RefreshTableZone() {
+    fsDropIfOpen27();
     mt27ComputeDisp();
     var z = document.getElementById('mt27TableZone');
     if (z) z.innerHTML = tableZoneHtml();
@@ -71273,11 +72049,8 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
     if (store27.prefs.view === 'small') mt27RefreshTableZone();
   }
   function mt27Displayed() { if (store27.prefs.view === 'small') mt27TrySnapshot(); mt27RefreshAccum(); }
-  function mt27Go(n) {
-    ui27.screen = n;
-    mt27Render();
-    if (n === 3) mt27Displayed();
-  }
+  /* p1exp95: mt27Go (the step-screen navigation) is gone
+     with the screens; the panel is a single screen now. */
   function mt27SyncFilterControls() {
     if (!cur27 || !panel27) return;
     var b = cur27.bounds, f = cur27.filt;
@@ -71310,8 +72083,8 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
   if (panel27) {
     panel27.addEventListener('click', function (ev) {
       var t;
-      t = ev.target.closest('[data-mt27-step]');
-      if (t) { mt27Go(parseInt(t.getAttribute('data-mt27-step'), 10)); return; }
+      /* p1exp95: the step buttons are gone; nothing navigates
+         by screen number any more. */
       t = ev.target.closest('[data-mt27-help]');
       if (t) {
         var scope = t.closest('.mt27-check, .mt27-motoritem, .mt27-field, th') || t.parentElement;
@@ -71352,7 +72125,21 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         mt27RefreshTableZone();
         return;
       }
-      if (ev.target.closest('#mt27FilterToggle')) { ui27.filtersOpen = !ui27.filtersOpen; mt27Render(); return; }
+      t = ev.target.closest('[data-mt27-fold]');
+      if (t) {
+        var fk = t.getAttribute('data-mt27-fold');
+        if (fk === 'items') ui27.foldItems = !ui27.foldItems;
+        else if (fk === 'cond') ui27.foldCond = !ui27.foldCond;
+        else if (fk === 'filt') ui27.filtersOpen = !ui27.filtersOpen;
+        else if (fk === 'gpick') ui27.gpickOpen = !ui27.gpickOpen;
+        else if (fk === 'bigt') ui27.foldBigT = !ui27.foldBigT;
+        else if (fk === 'minit') ui27.foldMiniT = !ui27.foldMiniT;
+        else if (fk === 'trendt') ui27.foldTrendT = !ui27.foldTrendT;
+        if (fk === 'gpick' || fk === 'bigt' || fk === 'minit' || fk === 'trendt') mt27RefreshTableZone(); else mt27Render();
+        return;
+      }
+      t = ev.target.closest('[data-mt27-wide]');
+      if (t) { fsOpen27(t.getAttribute('data-mt27-wide')); return; }
       t = ev.target.closest('[data-mt27-view]');
       if (t) {
         store27.prefs.view = t.getAttribute('data-mt27-view') === 'small' ? 'small' : 'big';
@@ -71371,6 +72158,9 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         store27.prefs.cols = keys; save27();
         var cc = document.getElementById('mt27ColCount');
         if (cc) cc.textContent = keys.length + ' / ' + COLS27.length + (en27() ? ' items' : ' 項目');
+        var si = document.getElementById('mt27Sum-items');
+        if (si) si.textContent = mt27ItemsSumText();
+        mt27RefreshTableZone();
         return;
       }
       if (el.classList.contains('mt27-motor-check')) {
@@ -71380,7 +72170,14 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         save27();
         var rows = mt27Rows();
         var sc = document.getElementById('mt27SelCount');
-        if (sc) sc.textContent = rows.filter(function (r) { return !store27.motorOff[r.key]; }).length;
+        ui27.selCount = rows.filter(function (r) { return !store27.motorOff[r.key]; }).length;
+        if (sc) sc.textContent = ui27.selCount;
+        mt27SyncCondSum();
+        /* the selected set itself changed: rebuild it before
+           redisplaying (mt27ComputeDisp alone filters the
+           previously built set). */
+        if (cur27) mt27Prepare3(cur27.rows);
+        mt27RefreshTableZone();
         var row2 = rows[parseInt(el.getAttribute('data-kidx'), 10)];
         if (row2) {
           panel27.querySelectorAll('[data-mt27-group]').forEach(function (btn) {
@@ -71399,6 +72196,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         mt27SetConvV(isFinite(v) ? v : 3.0);
         return;
       }
+      if (el.id === 'mt27Tire') { if (cur27) mt27Prepare3(cur27.rows); mt27RefreshTableZone(); return; }
       if (el.classList.contains('mt27-gpick-check')) {
         var gk = mt27KeyOfIdx(el.getAttribute('data-kidx'));
         if (!gk) return;
@@ -71428,8 +72226,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
           ui27.filt = null;
           if (cur27) {
             mt27Prepare3(cur27.rows);
-            var z = document.getElementById('mt27TableZone');
-            if (z) z.innerHTML = tableZoneHtml();
+            mt27RefreshTableZone();
             mt27SyncFilterControls();
           }
           var vl = document.getElementById('mt27VoltVal');
@@ -71441,6 +72238,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         store27.prefs.tire = parseFloat(el.value);
         var tv = document.getElementById('mt27TireVal');
         if (tv) tv.textContent = store27.prefs.tire.toFixed(1) + ' mm';
+        mt27SyncCondSum();
         save27();
         return;
       }
@@ -71843,6 +72641,7 @@ window.__p1exp31 = true;
   var RAW_PREFIX = 'rpmMagRaw:';
   var RECORDS_KEY = 'rpmMagRecords';
   var VIEW_KEY = 'rpmMagViewUnit';
+  var RETURN_KEY = 'rpmMagReturnNote';
   var UNITS_KEY = 'shellLedgerUnits';
   function en32() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
   function T32(ja, en) { return en32() ? en : ja; }
@@ -71928,9 +72727,20 @@ window.__p1exp31 = true;
     meta.unitId = unit.id;
     meta.motorName = unit.name || '';
     meta.motorType = unit.motor || '';
-    return finishPending(meta, p.raw.csv, unit.name || '（名称なし）', unit.motor || '',
-      T32('磁力の生データを、' + (unit.name || '（名称なし）') + '（' + (unit.motor || '') + '）に登録しました。',
-          'Registered the magnetism raw data to ' + (unit.name || '(no name)') + ' (' + (unit.motor || '') + ').'));
+    var ok = finishPending(meta, p.raw.csv, unit.name || '（名称なし）', unit.motor || '',
+      T32('磁力の生データを、' + (unit.name || '（名称なし）') + '（' + (unit.motor || '') + '）に登録しました。磁力計測に戻ります。',
+          'Registered the magnetism raw data to ' + (unit.name || '(no name)') + ' (' + (unit.motor || '') + '). Returning to the magnetometer.'));
+    if (ok) {
+      // Form 1 (the user's decision, 2026-12-21): this registration
+      // is the magnetometer page's round trip, so leave that page a
+      // note naming the motor the data was saved to, and go back to
+      // it on our own. When saving failed (storage full),
+      // finishPending has already shown why and kept the pending
+      // set; we stay here and no return happens.
+      try { localStorage.setItem(RETURN_KEY, JSON.stringify({ name: unit.name || '', type: unit.motor || '', unitId: unit.id, ts: Date.now() })); } catch (e) {}
+      setTimeout(function () { location.href = 'magnetometer.html'; }, 1800);
+    }
+    return ok;
   }
   function pendingToTemp() {
     var p = readPending();
@@ -72049,6 +72859,20 @@ window.__p1exp84 = true;
 window.__p1exp85 = true;
 window.__p1exp86 = true;
 window.__p1exp87 = true;
+window.__p1exp88 = true;
+window.__p1exp89 = true;
+window.__p1exp90 = true;
+window.__p1exp91 = true;
+window.__p1exp92 = true;
+window.__p1exp93 = true;
+window.__p1exp94 = true;
+window.__p1exp95 = true;
+window.__p1exp96 = true;
+window.__p1exp97 = true;
+window.__p1exp98 = true;
+window.__p1exp99 = true;
+window.__p1exp100 = true;
+window.__p1exp101 = true;
 </script>
 
 <style>
@@ -72739,6 +73563,913 @@ if (typeof document !== "undefined" && document.getElementById) {
   setInterval(sndStateTick, 120);
 }
 window.__sndPatternC = true;
+</script>
+
+<script>
+/* ===== p1exp90: sound recovery -- plan A (watchdog and
+   rebuild ladder), plan B (mid-run processing re-read),
+   plan C (record-side guard). 2026-12-21. =====
+   Plan A follows the fixed spec
+   (proactivity/sound-recovery-plan-a-spec-2026-12-21.md);
+   where the original task note and the spec differed, the
+   spec wins.
+   - The watchdog only reads. Its one side effect is
+     raising the rebuild trigger.
+   - The rebuild ladder has three stages and three caps:
+     3 consecutive failures, at least 5000 ms between
+     rebuild starts, at most 10 rebuilds in one run.
+   - Records (the MAX / MIN / AVG accumulation) are never
+     reset by a rebuild: resetSpeedAvg is not called and
+     startMic is not reused; the rebuild has its own
+     internal functions below.
+   - Every step is guarded; a failure anywhere counts as
+     one failed stage and nothing throws out of the
+     rebuild. If the user stops mid-rebuild, the rebuild
+     ends quietly at its next checkpoint and whatever was
+     half built is discarded.
+   - Detection itself (pattern C: getPrecisePeakHz and
+     the rescue) is not touched. Plan B rides the same
+     tick: the track settings are re-read about once a
+     second; a mid-run flip of processing to ON raises
+     the existing warning (through micDiag's own readback)
+     and also feeds the plan A trigger.
+   - Plan C is the record-side guard (sndGuardAdmit90,
+     called from loopFFT): a value at least 10% away
+     from the current stable value is treated as a new
+     stability candidate and stays out of MAX / MIN /
+     AVG until it has persisted 1500 ms (the recorded
+     range is 1.5-2 s; the lower bound is used). The
+     CURRENT display is unchanged and immediate.
+   - Plan D is NOT in this build: the record fixes only
+     the direction (loosen the harm threshold, tuned to
+     real-device sound, or judge the companion peak by
+     its height above the band floor); no concrete value
+     or form is decided there. See the build report.
+   The display wording for the rebuild states is
+   PROVISIONAL (the spec's draft wording, pending the
+   user's confirmation); only the mechanism follows the
+   spec. */
+
+var sndRec90 = {
+  runActive: false, gen: 0, state: 'idle', stage: 0,
+  consec: 0, total: 0, latched: false, stuck: false,
+  runStartAt: 0, lastStartAt: 0, lastEndAt: 0, lastEvalAt: 0,
+  lastSetReadAt: 0, deadSince: null, muteSince: null,
+  sawDet: false, prevProc: null, procFlip: false, evt: false,
+  successUntil: 0, ctxHooked: null, trkHooked: null
+};
+window.__sndRec90 = sndRec90;
+
+function sndRecText90(ja) {
+  try { if (typeof window !== 'undefined' && typeof window.tr === 'function') return window.tr(ja); } catch (e) {}
+  return ja;
+}
+function sndRecSleep90(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+function sndRecIsDemo90() { try { return (typeof demoMode !== 'undefined' && !!demoMode); } catch (e) { return false; } }
+function sndRecRunning90() { try { return (typeof running !== 'undefined' && !!running); } catch (e) { return false; } }
+function sndRecAlive90(gen) { return sndRec90.gen === gen && sndRecRunning90() && !sndRecIsDemo90(); }
+function sndRecTrack90() {
+  try {
+    if (typeof micStream === 'undefined' || !micStream || !micStream.getAudioTracks) return null;
+    var ts = micStream.getAudioTracks();
+    return (ts && ts[0]) || null;
+  } catch (e) { return null; }
+}
+function sndRecFullMax90() {
+  try {
+    if (typeof dataArray === 'undefined' || !dataArray || !dataArray.length) return 99;
+    var mx = 0;
+    for (var i = 0; i < dataArray.length; i++) if (dataArray[i] > mx) mx = dataArray[i];
+    return mx;
+  } catch (e) { return 99; }
+}
+function sndRecGum90() {
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      return function (c) { return navigator.mediaDevices.getUserMedia(c); };
+    }
+    var legacy = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+    if (legacy) return function (c) { return new Promise(function (res, rej) { legacy.call(navigator, c, res, rej); }); };
+  } catch (e) {}
+  return null;
+}
+async function sndRecAcquire90(plainOnly) {
+  var gum = sndRecGum90();
+  if (!gum) throw new Error('getUserMedia unavailable');
+  if (!plainOnly) {
+    try {
+      var s = await gum({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      return { stream: s, plain: false };
+    } catch (e1) {
+      var s2 = await gum({ audio: true });
+      return { stream: s2, plain: true };
+    }
+  }
+  var s3 = await gum({ audio: true });
+  return { stream: s3, plain: true };
+}
+function sndRecDiscardStream90(stream) {
+  try { if (stream) stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+}
+function sndRecDropStream90() {
+  try { if (typeof micStream !== 'undefined' && micStream) sndRecDiscardStream90(micStream); } catch (e) {}
+  try { micStream = null; } catch (e) {}
+  try { analyser = null; } catch (e) {}
+  try { dataArray = null; } catch (e) {}
+  try { sndRescueBreak(); } catch (e) {}
+}
+function sndRecAttach90(ctx, stream) {
+  try {
+    var src = ctx.createMediaStreamSource(stream);
+    var an = ctx.createAnalyser();
+    an.fftSize = FFT_SIZE;
+    an.smoothingTimeConstant = 0.93;
+    src.connect(an);
+    micStream = stream;
+    analyser = an;
+    dataArray = new Uint8Array(an.frequencyBinCount);
+    return true;
+  } catch (e) { return false; }
+}
+async function sndRecResumeWait90(ctx, ms) {
+  try {
+    if (ctx.state === 'suspended') {
+      var p = null;
+      try { p = ctx.resume(); } catch (e) {}
+      if (p && p.catch) p.catch(function () {});
+    }
+  } catch (e) {}
+  var t0 = performance.now();
+  while (performance.now() - t0 < ms) {
+    if (ctx.state === 'running') return true;
+    await sndRecSleep90(50);
+  }
+  return ctx.state === 'running';
+}
+function sndRecAfterAttach90(plain) {
+  try { if (typeof micDiag132 !== 'undefined') micDiag132.fallbackUsed = !!plain; } catch (e) {}
+  try { micDiagNoteSettings132(); } catch (e) {}
+  try { ignoreUntil = performance.now() + 133; } catch (e) {}
+}
+
+/* One ladder stage. Returns true when the machinery was
+   rebuilt (stream live, analyser built, context running);
+   whether sound actually came back is judged in the
+   ladder's observation window. Never throws. */
+async function sndRecStage90(stage, gen) {
+  var AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext; } catch (e) {}
+  if (!AC) return false;
+  if (stage === 1) {
+    /* stream only; the AudioContext is reused */
+    var ctx = null;
+    try { ctx = audioContext; } catch (e) {}
+    if (!ctx) return false;
+    sndRecDropStream90();
+    var acq = await sndRecAcquire90(false);
+    if (!sndRecAlive90(gen)) { sndRecDiscardStream90(acq.stream); return false; }
+    if (!sndRecAttach90(ctx, acq.stream)) { sndRecDiscardStream90(acq.stream); return false; }
+    sndRecAfterAttach90(acq.plain);
+    if (ctx.state !== 'running') {
+      var ok1 = await sndRecResumeWait90(ctx, 500);
+      if (!ok1) return false;
+    }
+    return true;
+  }
+  /* stages 2 and 3: full rebuild. The old context is
+     closed BEFORE the new one is created, so two contexts
+     are never alive at once. Until the new context is
+     assigned, the global stays null, so a stop/start in
+     between can always build fresh (the way back). */
+  var oldCtx = null;
+  try { oldCtx = audioContext; } catch (e) {}
+  sndRecDropStream90();
+  try { audioContext = null; } catch (e) {}
+  if (oldCtx) { try { await oldCtx.close(); } catch (e) {} }
+  if (!sndRecAlive90(gen)) return false;
+  var nctx = null;
+  try { nctx = new AC(); } catch (e) { return false; }
+  try { audioContext = nctx; } catch (e) {}
+  var runOk = await sndRecResumeWait90(nctx, 500);
+  if (!sndRecAlive90(gen)) return false;
+  var acq2 = await sndRecAcquire90(stage === 3);
+  if (!sndRecAlive90(gen)) { sndRecDiscardStream90(acq2.stream); return false; }
+  if (!sndRecAttach90(nctx, acq2.stream)) { sndRecDiscardStream90(acq2.stream); return false; }
+  sndRecAfterAttach90(acq2.plain);
+  return !!(runOk || nctx.state === 'running');
+}
+
+async function sndRecCooldown90(gen) {
+  while (performance.now() - sndRec90.lastStartAt < 5000) {
+    if (!sndRecAlive90(gen)) return false;
+    await sndRecSleep90(100);
+  }
+  return sndRecAlive90(gen);
+}
+
+/* The ladder: stages 1-3, an observation window of
+   2000 ms after each built stage, the three caps. Runs
+   unawaited from the tick; never rejects. */
+async function sndRecLadder90(gen, firstStage) {
+  try {
+    var stage = firstStage;
+    while (stage <= 3) {
+      if (!sndRecAlive90(gen)) { sndRec90.state = 'idle'; return; }
+      sndRec90.state = 'rebuilding'; sndRec90.stage = stage;
+      try { sndRecPaint90(); } catch (e) {}
+      sndRec90.lastStartAt = performance.now(); sndRec90.total++;
+      var built = false;
+      try { built = await sndRecStage90(stage, gen); } catch (e) { built = false; }
+      if (!sndRecAlive90(gen)) { sndRec90.state = 'idle'; return; }
+      if (built) {
+        sndRec90.state = 'observing';
+        var okAt0 = 0;
+        try { okAt0 = sndState._okAt || 0; } catch (e) {}
+        var t0 = performance.now(), ok = false;
+        while (performance.now() - t0 < 2000) {
+          if (!sndRecAlive90(gen)) { sndRec90.state = 'idle'; return; }
+          try { if (sndState._okAt && sndState._okAt > okAt0) { ok = true; break; } } catch (e) {}
+          if (sndBandMax() >= 12) { ok = true; break; }
+          await sndRecSleep90(100);
+        }
+        if (!sndRecAlive90(gen)) { sndRec90.state = 'idle'; return; }
+        sndRec90.lastEndAt = performance.now();
+        if (ok) {
+          sndRec90.consec = 0; sndRec90.state = 'idle';
+          sndRec90.successUntil = performance.now() + 2500;
+          try { sndRecPaint90(); } catch (e) {}
+          return;
+        }
+      }
+      sndRec90.consec++;
+      sndRec90.lastEndAt = performance.now();
+      if (sndRec90.consec >= 3 || sndRec90.total >= 10) break;
+      var cont = await sndRecCooldown90(gen);
+      if (!cont) { sndRec90.state = 'idle'; return; }
+      stage++;
+    }
+    if (sndRecAlive90(gen)) {
+      sndRec90.latched = true; sndRec90.state = 'failed';
+      var st = 'closed';
+      try { st = audioContext ? audioContext.state : 'closed'; } catch (e) {}
+      sndRec90.stuck = (st !== 'running');
+      /* Paint from the ladder itself, not only from the
+         tick: when a failed stage leaves no analyser
+         behind, loopFFT returns before the diagnostic
+         tick and the failure line would never be drawn. */
+      try { sndRecPaint90(); } catch (e) {}
+    } else sndRec90.state = 'idle';
+  } catch (e) {
+    try { sndRec90.state = sndRec90.latched ? 'failed' : 'idle'; } catch (e2) {}
+  }
+}
+
+function sndRecPaint90() {
+  var sl = null, fl = null;
+  try { sl = UI.statusLine; fl = UI.fftStatusLabel; } catch (e) {}
+  if (!sl) return;
+  var now = performance.now();
+  if (sndRec90.latched) {
+    var t = sndRecText90('マイクの音が届かなくなりました。計測を止めて、ページを開き直してから、もう一度計測してください');
+    if (sndRec90.stuck) t += sndRecText90('画面を一度触ってから、もう一度試してください。');
+    if (sl.textContent !== t) sl.textContent = t;
+    if (fl) { var lt = sndRecText90('マイク入力なし'); if (fl.textContent !== lt) fl.textContent = lt; }
+  } else if (sndRec90.state === 'rebuilding' || sndRec90.state === 'observing') {
+    var t2 = sndRecText90('音の流れを作り直しています…');
+    if (sl.textContent !== t2) sl.textContent = t2;
+  } else if (sndRec90.successUntil && now < sndRec90.successUntil) {
+    var t3 = sndRecText90('音の流れを作り直しました');
+    if (sl.textContent !== t3) sl.textContent = t3;
+  } else if (sndRec90.successUntil) {
+    sndRec90.successUntil = 0;
+    var cur = sl.textContent;
+    if (cur === '音の流れを作り直しました' || cur === sndRecText90('音の流れを作り直しました')) sl.textContent = 'MEASURING — 解析中';
+  }
+}
+
+/* The watchdog tick. Rides micDiagTick132 (the existing
+   diagnostic, called from loopFFT) -- no new timer; the
+   evaluation itself is throttled to the spec's 250 ms
+   cadence. Read-only, except for raising triggers. */
+function sndRecTick90() {
+  var now = performance.now();
+  var isRun = sndRecRunning90();
+  var isDemo = sndRecIsDemo90();
+  if (isRun && !isDemo && !sndRec90.runActive) {
+    sndRec90.runActive = true; sndRec90.gen++;
+    sndRec90.consec = 0; sndRec90.total = 0; sndRec90.latched = false; sndRec90.stuck = false;
+    sndRec90.state = 'idle'; sndRec90.stage = 0;
+    sndRec90.runStartAt = now; sndRec90.lastStartAt = 0; sndRec90.lastEndAt = 0;
+    sndRec90.deadSince = null; sndRec90.muteSince = null;
+    sndRec90.sawDet = false; sndRec90.procFlip = false; sndRec90.evt = false; sndRec90.successUntil = 0;
+    sndRec90.prevProc = null;
+    try { sndRec90.prevProc = !!micDiag132.processingOn; } catch (e) {}
+    sndRec90.lastSetReadAt = now;
+  }
+  if ((!isRun || isDemo) && sndRec90.runActive) {
+    sndRec90.runActive = false; sndRec90.gen++;
+    sndRec90.state = 'idle'; sndRec90.latched = false; sndRec90.successUntil = 0;
+  }
+  if (!sndRec90.runActive) return;
+  sndRecPaint90();
+  if (now - sndRec90.lastEvalAt < 250) return;
+  sndRec90.lastEvalAt = now;
+  try { if (sndState._okAt && sndState._okAt >= sndRec90.runStartAt - 60) sndRec90.sawDet = true; } catch (e) {}
+  try {
+    if (typeof audioContext !== 'undefined' && audioContext && sndRec90.ctxHooked !== audioContext) {
+      sndRec90.ctxHooked = audioContext;
+      try { audioContext.onstatechange = function () { sndRec90.evt = true; }; } catch (e) {}
+    }
+  } catch (e) {}
+  var trk = sndRecTrack90();
+  if (trk && sndRec90.trkHooked !== trk) {
+    sndRec90.trkHooked = trk;
+    try { trk.onended = function () { sndRec90.evt = true; }; } catch (e) {}
+    try { trk.onmute = function () { sndRec90.evt = true; }; } catch (e) {}
+    try { trk.onunmute = function () { sndRec90.evt = true; }; } catch (e) {}
+  }
+  /* plan B: re-read the track settings about once a
+     second. micDiagNoteSettings132 is the app's own
+     readback: it refreshes processingOn (which drives
+     the existing warning line through sndStateTick and
+     the ACTIVE label). A flip from OFF to ON mid-run
+     also feeds the plan A trigger. */
+  if (now - sndRec90.lastSetReadAt >= 1000) {
+    sndRec90.lastSetReadAt = now;
+    try { micDiagNoteSettings132(); } catch (e) {}
+    var p = null;
+    try { p = !!micDiag132.processingOn; } catch (e) {}
+    if (p !== null) {
+      if (sndRec90.prevProc === false && p === true) sndRec90.procFlip = true;
+      sndRec90.prevProc = p;
+      try {
+        if (!p && !sndRec90.latched && UI.fftStatusLabel && UI.fftStatusLabel.textContent.indexOf('音声処理ON') >= 0) UI.fftStatusLabel.textContent = 'ACTIVE';
+      } catch (e) {}
+    }
+  }
+  if (sndRec90.state !== 'idle' || sndRec90.latched) return;
+  var trig = false;
+  var ctxState = null;
+  try { ctxState = (typeof audioContext !== 'undefined' && audioContext) ? audioContext.state : null; } catch (e) {}
+  if (ctxState && ctxState !== 'running') trig = true;
+  if (!trig && trk && trk.readyState === 'ended') trig = true;
+  if (!trig && trk && trk.muted) {
+    if (!sndRec90.muteSince) sndRec90.muteSince = now;
+    if (now - sndRec90.muteSince >= 2000) trig = true;
+  } else if (!trk || !trk.muted) sndRec90.muteSince = null;
+  if (!trig && sndRec90.evt) {
+    if ((ctxState && ctxState !== 'running') || (trk && (trk.readyState === 'ended' || trk.muted))) trig = true;
+    sndRec90.evt = false;
+  }
+  if (!trig && sndRec90.procFlip) { trig = true; sndRec90.procFlip = false; }
+  if (!trig && sndRec90.sawDet && now - sndRec90.runStartAt >= 2000 && now - Math.max(sndRec90.lastEndAt, sndRec90.runStartAt) >= 2000) {
+    if (sndRecFullMax90() <= 3) {
+      if (!sndRec90.deadSince) sndRec90.deadSince = now;
+      if (now - sndRec90.deadSince >= 2000) trig = true;
+    } else sndRec90.deadSince = null;
+  }
+  if (!trig) return;
+  if (sndRec90.total >= 10) {
+    sndRec90.latched = true; sndRec90.state = 'failed';
+    sndRec90.stuck = !!(ctxState && ctxState !== 'running');
+    sndRecPaint90();
+    return;
+  }
+  if (sndRec90.lastStartAt && now - sndRec90.lastStartAt < 5000) return;
+  /* The ladder is started deferred, never synchronously
+     from inside this tick: the tick runs inside a loopFFT
+     frame, and the ladder's first step drops the stream
+     and the analyser. Doing that mid-frame would tear the
+     globals the rest of that same frame is about to use
+     (observed in verification: one uncaught TypeError on
+     dataArray.length per in-frame start). Deferred to a
+     task, every rebuild step lands between frames. The
+     state is marked synchronously so no second start can
+     slip in before the deferred one runs. */
+  sndRec90.state = 'rebuilding';
+  var gen0 = sndRec90.gen, stage0 = sndRec90.consec + 1;
+  setTimeout(function () {
+    try { var p = sndRecLadder90(gen0, stage0); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }, 0);
+}
+
+/* ---- plan C: the record-side guard ----
+   Called from loopFFT in place of the bare stability
+   gate's admission. Returns true when this frame's
+   value may enter MAX / MIN / AVG. The trusted level
+   follows admitted frames. A value at least 10% away
+   from the trusted level becomes a candidate: it is
+   admitted only after values near the candidate level
+   have kept arriving for 1500 ms (the lower bound of
+   the record's 1.5-2 second guide), and from that
+   moment the candidate level is the trusted level, so
+   a genuine new level keeps being admitted instead of
+   trickling in once per candidacy. CURRENT display is
+   not gated here; detection numbers are untouched. */
+var sndGuard90 = { ref: 0, cand: 0, candMs: 0, lastAt: 0 };
+window.__sndGuard90 = sndGuard90;
+function sndGuardReset90() { sndGuard90.ref = 0; sndGuard90.cand = 0; sndGuard90.candMs = 0; sndGuard90.lastAt = 0; }
+function sndGuardAdmit90(rpmNum, ready) {
+  var g = sndGuard90;
+  var now = performance.now();
+  var gap = g.lastAt > 0 ? now - g.lastAt : 0;
+  if (gap > 1000) { g.cand = 0; g.candMs = 0; }
+  var frameDt = Math.min(400, gap);
+  g.lastAt = now;
+  if (!(rpmNum > 0)) return true;
+  if (!(g.ref > 0)) { g.ref = rpmNum; g.cand = 0; g.candMs = 0; return true; }
+  var dev = Math.abs(rpmNum - g.ref) / g.ref;
+  if (dev < 0.10) { g.ref = rpmNum; g.cand = 0; g.candMs = 0; return true; }
+  if (!(g.cand > 0) || Math.abs(rpmNum - g.cand) / g.cand >= 0.10) { g.cand = rpmNum; g.candMs = 0; return false; }
+  g.candMs += frameDt;
+  if (g.candMs >= 1500) { g.ref = rpmNum; g.cand = 0; g.candMs = 0; return true; }
+  return false;
+}
+
+/* ---- wiring: ride the existing diagnostic tick (no
+   new timer) and the existing AVG reset (run start and
+   the reset button both pass through it). stopMic is
+   hooked too: a stop bumps the run generation at once,
+   so a rebuild still in flight when the user stops
+   fails its next checkpoint and discards whatever it
+   was holding, instead of waking up inside a later
+   run. The originals run first, unwrapped, exactly
+   as before. ---- */
+if (typeof micDiagTick132 === 'function') {
+  var sndPrevMicTick90 = micDiagTick132;
+  micDiagTick132 = function () {
+    var r = sndPrevMicTick90.apply(this, arguments);
+    try { sndRecTick90(); } catch (e) {}
+    return r;
+  };
+}
+if (typeof stopMic === 'function') {
+  var sndPrevStopMic90 = stopMic;
+  stopMic = function () {
+    var r = sndPrevStopMic90.apply(this, arguments);
+    try {
+      sndRec90.gen++;
+      sndRec90.runActive = false;
+      sndRec90.state = 'idle';
+      sndRec90.latched = false;
+      sndRec90.successUntil = 0;
+    } catch (e) {}
+    return r;
+  };
+}
+if (typeof resetSpeedAvg === 'function') {
+  var sndPrevResetAvg90 = resetSpeedAvg;
+  resetSpeedAvg = function () {
+    var r = sndPrevResetAvg90.apply(this, arguments);
+    try { sndGuardReset90(); } catch (e) {}
+    return r;
+  };
+}
+window.__p1exp90snd = true;
+</script>
+
+<script>
+/* ===== p1exp92: sound recovery follow-ups -- plan A
+   trigger form 2, and the silence-alert overlap fix.
+   2026-12-21. =====
+   Both changes sit outside detection: pattern C, the
+   thresholds and the past measurement numbers are
+   untouched, and no display wording is added or
+   changed (the lines shown are the existing confirmed
+   ones).
+
+   1) Trigger form 2 for plan A (the rotation-chain
+      audit's preparation 1, against its heaviest
+      unknown). Form 1 needs the whole-spectrum maximum
+      at the floor (<= 3); on some devices a dead stream
+      keeps a floor of 4-10, and then form 1 can never
+      fire. Form 2 fires when BOTH of these hold for
+      3000 ms: no successful detection, and the
+      detection-band maximum (sndBandMax) staying below
+      6 -- the guide the state line already uses for
+      "sound is arriving" (sndStateTick shows its
+      "arriving but weak" line at >= 6). The bottom
+      value does not matter. Form 2 sits beside form 1;
+      whichever matures first starts the same ladder
+      under the same caps: the start below mirrors
+      sndRecTick90's exactly (total >= 10 latches at
+      once, 5000 ms minimum interval between starts,
+      stage = consec + 1, the ladder itself started
+      deferred, never synchronously inside a frame).
+      The 3000 ms spans are measured from the later of
+      the run start, the last successful detection and
+      the end of the last rebuild, so the quiet window
+      right after a rebuild restarts the count instead
+      of re-firing at once -- the same warm-up idea as
+      form 1's guards, at form 2's own 3000 ms.
+
+   2) The silence alert overlap (the audit's
+      preparation 2; a defect confirmed on the real
+      device). The old mic diagnostic's modal alert
+      matures about 4 s into a silence (warm-up 2 s is
+      already past by then, silence 3 s, confirmation
+      1 s), which always lands in the middle of plan
+      A's ladder (first trigger at ~2 s, stages and
+      cooldowns running 10+ s). While the alert is up,
+      all page JS stops, but the ladder's observation
+      window is timed by performance.now, so the window
+      elapses behind the alert and the stage is counted
+      failed the moment the alert closes: the alert
+      crushes the ladder's judgement, and three crushed
+      stages latch a failure the input might have
+      recovered from. So while the plan A watchdog is
+      on duty (a run is active) -- and after its cap,
+      which is inside the same duty period -- the modal
+      alert is not shown. The lever is a flag,
+      micDiag132._recSuppress92, maintained by the
+      wrapper below before the diagnostic tick runs and
+      read by the alert branch in micDiagTick132 (the
+      one anchored edit in this build). The diagnostic's
+      status-line text still applies exactly as before;
+      the advice the user acts on is plan A's failure
+      line, which sndRecPaint90 paints onto the same
+      line once the ladder latches. When the watchdog
+      is not on duty (its state object absent, or no
+      run active), the flag stays off and the old alert
+      behaves exactly as before. */
+
+var sndTrig92 = { lastEvalAt: 0, lowSince: null };
+window.__sndTrig92 = sndTrig92;
+
+function sndTrig92Watching() {
+  try { return !!(window.__sndRec90 && window.__sndRec90.runActive); } catch (e) { return false; }
+}
+
+/* Trigger form 2. Runs after the p1exp90 chain inside
+   the same diagnostic-tick call (see the wiring), so
+   form 1 has already had its chance this frame: if it
+   fired, the state is no longer idle and this returns.
+   Read-only except for starting the ladder through the
+   same door sndRecTick90 uses. Never throws. */
+function sndTrig92Eval() {
+  var R = null;
+  try { R = window.__sndRec90; } catch (e) {}
+  if (!R || !R.runActive) { sndTrig92.lowSince = null; return; }
+  var now = performance.now();
+  if (now - sndTrig92.lastEvalAt < 250) return;
+  sndTrig92.lastEvalAt = now;
+  if (R.state !== 'idle' || R.latched) return;
+  /* condition 2: the band maximum staying below the
+     arriving guide (6) */
+  var bm = 0;
+  try { bm = sndBandMax(); } catch (e) { bm = 0; }
+  if (bm >= 6) sndTrig92.lowSince = null;
+  else if (!sndTrig92.lowSince) sndTrig92.lowSince = now;
+  if (!sndTrig92.lowSince) return;
+  /* condition 1: no successful detection for 3000 ms.
+     The span starts at the latest of the run start,
+     the last detection of this run and the end of the
+     last rebuild. */
+  var okAt = 0;
+  try { okAt = (typeof sndState !== 'undefined' && sndState && sndState._okAt) || 0; } catch (e) {}
+  var base = R.runStartAt || 0;
+  if (okAt && okAt >= base - 60) base = Math.max(base, okAt);
+  if (R.lastEndAt) base = Math.max(base, R.lastEndAt);
+  if (now - base < 3000) return;
+  var lowBase = Math.max(sndTrig92.lowSince, R.lastEndAt || 0);
+  if (now - lowBase < 3000) return;
+  /* fire: the same caps, interval and deferred start
+     as sndRecTick90's trigger */
+  if (R.total >= 10) {
+    R.latched = true; R.state = 'failed';
+    var cs = null;
+    try { cs = (typeof audioContext !== 'undefined' && audioContext) ? audioContext.state : null; } catch (e) {}
+    R.stuck = !!(cs && cs !== 'running');
+    try { sndRecPaint90(); } catch (e) {}
+    return;
+  }
+  if (R.lastStartAt && now - R.lastStartAt < 5000) return;
+  R.state = 'rebuilding';
+  var gen0 = R.gen, stage0 = R.consec + 1;
+  setTimeout(function () {
+    try { var p = sndRecLadder90(gen0, stage0); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }, 0);
+}
+
+/* ---- wiring: wrap the diagnostic tick once more (the
+   p1exp90 payload wrapped it once already). This
+   wrapper is the outermost: on every call it first
+   maintains the alert-suppression flag from the
+   watchdog's duty state, then lets the existing chain
+   run (old diagnostic, then sndRecTick90), then
+   evaluates trigger form 2. Every step is guarded; a
+   failure here never reaches the chain and never
+   throws into loopFFT. If the plan A payload is
+   absent, this payload does not install itself and
+   the diagnostic behaves exactly as before. ---- */
+if (typeof micDiagTick132 === 'function' && typeof window !== 'undefined' && window.__sndRec90) {
+  var sndPrevMicTick92 = micDiagTick132;
+  micDiagTick132 = function () {
+    try {
+      if (typeof micDiag132 !== 'undefined' && micDiag132) micDiag132._recSuppress92 = sndTrig92Watching();
+    } catch (e) {}
+    var r = sndPrevMicTick92.apply(this, arguments);
+    try { sndTrig92Eval(); } catch (e) {}
+    return r;
+  };
+}
+window.__p1exp92snd = true;
+</script>
+
+<script>
+/* ===== p1exp96: the gear-interference notice.
+   2026-12-22. The user's decided form, shaped in the
+   sound room and confirmed through the command tower
+   (proactivity/tire-fitted-low-component-review-
+   2026-12-21.md):
+
+   - Trigger: the reading drops suddenly from a stable
+     level to 60% of it or less, and stays there for
+     about 3 seconds. (The incident: a stable ~29,700
+     read taken over by a ~8,200 component -- the sound
+     of a pinion gear interfering with the counter gear.)
+   - Form: a small card inside the app. It never stops
+     the page or the measurement, and it never touches
+     the numbers or the records.
+   - Stages advance by time while the drop lasts:
+     stage 1 when the trigger matures, stage 2 about
+     10 seconds after the drop began, stage 3 about
+     10 seconds after that. The three sentences are the
+     user's own, verbatim:
+       1 閾値を調整してください
+       2 ギヤの干渉はありませんか
+       3 周りがうるさくありませんか？
+     (The English lines below are this build's
+     translation, listed separately in the build
+     report.)
+   - The card goes away when the reading recovers
+     above the drop line, on the reset button, or on
+     stop. A fresh measurement start also clears the
+     state.
+   - The bell carries the same caution permanently, in
+     an orange frame, in the user's draft wording
+     (that part is an anchored edit in the proto151
+     bell block, not in this payload).
+
+   The base level is this payload's own: it follows
+   readings within 10% (the same guide as plan C's
+   guard), re-bases onto a different level that is NOT
+   a drop once that level persists 1500 ms (spin-up, a
+   genuine change), and never re-bases onto a dropped
+   level -- the card judges against the level from
+   before the drop for as long as the drop lasts.
+   Detection, the thresholds and the confidence
+   judgement are untouched: readings are only observed
+   as they pass through plan C's guard on their way to
+   the records, the guard's original runs first and its
+   return value is passed through unchanged. */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined') return;
+  if (typeof sndGuardAdmit90 !== 'function' || typeof micDiagTick132 !== 'function') return;
+
+  var STAGES_JA = ['閾値を調整してください', 'ギヤの干渉はありませんか', '周りがうるさくありませんか？'];
+  var STAGES_EN = ['Please adjust the threshold.', 'Is there any gear interference?', 'Is it noisy around you?'];
+  var DROP_RATIO = 0.6;      /* 6割以下へ落ちた時 */
+  var DROP_HOLD_MS = 3000;   /* 約3秒続いた時 */
+  var STAGE2_MS = 10000;     /* 落ちたまま約10秒で2段目 */
+  var STAGE3_MS = 20000;     /* さらに約10秒で3段目 */
+  var REBASE_MS = 1500;      /* a non-drop level that persists becomes the base */
+  var FRESH_MS = 1500;       /* a reading older than this is not current */
+
+  var st = {
+    base: 0, cand: 0, candSince: 0,
+    obsVal: 0, obsAt: 0,
+    dropSince: 0, shown: false, stage: 0, lastTick: 0
+  };
+  window.__sndDrop96 = st;
+
+  function en96() {
+    try { return (window.APP_LANG === 'en') || (localStorage.getItem('rpmLang') === 'en'); } catch (e) { return false; }
+  }
+  function running96() {
+    try { return typeof running !== 'undefined' && !!running; } catch (e) { return false; }
+  }
+  function demo96() {
+    try { return typeof demoMode !== 'undefined' && !!demoMode; } catch (e) { return false; }
+  }
+  function cardEl96() {
+    try { return document.getElementById('sndDropCard96'); } catch (e) { return null; }
+  }
+  function paint96() {
+    var el = cardEl96();
+    if (!el) return;
+    if (!st.shown) { if (!el.hidden) el.hidden = true; return; }
+    var txt = (en96() ? STAGES_EN : STAGES_JA)[st.stage - 1] || '';
+    if (el.hidden) el.hidden = false;
+    if (el.textContent !== txt) el.textContent = txt;
+  }
+  function clear96() {
+    st.base = 0; st.cand = 0; st.candSince = 0;
+    st.obsVal = 0; st.obsAt = 0;
+    st.dropSince = 0; st.shown = false; st.stage = 0;
+    paint96();
+  }
+  window.__sndDropClear96 = clear96;
+
+  /* Observation: every detected value passes through
+     plan C's guard (sndGuardAdmit90) on its way to
+     MAX / MIN / AVG. The original runs first, exactly
+     as before; this only remembers the latest reading
+     and when it arrived. */
+  var prevAdmit96 = sndGuardAdmit90;
+  sndGuardAdmit90 = function (rpmNum, ready) {
+    var r = prevAdmit96.apply(this, arguments);
+    try {
+      if (rpmNum > 0) { st.obsVal = rpmNum; st.obsAt = performance.now(); }
+    } catch (e) {}
+    return r;
+  };
+
+  /* Evaluation rides the existing diagnostic tick (the
+     plan A pattern: no new timer), throttled to the
+     same 250 ms cadence. */
+  function tick96() {
+    var now = performance.now();
+    if (now - st.lastTick < 250) return;
+    st.lastTick = now;
+    if (!running96() || demo96()) return;
+    var fresh = st.obsAt > 0 && (now - st.obsAt) <= FRESH_MS;
+    if (!fresh) {
+      /* No current reading: an immature drop run is
+         broken (the value is not there to be judged),
+         but a card already shown stays -- it ends on
+         recovery, reset or stop, per the decided form. */
+      if (!st.shown) { st.dropSince = 0; st.cand = 0; st.candSince = 0; }
+      return;
+    }
+    var v = st.obsVal;
+    if (!(v > 0)) return;
+    if (!(st.base > 0)) { st.base = v; st.cand = 0; st.candSince = 0; return; }
+    if (v <= DROP_RATIO * st.base) {
+      /* Dropped. The base never follows a drop. */
+      st.cand = 0; st.candSince = 0;
+      if (!st.dropSince) st.dropSince = now;
+      var dur = now - st.dropSince;
+      if (!st.shown && dur >= DROP_HOLD_MS) { st.shown = true; st.stage = 1; }
+      if (st.shown) {
+        var want = dur >= STAGE3_MS ? 3 : (dur >= STAGE2_MS ? 2 : 1);
+        if (want !== st.stage) st.stage = want;
+        paint96();
+      }
+      return;
+    }
+    /* Above the drop line: a shown card ends here
+       (recovery), and the base resumes its following. */
+    if (st.shown || st.dropSince) {
+      st.shown = false; st.stage = 0; st.dropSince = 0;
+      paint96();
+    }
+    var dev = Math.abs(v - st.base) / st.base;
+    if (dev < 0.10) { st.base = v; st.cand = 0; st.candSince = 0; return; }
+    /* A different level that is not a drop (a jump up,
+       a moderate dip): re-base once it persists, the
+       same 1500 ms guide as plan C's guard. */
+    if (!(st.cand > 0) || Math.abs(v - st.cand) / st.cand >= 0.10) {
+      st.cand = v; st.candSince = now;
+      return;
+    }
+    if (now - st.candSince >= REBASE_MS) { st.base = v; st.cand = 0; st.candSince = 0; }
+  }
+
+  var prevTick96 = micDiagTick132;
+  micDiagTick132 = function () {
+    var r = prevTick96.apply(this, arguments);
+    try { tick96(); } catch (e) {}
+    return r;
+  };
+
+  /* The card and its state end on a measurement start
+     (a start pressed while a run is live is not a new
+     start -- startMic itself returns at once then, and
+     the state is left alone), on stop, and on the
+     reset button. The reset hook is a plain click
+     listener on the button itself, so the narashi
+     per-point average reset (which passes through
+     resetSpeedAvg) never clears the notice mid-run. */
+  if (typeof startMic === 'function') {
+    var prevStart96 = startMic;
+    startMic = function () {
+      try { if (!running96()) clear96(); } catch (e) {}
+      return prevStart96.apply(this, arguments);
+    };
+  }
+  if (typeof stopMic === 'function') {
+    var prevStop96 = stopMic;
+    stopMic = function () {
+      var r = prevStop96.apply(this, arguments);
+      try { clear96(); } catch (e) {}
+      return r;
+    };
+  }
+  try {
+    var rb96 = document.getElementById('resetBtn');
+    if (rb96) rb96.addEventListener('click', function () { try { clear96(); } catch (e) {} });
+  } catch (e) {}
+
+  window.__p1exp96snd = true;
+})();
+</script>
+
+<script>
+/* ===== p1exp94: the drawer list reaches its grouped shape
+   as part of the build, before it can be painted or tapped =====
+   Defect (the user's video, 2026-12-21): in the module
+   drawer, tapping the コース作成 row sometimes opened the
+   stopwatch or the video lap timer instead -- the rows one
+   and two places above コース作成. It never reproduced in
+   code-level routing checks, because the routing itself is
+   correct: proto113's drBuild builds the rows in the saved
+   layout order with NO group headings, and the tidy block's
+   enhanceDrawer re-sorts them into the two-axis grouping
+   afterwards, from a requestAnimationFrame callback and a
+   40 ms timeout armed by the module button's tap. On a busy
+   real device those callbacks can land after the first
+   paint -- and after the user's finger has already gone
+   down on the row as first painted. Measured on the base
+   build: before grouping, the コース作成 row's centre sits
+   at list y=544.5; after grouping, that exact point is the
+   ストップウォッチ row's centre (519..562), and the row's
+   lower edge overlaps 動画ラップタイマー (563..606) -- the
+   two wrong landings in the video, exactly. When the
+   re-sort moves the rows mid-touch, the tap is delivered
+   to the row that ends up under the finger.
+
+   Fix: group the list synchronously with the build. A
+   MutationObserver on #shellDrawer113List runs the same
+   grouping enhanceDrawer performs (same groups, same
+   order, same heading elements) in a microtask the moment
+   drBuild repopulates the list -- before the drawer wrap
+   is shown and before any paint of the new list, so the
+   rows are in their final positions from the first frame
+   and never move while the drawer is opening or open.
+   The tidy block's own triggers keep working unchanged;
+   against an already-grouped list they verify the shape
+   and move nothing. If the list is already in its final
+   shape, groupNow() touches nothing at all. */
+(function () {
+  'use strict';
+  var GROUP = { rpm: 'RPMの軸', ledger: 'RPMの軸', machine: 'RPMの軸', tire: 'RPMの軸', analysis: 'RPMの軸', calendar: 'カレンダーの軸', runs: 'カレンダーの軸', photos: 'カレンダーの軸', map: 'カレンダーの軸', sw: '計測', vlap: '計測', course: '計測', settings: 'その他' };
+  var GROUP_EN = { 'RPMの軸': 'RPM Axis', 'カレンダーの軸': 'Calendar Axis', '計測': 'Measurement', 'その他': 'Other' };
+  var RANK = { 'RPMの軸': 0, 'カレンダーの軸': 1, '計測': 2, 'その他': 3 };
+  function groupLabel(g) { try { if (localStorage.getItem('rpmLang') === 'en' && GROUP_EN[g]) return GROUP_EN[g]; } catch (e) {} return g; }
+  function groupNow() {
+    var list = document.getElementById('shellDrawer113List');
+    if (!list) return;
+    var rows = list.querySelectorAll('[data-dr113]');
+    if (!rows.length) return;
+    var sorted = Array.prototype.slice.call(rows).map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) {
+      var ga = RANK[GROUP[a.r.getAttribute('data-dr113')] || 'その他'] || 0;
+      var gb = RANK[GROUP[b.r.getAttribute('data-dr113')] || 'その他'] || 0;
+      return (ga - gb) || (a.i - b.i);
+    });
+    var desired = [];
+    var last = null;
+    sorted.forEach(function (o) {
+      var g = GROUP[o.r.getAttribute('data-dr113')] || 'その他';
+      if (g !== last) { desired.push('H:' + g); last = g; }
+      desired.push('R:' + o.r.getAttribute('data-dr113'));
+    });
+    var cur = [];
+    Array.prototype.forEach.call(list.children, function (c) {
+      if (c.classList && c.classList.contains('tidy-dr-group')) cur.push('H:' + (c.getAttribute('data-grp') || c.textContent));
+      else if (c.getAttribute && c.getAttribute('data-dr113')) cur.push('R:' + c.getAttribute('data-dr113'));
+    });
+    if (cur.join('|') === desired.join('|')) return;
+    Array.prototype.slice.call(list.querySelectorAll('.tidy-dr-group')).forEach(function (g) { g.remove(); });
+    var lastG = null;
+    sorted.forEach(function (o) {
+      var g = GROUP[o.r.getAttribute('data-dr113')] || 'その他';
+      if (g !== lastG) {
+        var h = document.createElement('div');
+        h.className = 'tidy-dr-group';
+        h.setAttribute('data-grp', g);
+        h.textContent = groupLabel(g);
+        list.appendChild(h);
+      }
+      lastG = g;
+      list.appendChild(o.r);
+    });
+    var sw256 = document.getElementById('navDrawerSwWrap256');
+    if (sw256 && sw256.parentNode === list) list.appendChild(sw256);
+  }
+  window.__p1exp94dr = { groupNow: groupNow };
+  function arm() {
+    var list = document.getElementById('shellDrawer113List');
+    if (!list) return false;
+    new MutationObserver(function () { try { groupNow(); } catch (e) {} }).observe(list, { childList: true });
+    return true;
+  }
+  if (!arm()) {
+    var n94 = 0;
+    var t94 = setInterval(function () { if (arm() || ++n94 > 50) clearInterval(t94); }, 300);
+  }
+})();
 </script>
 
 <style>
