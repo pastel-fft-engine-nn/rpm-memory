@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓄積グラフと記録（スクリーンショット用モック）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #333; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; padding: 18px 0 40px; }
+  .cap { width: 402px; margin: 0 auto 12px; color: #f4f4f2; font-size: 13px; line-height: 1.7; padding: 0 4px; }
+  .cap b { color: #ffb066; }
+  /* ===== the phone screen (iPhone logical width 402px) ===== */
+  .screen { position: relative; width: 402px; margin: 0 auto; background: #0d0d0f; color: #fff; overflow: hidden; box-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  #shellHomeBtn { position: absolute; top: 8px; left: 10px; z-index: 20; background: rgba(28,28,30,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; }
+  #shellModBtn { position: absolute; top: 56px; right: 12px; z-index: 20; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(28,28,30,0.9); color: #fff; font-size: 13px; font-weight: 700; }
+  .an-inner { padding: 52px 14px 40px; }
+  .an-tabs { display: flex; overflow-x: auto; overflow-y: hidden; border-bottom: 2px solid #3a3a3c; margin-bottom: 14px; scrollbar-width: none; }
+  .an-tabs::-webkit-scrollbar { display: none; }
+  .an-tab { flex: 1 0 auto; padding: 10px 8px; background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; color: #aeaeb2; font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+  .an-tab.on { color: #fff; border-bottom-color: #FF7A00; }
+  /* ===== mt27 (copied from the real build's rules) ===== */
+  .mt27-card { background: #1c1c1e; color: #f4f4f2; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px; margin: 0 0 12px; }
+  .mt27-sub { font-size: 12.5px; opacity: .78; margin: 0 0 10px; line-height: 1.65; }
+  .mt27-purpose { border: 1.5px solid #ff7a00; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; background: rgba(255,122,0,.07); color: #f4f4f2; }
+  .mt27-purpose .pt { font-size: 15.5px; font-weight: 800; margin-bottom: 3px; }
+  .mt27-purpose .pd { font-size: 12.5px; line-height: 1.65; opacity: .9; }
+  .mt27-viewsw { display: flex; gap: 6px; margin: 0 0 10px; }
+  .mt27-viewbtn { flex: 1; min-height: 38px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; font-size: 13px; font-weight: 700; }
+  .mt27-viewbtn[aria-selected="true"] { background: #ff7a00; border-color: #ff7a00; color: #fff; }
+  .mt27-fold { border: 1px solid rgba(255,255,255,.18); border-radius: 10px; margin-bottom: 8px; background: #1c1c1e; color: #f4f4f2; }
+  .mt27-foldhead { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; background: none; border: none; color: inherit; font: inherit; font-size: 13.5px; font-weight: 700; text-align: left; }
+  .mt27-foldhead .arr { color: #ff7a00; flex: none; }
+  .mt27-foldsum { margin-left: auto; font-size: 12px; font-weight: 400; opacity: .8; text-align: right; }
+  .mt27-foldbody { padding: 2px 12px 12px; border-top: 1px solid rgba(255,255,255,.12); }
+  .mt27-cntrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .mt27-cntrow .mt27-sub { margin: 0; }
+  .mt27-widebtn { margin-left: auto; flex: none; min-height: 36px; padding: 5px 12px; border-radius: 9px; border: 1.5px solid #ff7a00; background: rgba(255,122,0,.12); color: #ffb066; font-size: 13px; font-weight: 700; }
+  .mt27-subh { font-size: 13.5px; font-weight: 800; margin: 14px 0 6px; }
+  .mt27-subhrow { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; }
+  .mt27-subhrow .mt27-subh { margin: 0; }
+  .mt27-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(127,127,127,.4); border-radius: 10px; margin-bottom: 12px; }
+  table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: 12.5px; }
+  .mt27-table th, .mt27-table td { padding: 7px 8px; border-bottom: 1px solid rgba(127,127,127,.25); text-align: right; white-space: nowrap; vertical-align: middle; }
+  .mt27-table thead th { border-bottom: 2px solid rgba(127,127,127,.5); font-size: 12px; vertical-align: top; color: #f4f4f2; background: #26272c; }
+  .mt27-table tbody td { color: #f4f4f2; }
+  .mt27-table th:first-child, .mt27-table td:first-child { position: sticky; left: 0; background: #1c1c1e; z-index: 2; text-align: left; font-weight: 700; }
+  .mt27-table thead th:first-child { z-index: 3; background: #26272c; }
+  .mt27-unit { font-size: 10.5px; font-weight: 400; opacity: .7; }
+  .mt27-trend { border: 1px solid rgba(127,127,127,.4); border-radius: 10px; overflow: hidden; margin-bottom: 6px; }
+  .mt27-trend .sw { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .mt27-tdiff { font-weight: 800; }
+  .mt27-tdiff.up { color: #ff8f1f; }
+  .mt27-tdiff.down { color: #6db3e8; }
+  .mt27-tdiff.same { color: #a8a8a3; }
+  .mt27-chart { width: 100%; height: auto; display: block; }
+  .mt27-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin-top: 6px; }
+  .mt27-legend .sw { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .mt27-secttl { font-size: 13px; font-weight: 700; opacity: .85; margin: 14px 0 8px; color: #f4f4f2; }
+</style>
+</head>
+<body>
+<p class="cap"><b>モック：蓄積グラフと記録の画面（ストアのスクリーンショット用）</b><br>
+見た目は本物のアプリ（p1exp99）の同じ画面に合わせています。中身は見本データです。モーターは5つで、線の形は、マッハ2が右上がり、ハイパー4が山と谷、トルク3が右下がり、パワー1が上がってから安定、レブ5が下がってから戻る形です。日付は12月3日から12月21日までの約2週間半に散らしてあり、横軸は日付の間隔で広がります。下の画面の部分だけを切り取って使ってください。</p>
+
+<div class="screen" id="screen">
+  <button type="button" id="shellHomeBtn">‹ ホーム</button>
+  <button type="button" id="shellModBtn">モジュール</button>
+  <div class="an-inner">
+    <div class="an-tabs">
+      <button type="button" class="an-tab on">確認表</button>
+      <button type="button" class="an-tab">モーター</button>
+      <button type="button" class="an-tab">ロス・A/B</button>
+      <button type="button" class="an-tab">完走率</button>
+      <button type="button" class="an-tab">大会</button>
+      <button type="button" class="an-tab">負けパターン</button>
+    </div>
+
+    <div class="mt27-purpose"><div class="pt">モーターを、同じ条件で比べる表です</div><div class="pd">測った電圧が違う記録を、同じボルト数に直して並べます。どのモーターが速いか、慣らしやタイヤでどれだけ変わったかを、1つの表で見比べる所です。</div></div>
+
+    <section class="mt27-card">
+      <div class="mt27-viewsw"><button type="button" class="mt27-viewbtn" aria-selected="false">大きな表（項目の表）</button><button type="button" class="mt27-viewbtn" aria-selected="true">蓄積グラフと記録</button></div>
+
+      <p class="mt27-sub" style="margin-bottom:6px">表示中 5 件（選択したモーター 5 件）</p>
+
+      <div class="mt27-fold"><button type="button" class="mt27-foldhead"><span class="arr">▸</span>表とグラフに出すモーター<span class="mt27-foldsum">5件</span></button></div>
+
+      <div class="mt27-fold"><button type="button" class="mt27-foldhead"><span class="arr">▾</span>蓄積の最初と最後<span class="mt27-foldsum">5 件</span></button><div class="mt27-foldbody" id="trendBody"></div></div>
+
+      <div class="mt27-subhrow"><div class="mt27-subh">蓄積の折れ線グラフ</div><button type="button" class="mt27-widebtn">⛶ 広く見る</button></div>
+      <div id="chartZone"></div>
+
+      <div class="mt27-fold"><button type="button" class="mt27-foldhead"><span class="arr">▾</span>いまの数値（グラフの元になる数値）<span class="mt27-foldsum">5 件</span></button><div class="mt27-foldbody" id="miniBody"></div></div>
+
+      <div class="mt27-subhrow"><div class="mt27-subh">蓄積の記録</div><button type="button" class="mt27-widebtn">⛶ 広く見る</button></div>
+      <div id="histZone"></div>
+
+      <p class="mt27-sub">加速度の前提：記録は音を拾ってから始まるため、完全に止まった所からではなく、記録に残った範囲での加速度です。</p>
+    </section>
+
+    <div class="mt27-secttl">選び直す（普段は閉じたまま）</div>
+    <div class="mt27-fold"><button type="button" class="mt27-foldhead"><span class="arr">▸</span>表示項目を選ぶ<span class="mt27-foldsum">18 / 18 項目</span></button></div>
+    <div class="mt27-fold"><button type="button" class="mt27-foldhead"><span class="arr">▸</span>タイヤ径・ギヤ比・モーターを選ぶ<span class="mt27-foldsum">26.0mm ／ 4.0：1 ／ 5件</span></button></div>
+    <div class="mt27-fold"><button type="button" class="mt27-foldhead"><span class="arr">▸</span>絞り込み（全てスライダー）<span class="mt27-foldsum">閉じています</span></button></div>
+  </div>
+</div>
+
+<script>
+/* ===== sample data =====
+   8 measurement days spread over 2026-12-03 .. 2026-12-21
+   (intervals of 2 and 3 days, so the date-proportional
+   spacing of the horizontal axis is visible). */
+var DAYS = [
+  { d: '2026/12/03', t: '19:42', ts: new Date(2026, 11, 3, 19, 42).getTime() },
+  { d: '2026/12/05', t: '20:15', ts: new Date(2026, 11, 5, 20, 15).getTime() },
+  { d: '2026/12/08', t: '19:38', ts: new Date(2026, 11, 8, 19, 38).getTime() },
+  { d: '2026/12/11', t: '20:03', ts: new Date(2026, 11, 11, 20, 3).getTime() },
+  { d: '2026/12/13', t: '18:57', ts: new Date(2026, 11, 13, 18, 57).getTime() },
+  { d: '2026/12/16', t: '19:44', ts: new Date(2026, 11, 16, 19, 44).getTime() },
+  { d: '2026/12/19', t: '20:21', ts: new Date(2026, 11, 19, 20, 21).getTime() },
+  { d: '2026/12/21', t: '19:36', ts: new Date(2026, 11, 21, 19, 36).getTime() }
+];
+/* rpm: converted RPM on each day. amp: no-load amps on each day.
+   The colour order is the real build's COLORS27 order. */
+var MOTORS = [
+  { name: 'マッハ2', color: '#e85a00', /* rising to the right */
+    rpm: [21400, 22100, 22900, 23800, 24600, 25300, 26100, 26800],
+    amp: [1.24, 1.26, 1.27, 1.29, 1.30, 1.31, 1.31, 1.32] },
+  { name: 'ハイパー4', color: '#1d9e6c', /* mountain and valley */
+    rpm: [23200, 24900, 23600, 25400, 24100, 25900, 24600, 25200],
+    amp: [1.12, 1.15, 1.13, 1.16, 1.14, 1.17, 1.15, 1.18] },
+  { name: 'トルク3', color: '#2f6fd0', /* falling to the right */
+    rpm: [26300, 25700, 25200, 24600, 24100, 23500, 23100, 22600],
+    amp: [1.08, 1.07, 1.07, 1.06, 1.06, 1.05, 1.05, 1.05] },
+  { name: 'パワー1', color: '#8e44ad', /* rises, then stays flat */
+    rpm: [20800, 22600, 24100, 25000, 25300, 25350, 25300, 25380],
+    amp: [1.19, 1.21, 1.22, 1.23, 1.24, 1.24, 1.24, 1.24] },
+  { name: 'レブ5', color: '#c0392b', /* falls, then comes back */
+    rpm: [24800, 23900, 22700, 21900, 22300, 23400, 24300, 24900],
+    amp: [1.38, 1.36, 1.34, 1.33, 1.35, 1.37, 1.39, 1.41] }
+];
+var CONVV = '3.0';
+
+function fmtInt(v) { return v == null ? '―' : String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmt2(v) { return v == null ? '―' : v.toFixed(2); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+/* ===== the chart: a line-for-line replica of the real
+   build's chartHtml27 (default width, default label cap) ===== */
+function chartHtml(series) {
+  var W = 640, H = 280, L = 66, R = 16, T = 14, B = 30, xw = W - L - R, yh = H - T - B;
+  var tsSet = {};
+  series.forEach(function (s) { s.pts.forEach(function (p) { tsSet[p[0]] = 1; }); });
+  var tsList = Object.keys(tsSet).map(Number).sort(function (a, b) { return a - b; });
+  var lo = null, hi = null;
+  series.forEach(function (s) { s.pts.forEach(function (p) { if (lo == null || p[1] < lo) lo = p[1]; if (hi == null || p[1] > hi) hi = p[1]; }); });
+  if (lo == null) { lo = 0; hi = 1; }
+  var pad = Math.max((hi - lo) * 0.08, 200); lo -= pad; hi += pad;
+  var tMin = tsList.length ? tsList[0] : 0, tMax = tsList.length ? tsList[tsList.length - 1] : 0;
+  function X(ts) { return (tsList.length <= 1 || !(tMax > tMin)) ? L + xw / 2 : L + (ts - tMin) / (tMax - tMin) * xw; }
+  function Y(v) { return T + (1 - (v - lo) / (hi - lo)) * yh; }
+  var g = '';
+  for (var i = 0; i <= 4; i++) {
+    var v = lo + (hi - lo) * i / 4, y = Y(v);
+    g += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="rgba(127,127,127,.35)" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="currentColor">' + fmtInt(v) + '</text>';
+  }
+  var lines = series.map(function (s) {
+    var ptsAttr = s.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ');
+    var circles = s.pts.map(function (p) { return '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3.5" fill="' + s.color + '"/>'; }).join('');
+    var line = s.pts.length >= 2 ? '<polyline points="' + ptsAttr + '" fill="none" stroke="' + s.color + '" stroke-width="2.5"/>' : '';
+    return line + circles;
+  }).join('');
+  var legend = series.map(function (s) { return '<span><span class="sw" style="background:' + s.color + '"></span>' + esc(s.name) + '</span>'; }).join('');
+  var xlStep = Math.max(1, Math.ceil(tsList.length / 6));
+  var xl = tsList.map(function (t, i) {
+    if (i % xlStep !== 0 && i !== tsList.length - 1) return '';
+    var d = new Date(t), x = X(t);
+    var lb = ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2);
+    return '<line x1="' + x.toFixed(1) + '" y1="' + (T + yh) + '" x2="' + x.toFixed(1) + '" y2="' + (T + yh + 6) + '" stroke="rgba(127,127,127,.6)" stroke-width="1"/><text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="currentColor">' + lb + '</text>';
+  }).join('');
+  return '<svg class="mt27-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="変換RPMの蓄積グラフ">' + g + xl + lines + '</svg><div class="mt27-legend">' + legend + '</div>';
+}
+
+var series = MOTORS.map(function (m) {
+  return { name: m.name, color: m.color, pts: m.rpm.map(function (v, i) { return [DAYS[i].ts, v]; }) };
+});
+document.getElementById('chartZone').innerHTML = chartHtml(series);
+
+/* ===== first-and-latest table (the real trendsHtml27 form) ===== */
+(function () {
+  var rows = MOTORS.map(function (m) {
+    var first = m.rpm[0], last = m.rpm[m.rpm.length - 1], d = last - first;
+    var cls = Math.abs(d) < 1 ? 'same' : (d > 0 ? 'up' : 'down');
+    var mark = cls === 'same' ? '→' : (cls === 'up' ? '▲' : '▼');
+    var dtxt = mark + ' ' + (d > 0 ? '+' : '') + fmtInt(d);
+    return '<tr><td><span class="sw" style="background:' + m.color + '"></span>' + esc(m.name) + '</td><td>' + fmtInt(first) + '</td><td>' + fmtInt(last) + '</td><td class="mt27-tdiff ' + cls + '">' + dtxt + '</td></tr>';
+  }).join('');
+  document.getElementById('trendBody').innerHTML =
+    '<div class="mt27-cntrow"><button type="button" class="mt27-widebtn">⛶ 広く見る</button></div>'
+    + '<div class="mt27-trend"><table class="mt27-table"><thead><tr><th>名前</th><th>最初<br><span class="mt27-unit">変換RPM</span></th><th>最後<br><span class="mt27-unit">変換RPM</span></th><th>差<br><span class="mt27-unit">RPM</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + '<p class="mt27-sub">下がったときは ▼ を青で、ほぼ変わらないときは → をグレーで出します。</p>';
+})();
+
+/* ===== current values table (the real mini table form) ===== */
+(function () {
+  var last = DAYS.length - 1;
+  var rows = MOTORS.map(function (m) {
+    return '<tr><td>' + esc(m.name) + '</td><td>' + fmtInt(m.rpm[last]) + '</td><td>' + fmt2(m.amp[last]) + '</td></tr>';
+  }).join('');
+  document.getElementById('miniBody').innerHTML =
+    '<div class="mt27-cntrow"><button type="button" class="mt27-widebtn">⛶ 広く見る</button></div>'
+    + '<div class="mt27-scroll" style="margin-bottom:0"><table class="mt27-table"><thead><tr><th>名前</th><th>変換RPM<br><span class="mt27-unit">' + CONVV + 'V</span></th><th>負荷なし<br><span class="mt27-unit">A</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + '<p class="mt27-sub" style="margin-top:10px">この画面が表示されるたびに、下の「蓄積の記録」にその時点の内容が残ります。</p>';
+})();
+
+/* ===== accumulation records table (the real historyHtml27 form) ===== */
+(function () {
+  var head2 = MOTORS.map(function (m) {
+    return '<th>' + esc(m.name) + '<br><span class="mt27-unit">変換RPM</span></th><th>' + esc(m.name) + '<br><span class="mt27-unit">負荷なしA</span></th>';
+  }).join('');
+  var body = DAYS.map(function (day, i) {
+    var cells = MOTORS.map(function (m) {
+      return '<td>' + fmtInt(m.rpm[i]) + '</td><td>' + fmt2(m.amp[i]) + '</td>';
+    }).join('');
+    return '<tr><td>' + day.d + ' ' + day.t + '</td><td>' + CONVV + 'V</td>' + cells + '</tr>';
+  }).join('');
+  document.getElementById('histZone').innerHTML =
+    '<div class="mt27-scroll"><table class="mt27-table"><thead><tr><th>表示した日時</th><th>変換V</th>' + head2 + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+})();
+</script>
+</body>
+</html>
