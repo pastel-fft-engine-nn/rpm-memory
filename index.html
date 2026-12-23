@@ -34411,7 +34411,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp114';
+    div.textContent = '2.0-p1exp115';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -73174,6 +73174,7 @@ window.__p1exp111 = true;
 window.__p1exp112 = true;
 window.__p1exp113 = true;
 window.__p1exp114 = true;
+window.__p1exp115 = true;
 </script>
 
 <style>
@@ -76931,6 +76932,105 @@ p1exp72:
     return r;
   };
   window.__p1exp111snd = true;
+})();
+</script>
+<script>
+/* ===== p1exp115 (item 1010; the user's report and
+   decided form, 2026-12-23): the app keeps a history
+   of its screens. Back returns to the previous
+   screen; on the first screen back does nothing and
+   the app is never left. Screen changes are recorded
+   on an in-app stack and mirrored with pushState so
+   the Android back button reaches the page as
+   popstate; popstate re-enters the previous screen
+   through the module drawer's own entry points. */
+(function () {
+  if (window.__nav115) return;
+  function keyNow() {
+    var cl = document.body.classList;
+    if (cl.contains('shell-at-rpm')) return 'rpm';
+    if (cl.contains('vl-open')) return 'vlap';
+    if (cl.contains('shell-at-sw')) return 'sw';
+    if (cl.contains('shell-at-ledger')) return 'ledger';
+    if (cl.contains('shell-at-machine')) return 'machine';
+    if (cl.contains('shell-at-tire')) return 'tire';
+    if (cl.contains('shell-at-analysis')) return 'analysis';
+    if (cl.contains('shell-at-calendar')) return 'calendar';
+    if (cl.contains('shell-at-photos')) return 'photos';
+    if (cl.contains('shell-at-map')) return 'map';
+    if (cl.contains('shell-at-runs')) {
+      var cv = document.getElementById('rnCourseView');
+      if (cv && cv.style.display !== 'none' && cv.getClientRects().length) return 'course';
+      var ch = document.getElementById('csHome281');
+      if (ch && ch.style.display !== 'none' && ch.getClientRects().length) return 'course';
+      return 'runs';
+    }
+    return '';
+  }
+  function enter(key) {
+    /* the same entries the module drawer uses (drGo) */
+    try {
+      if (key === 'photos') { if (typeof shellGoPhotos45 === 'function') shellGoPhotos45(); else if (typeof shellGo === 'function') shellGo('photos'); }
+      else if (key === 'calendar') { if (typeof shellGoCalendar39 === 'function') shellGoCalendar39(); else if (typeof shellGo === 'function') shellGo('calendar'); }
+      else if (key === 'rpm') { if (typeof shellGo === 'function') shellGo('rpm'); }
+      else if (key === 'analysis') { if (typeof shellGo === 'function') shellGo('analysis'); }
+      else if (key === 'runs') { if (typeof shellGoRuns === 'function') shellGoRuns(); else if (typeof shellGo === 'function') shellGo('runs'); }
+      else if (key === 'course') { if (typeof shellGoCourse === 'function') shellGoCourse(); else if (typeof shellGo === 'function') shellGo('runs'); }
+      else if (key === 'sw') { if (typeof shellGo === 'function') shellGo('sw'); }
+      else if (key === 'vlap') { if (typeof shellGo === 'function') shellGo('sw'); if (typeof window.vlOpen === 'function') window.vlOpen(); }
+      else if (key === 'machine') { if (typeof shellGo === 'function') shellGo('machine'); }
+      else if (key === 'tire') { if (typeof window.shellGoTire214 === 'function') window.shellGoTire214(); else if (typeof shellGo === 'function') shellGo('tire'); }
+      else if (key === 'ledger') { if (typeof shellGo === 'function') shellGo('ledger'); }
+      else if (key === 'map') { if (typeof shellGoMap60 === 'function') shellGoMap60(); else if (typeof shellGo === 'function') shellGo('map'); }
+    } catch (e) {}
+  }
+  var stack = [];
+  var lastKey = '';
+  var applying = false;
+  var backSeq = 0;
+  function record() {
+    if (applying) return;
+    var k = keyNow();
+    if (!k || k === lastKey) return;
+    lastKey = k;
+    if (stack.length && stack[stack.length - 1] === k) return;
+    stack.push(k);
+    try { history.pushState({ nav115: stack.length }, ''); } catch (e) {}
+  }
+  function onPop() {
+    if (stack.length > 1) {
+      stack.pop();
+      var target = stack[stack.length - 1];
+      var seq = ++backSeq;
+      applying = true;
+      enter(target);
+      setTimeout(function () {
+        if (seq !== backSeq) return;
+        applying = false;
+        var k = keyNow();
+        if (k) { lastKey = k; if (stack[stack.length - 1] !== k) stack[stack.length - 1] = k; }
+      }, 350);
+    } else {
+      /* first screen: swallow the press and re-arm,
+         so the app is never left */
+      try { history.pushState({ nav115: 1 }, ''); } catch (e) {}
+    }
+  }
+  function init() {
+    var k = keyNow() || 'rpm';
+    stack = [k];
+    lastKey = k;
+    try { history.pushState({ nav115: 1 }, ''); } catch (e) {}
+    try {
+      var mo = new MutationObserver(function () { record(); });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) {}
+    setInterval(record, 500);
+    window.addEventListener('popstate', onPop);
+  }
+  window.__nav115 = { stack: function () { return stack.slice(); }, key: keyNow };
+  if (document.body) init();
+  else document.addEventListener('DOMContentLoaded', init);
 })();
 </script>
 </html>
