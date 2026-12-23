@@ -9021,7 +9021,7 @@ function applyStaticLang(lang) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function(node) {
-    if (node.parentElement && node.parentElement.closest && node.parentElement.closest("#helpJa, #helpEn, script, style")) return;
+    if (node.parentElement && node.parentElement.closest && node.parentElement.closest("#helpJa, #helpEn, script, style, .enkeep117")) return;
     if (!node.__ja) node.__ja = (node.__osrc !== undefined ? node.__osrc : node.nodeValue);
     const src = node.__ja;
     if (!en) { if (node.nodeValue !== src) node.nodeValue = src; node.__osrc = src; node.__oout = src; return; }
@@ -9042,6 +9042,7 @@ function applyStaticLang(lang) {
     if (el.getAttribute("placeholder") !== out) el.setAttribute("placeholder", out); /* p1exp23 fix point 1 */
   });
   document.querySelectorAll("option").forEach(function(el) {
+    if (el.closest && el.closest(".enkeep117")) return; /* p1exp117 (item 938): options holding place data keep their written form */
     /* p1exp23 fix point 3: the Japanese original comes from
        the OPTJA23 record, captured exactly once (below, on
        first sight of this option, before any English write
@@ -9201,7 +9202,7 @@ window.tr = function(s) { s = String(s); return window.APP_LANG === "en" ? trTex
   if (!document.body || window.__langObs) return;
   window.__langObs = true;
   var JP = /[\u3040-\u30ff\u4e00-\u9fff]/;
-  function skip(node) { var p = node.parentElement; return !p || (p.closest && p.closest("#helpJa, #helpEn, script, style")); }
+  function skip(node) { var p = node.parentElement; return !p || (p.closest && p.closest("#helpJa, #helpEn, script, style, .enkeep117")); } /* p1exp117 (item 938): .enkeep117 marks data that must stay as written (place names, addresses, official titles) -- the word-level translator used to mangle them (Hokkaido came out as North...) */
   function fix(node) {
     var cur = node.nodeValue; if (cur == null) return;
     if (node.__oout === cur && node.__osrc !== undefined) return;
@@ -20157,17 +20158,20 @@ function phUnits45() { try { return JSON.parse(localStorage.getItem('shellLedger
 function phCourses45() { try { return JSON.parse(localStorage.getItem('shellCourses') || '[]'); } catch (e) { return []; } }
 function phRuns45() { try { return JSON.parse(localStorage.getItem('signal_sw_history') || '[]'); } catch (e) { return []; } }
 function phEvents45() { return calEvents39(); }
+/* p1exp117 (item 938): the photo detail panel follows the app language */
+function phEn117() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+function phT117(ja, en) { return phEn117() ? en : ja; }
 function phLinks45(id) {
   var ref = 'pool:' + id, out = [];
-  phUnits45().forEach(function(u) { if (u.photoId === id) out.push({ type: 'unit', typeLabel: '台帳', id: u.id, name: dispType29(u.motor || '') + (u.name ? '「' + u.name + '」' : '') + (u.no ? ' ' + u.no + '番' : '') }); });
-  phCourses45().forEach(function(c) { if ((c.photos || []).indexOf(ref) >= 0) out.push({ type: 'course', typeLabel: 'コース', id: c.id, name: c.name || '(無題)' }); });
-  phRuns45().forEach(function(r) { if ((r.photos || []).indexOf(ref) >= 0) out.push({ type: 'run', typeLabel: '走行', id: r.id, name: phRunLabel45(r) }); });
-  try { var stk = JSON.parse(localStorage.getItem('signal_sw_photo_stock') || '{}'); if ((stk.photos || []).indexOf(ref) >= 0) out.push({ type: 'stock', typeLabel: 'ストック', id: '', name: 'ストップウォッチの写真ストック' }); } catch (e) {}
-  phEvents45().forEach(function(e) { if ((e.photos || []).indexOf(ref) >= 0) out.push({ type: 'event', typeLabel: '予定', id: e.id, name: e.date + ' ' + (e.title || '') }); });
+  phUnits45().forEach(function(u) { if (u.photoId === id) out.push({ type: 'unit', typeLabel: phT117('台帳', 'Ledger'), id: u.id, name: dispType29(u.motor || '') + (u.name ? (phEn117() ? ' "' + u.name + '"' : '「' + u.name + '」') : '') + (u.no ? (phEn117() ? ' No. ' + u.no : ' ' + u.no + '番') : '') }); });
+  phCourses45().forEach(function(c) { if ((c.photos || []).indexOf(ref) >= 0) out.push({ type: 'course', typeLabel: phT117('コース', 'Course'), id: c.id, name: c.name || phT117('(無題)', '(untitled)') }); });
+  phRuns45().forEach(function(r) { if ((r.photos || []).indexOf(ref) >= 0) out.push({ type: 'run', typeLabel: phT117('走行', 'Run'), id: r.id, name: phRunLabel45(r) }); });
+  try { var stk = JSON.parse(localStorage.getItem('signal_sw_photo_stock') || '{}'); if ((stk.photos || []).indexOf(ref) >= 0) out.push({ type: 'stock', typeLabel: phT117('ストック', 'Stock'), id: '', name: phT117('ストップウォッチの写真ストック', 'Stopwatch photo stock') }); } catch (e) {}
+  phEvents45().forEach(function(e) { if ((e.photos || []).indexOf(ref) >= 0) out.push({ type: 'event', typeLabel: phT117('予定', 'Event'), id: e.id, name: e.date + ' ' + (e.title || '') }); });
   /* proto150: machine-ledger records link pool photos too */
   try {
     JSON.parse(localStorage.getItem('shellMachineRecords150') || '[]').forEach(function (r) {
-      if (r && (r.photos || []).indexOf(ref) >= 0) out.push({ type: 'machine', typeLabel: 'マシン台帳', id: r.id, name: (r.date || '') + ' ' + (r.title || '') });
+      if (r && (r.photos || []).indexOf(ref) >= 0) out.push({ type: 'machine', typeLabel: phT117('マシン台帳', 'Machine ledger'), id: r.id, name: (r.date || '') + ' ' + (r.title || '') });
     });
   } catch (e) {}
   return out;
@@ -20212,10 +20216,10 @@ function renderPhotos45() {
 }
 function phDetailHtml45(id) {
   var pool = phPool45();
-  if (!pool[id]) return '<button type="button" class="ph-back45" onclick="phBack45()">‹ 写真一覧へ</button><div class="ph-none45">写真が見つかりませんでした。</div>';
+  if (!pool[id]) return '<button type="button" class="ph-back45" onclick="phBack45()">' + phT117('‹ 写真一覧へ', '‹ Back to photos') + '</button><div class="ph-none45">' + phT117('写真が見つかりませんでした。', 'This photo could not be found.') + '</div>';
   var t = phTs45(id);
-  var h = '<button type="button" class="ph-back45" onclick="phBack45()">‹ 写真一覧へ</button>'
-    + '<button type="button" class="ph-back45" style="margin-left:8px" onclick="calSearchOpen103()">🔍 検索</button>';
+  var h = '<button type="button" class="ph-back45" onclick="phBack45()">' + phT117('‹ 写真一覧へ', '‹ Back to photos') + '</button>'
+    + '<button type="button" class="ph-back45" style="margin-left:8px" onclick="calSearchOpen103()">' + phT117('🔍 検索', '🔍 Search') + '</button>';
   h += '<img class="ph-big45" src="' + swPhotoSrc('pool:' + id) + '" alt="">';
   /* proto221: opened from a calendar photo-group tile --
      step through every photo of the group */
@@ -20224,34 +20228,34 @@ function phDetailHtml45(id) {
     var ix221 = g221.ids.indexOf(id);
     var pv221 = g221.ids[(ix221 + g221.ids.length - 1) % g221.ids.length];
     var nx221 = g221.ids[(ix221 + 1) % g221.ids.length];
-    h += '<div class="ph-nav221"><button type="button" class="ph-back45" onclick="window.__phNavKeep221=1;phOpenPhoto45(\'' + pv221 + '\')">‹ 前の写真</button><span class="ph-navn221">' + (ix221 + 1) + ' / ' + g221.ids.length + '枚目</span><button type="button" class="ph-back45" onclick="window.__phNavKeep221=1;phOpenPhoto45(\'' + nx221 + '\')">次の写真 ›</button></div>';
+    h += '<div class="ph-nav221"><button type="button" class="ph-back45" onclick="window.__phNavKeep221=1;phOpenPhoto45(\'' + pv221 + '\')">' + phT117('‹ 前の写真', '‹ Previous') + '</button><span class="ph-navn221">' + (ix221 + 1) + ' / ' + g221.ids.length + (phEn117() ? '' : '枚目') + '</span><button type="button" class="ph-back45" onclick="window.__phNavKeep221=1;phOpenPhoto45(\'' + nx221 + '\')">' + phT117('次の写真 ›', 'Next ›') + '</button></div>';
   }
-  h += '<div class="ph-meta45">' + (t ? ('撮影（保存）日：' + new Date(t).toLocaleDateString('ja-JP') + ' ' + calPad39(new Date(t).getHours()) + ':' + calPad39(new Date(t).getMinutes())) : '日付不明') + '</div>';
+  h += '<div class="ph-meta45">' + (t ? (phEn117() ? ('Saved: ' + new Date(t).toLocaleDateString('en-US') + ' ' + calPad39(new Date(t).getHours()) + ':' + calPad39(new Date(t).getMinutes())) : ('撮影（保存）日：' + new Date(t).toLocaleDateString('ja-JP') + ' ' + calPad39(new Date(t).getHours()) + ':' + calPad39(new Date(t).getMinutes()))) : phT117('日付不明', 'Date unknown')) + '</div>';
   var links = phLinks45(id);
-  h += '<div class="ph-h45">使われている場所</div>';
+  h += '<div class="ph-h45">' + phT117('使われている場所', 'Used in') + '</div>';
   if (links.length) links.forEach(function(l) {
-    h += '<div class="ph-link45"><span class="t">' + calEsc39(l.typeLabel) + '</span><span class="n">' + calEsc39(l.name) + '</span>' + (l.type !== 'stock' ? '<button type="button" class="ph-unlink45" onclick="phGo138(\'' + l.type + '\',\'' + l.id + '\')">見る</button><button type="button" class="ph-unlink45" onclick="phUnlink45(\'' + id + '\',\'' + l.type + '\',\'' + l.id + '\')">外す</button>' : '') + '</div>';
+    h += '<div class="ph-link45"><span class="t">' + calEsc39(l.typeLabel) + '</span><span class="n">' + calEsc39(l.name) + '</span>' + (l.type !== 'stock' ? '<button type="button" class="ph-unlink45" onclick="phGo138(\'' + l.type + '\',\'' + l.id + '\')">' + phT117('見る', 'View') + '</button><button type="button" class="ph-unlink45" onclick="phUnlink45(\'' + id + '\',\'' + l.type + '\',\'' + l.id + '\')">' + phT117('外す', 'Remove') + '</button>' : '') + '</div>';
   });
-  else h += '<div class="ph-none45">まだどこにも付けられていません。</div>';
-  h += '<div class="ph-h45">この写真を付ける</div>';
+  else h += '<div class="ph-none45">' + phT117('まだどこにも付けられていません。', 'Not attached anywhere yet.') + '</div>';
+  h += '<div class="ph-h45">' + phT117('この写真を付ける', 'Attach this photo') + '</div>';
   var units = phUnits45();
   if (units.length) {
-    h += '<div class="ph-attach45"><select id="phAtUnit45">' + units.map(function(u) { return '<option value="' + u.id + '">' + calEsc39(phUnitLabel45(u)) + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'unit\')">台帳に付ける</button></div>';
+    h += '<div class="ph-attach45"><select id="phAtUnit45">' + units.map(function(u) { return '<option value="' + u.id + '">' + calEsc39(phUnitLabel45(u)) + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'unit\')">' + phT117('台帳に付ける', 'Attach to motor ledger') + '</button></div>';
   }
   var courses = phCourses45();
   if (courses.length) {
-    h += '<div class="ph-attach45"><select id="phAtCourse45">' + courses.map(function(c) { return '<option value="' + c.id + '">' + calEsc39(c.name || '(無題)') + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'course\')">コースに付ける</button></div>';
+    h += '<div class="ph-attach45"><select id="phAtCourse45">' + courses.map(function(c) { return '<option value="' + c.id + '">' + calEsc39(c.name || phT117('(無題)', '(untitled)')) + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'course\')">' + phT117('コースに付ける', 'Attach to course') + '</button></div>';
   }
   var runs = phRuns45().slice().sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); }).slice(0, 30);
   if (runs.length) {
-    h += '<div class="ph-attach45"><select id="phAtRun45">' + runs.map(function(r) { return '<option value="' + r.id + '">' + calEsc39(phRunLabel45(r)) + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'run\')">走行に付ける</button></div>';
+    h += '<div class="ph-attach45"><select id="phAtRun45">' + runs.map(function(r) { return '<option value="' + r.id + '">' + calEsc39(phRunLabel45(r)) + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'run\')">' + phT117('走行に付ける', 'Attach to run') + '</button></div>';
   }
   var evs = phEvents45().slice().sort(function(a, b) { return a.date < b.date ? -1 : 1; });
   if (evs.length) {
-    h += '<div class="ph-attach45"><select id="phAtEvent45">' + evs.map(function(e) { return '<option value="' + e.id + '">' + calEsc39(e.date + ' ' + (e.title || '')) + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'event\')">予定に付ける</button></div>';
+    h += '<div class="ph-attach45"><select id="phAtEvent45">' + evs.map(function(e) { return '<option value="' + e.id + '">' + calEsc39(e.date + ' ' + (e.title || '')) + '</option>'; }).join('') + '</select><button type="button" onclick="phAttach45(\'' + id + '\',\'event\')">' + phT117('予定に付ける', 'Attach to event') + '</button></div>';
   }
-  if (!units.length && !courses.length && !runs.length && !evs.length) h += '<div class="ph-none45">付け先がまだありません（台帳・コース・走行記録・予定を作ると選べます）。</div>';
-  h += '<button type="button" class="ph-del45" onclick="phDelete45(\'' + id + '\')">この写真を削除</button>';
+  if (!units.length && !courses.length && !runs.length && !evs.length) h += '<div class="ph-none45">' + phT117('付け先がまだありません（台帳・コース・走行記録・予定を作ると選べます）。', 'Nothing to attach to yet. Create a ledger entry, a course, a run record or an event first.') + '</div>';
+  h += '<button type="button" class="ph-del45" onclick="phDelete45(\'' + id + '\')">' + phT117('この写真を削除', 'Delete this photo') + '</button>';
   return h;
 }
 function phBack45() { phSel45 = null; renderPhotos45(); }
@@ -20262,7 +20266,7 @@ function phAttach45(pid, type) {
   if (type === 'unit') {
     var sel = document.getElementById('phAtUnit45'); if (!sel) return;
     var a = phUnits45(); var u = a.filter(function(x) { return x.id === sel.value; })[0]; if (!u) return;
-    if (u.photoId && u.photoId !== pid && !confirm('この個体には別の写真が付いています。置き換えますか？')) return;
+    if (u.photoId && u.photoId !== pid && !confirm(phT117('この個体には別の写真が付いています。置き換えますか？', 'This motor already has a different photo. Replace it?'))) return;
     u.photoId = pid; phSaveUnits45(a);
   } else if (type === 'course') {
     var sel2 = document.getElementById('phAtCourse45'); if (!sel2) return;
@@ -23827,16 +23831,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     locs60().forEach(function (l) {
       if (typeof l.lat !== 'number' || typeof l.lon !== 'number') return;
       var c = counts60(l.id);
-      var html = '<b>' + esc60(shellLocDispName93(l)) + '</b><br>大会 ' + c.t + ' 件 ・ 走行 ' + c.r + ' 件 ・ 計測 ' + c.m + ' 件' +
-        '<br><button type="button" class="map-pop-btn60" onclick="mapGoRuns60(\'' + l.id + '\')">走行記録を開く</button>'
-        + '<button type="button" class="map-pop-btn60" style="margin-left:6px" onclick="calSearchOpen103()">🔍 検索</button>' + (window.mapHistHtml62 ? window.mapHistHtml62(l.id) : '');
+      var html = '<b><span class="enkeep117">' + esc60(shellLocDispName93(l)) + '</span></b><br>' + (en60() ? ('Events ' + c.t + ' · Runs ' + c.r + ' · Measurements ' + c.m) : ('大会 ' + c.t + ' 件 ・ 走行 ' + c.r + ' 件 ・ 計測 ' + c.m + ' 件')) +
+        '<br><button type="button" class="map-pop-btn60" onclick="mapGoRuns60(\'' + l.id + '\')">' + (en60() ? 'Open run records' : '走行記録を開く') + '</button>'
+        + '<button type="button" class="map-pop-btn60" style="margin-left:6px" onclick="calSearchOpen103()">' + (en60() ? '🔍 Search' : '🔍 検索') + '</button>' + (window.mapHistHtml62 ? window.mapHistHtml62(l.id) : '');
       var mk = L.marker([l.lat, l.lon], { icon: pinIcon60('#ff7a00') }).bindPopup(html);
       markers60['mine:' + l.id] = mk; layerMine60.addLayer(mk);
     });
     (window.SHELL_STATIONS60 || []).forEach(function (st, i) {
       if (typeof st.lat !== 'number' || typeof st.lon !== 'number') return;
-      var html = '<b>' + esc60(st.n) + '</b><br>' + esc60(st.p) + '　' + esc60(st.a) +
-        (st.t ? '<br>TEL：' + esc60(st.t) : '') + (st.c ? '<br>サーキット設置店' : '');
+      var html = '<b><span class="enkeep117">' + esc60(st.n) + '</span></b><br><span class="enkeep117">' + esc60(st.p) + '　' + esc60(st.a) + '</span>' +
+        (st.t ? '<br>' + (en60() ? 'TEL: ' : 'TEL：') + esc60(st.t) : '') + (st.c ? '<br>' + (en60() ? 'Circuit available' : 'サーキット設置店') : '');
       var mk = L.marker([st.lat, st.lon], { icon: pinIcon60('#2f7bff') }).bindPopup(html);
       markers60['st:' + i] = mk; layerSt60.addLayer(mk);
     });
@@ -23864,6 +23868,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (mk) setTimeout(function () { mk.openPopup(); }, 250);
   };
 
+  function en60() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } } /* p1exp117 (item 938) */
   function renderMapList60() {
     var box = document.getElementById('mapList60');
     if (!box) return;
@@ -23876,11 +23881,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
       if (!mine.length) h += '<div class="map-item60"><span class="mt">まだ会場がありません。大会登録やストップウォッチで場所が記録されると、ここに出ます。</span></div>';
       withC.forEach(function (l) {
         var c = counts60(l.id);
-        h += '<div class="map-item60" onclick="mapFly60(\'mine:' + l.id + '\',' + l.lat + ',' + l.lon + ')"><span class="nm">' + esc60(l.name || '名称未設定') + '</span><div class="mt">大会 ' + c.t + ' 件 ・ 走行 ' + c.r + ' 件 ・ 計測 ' + c.m + ' 件</div><button type="button" class="map-del273" onclick="event.stopPropagation();shellLocDel97(\'' + l.id + '\')">削除</button></div>';
+        h += '<div class="map-item60" onclick="mapFly60(\'mine:' + l.id + '\',' + l.lat + ',' + l.lon + ')"><span class="nm enkeep117">' + esc60(l.name || (en60() ? 'Unnamed' : '名称未設定')) + '</span><div class="mt">大会 ' + c.t + ' 件 ・ 走行 ' + c.r + ' 件 ・ 計測 ' + c.m + ' 件</div><button type="button" class="map-del273" onclick="event.stopPropagation();shellLocDel97(\'' + l.id + '\')">削除</button></div>';
       });
       noC.forEach(function (l) {
         var c = counts60(l.id);
-        h += '<div class="map-item60"><span class="nm">' + esc60(l.name || '名称未設定') + '</span><div class="mt">座標なし（GPSで取得するとピンが出ます）・ 大会 ' + c.t + ' 件 ・ 走行 ' + c.r + ' 件 ・ 計測 ' + c.m + ' 件</div><button type="button" class="map-del273" onclick="shellLocDel97(\'' + l.id + '\')">削除</button></div>';
+        h += '<div class="map-item60"><span class="nm enkeep117">' + esc60(l.name || (en60() ? 'Unnamed' : '名称未設定')) + '</span><div class="mt">座標なし（GPSで取得するとピンが出ます）・ 大会 ' + c.t + ' 件 ・ 走行 ' + c.r + ' 件 ・ 計測 ' + c.m + ' 件</div><button type="button" class="map-del273" onclick="shellLocDel97(\'' + l.id + '\')">削除</button></div>';
       });
       h += '</div>';
     }
@@ -23890,10 +23895,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       sts.forEach(function (st) { if (prefs.indexOf(st.p) < 0) prefs.push(st.p); });
       var curPref = (document.getElementById('mapPref60') || {}).value || '';
       var q = ((document.getElementById('mapQ60') || {}).value || '').trim();
-      h += '<div class="map-sec60"><h4><span class="map-dot60" style="background:#2f7bff"></span>ミニ四駆ステーション（' + sts.length + '店）</h4>';
-      h += '<div class="map-search60"><select id="mapPref60" class="shell-set-sel29" onchange="renderMapList60()"><option value="">全ての都道府県</option>' +
-        prefs.map(function (p) { return '<option value="' + esc60(p) + '"' + (curPref === p ? ' selected' : '') + '>' + esc60(p) + '</option>'; }).join('') + '</select>' +
-        '<input type="text" id="mapQ60" class="shell-set-sel29" placeholder="店名で検索" value="' + esc60(q) + '" oninput="renderMapList60()"></div>';
+      h += '<div class="map-sec60"><h4><span class="map-dot60" style="background:#2f7bff"></span>' + (en60() ? ('Mini 4WD Stations (' + sts.length + ' shops)') : ('ミニ四駆ステーション（' + sts.length + '店）')) + '</h4>';
+      h += '<div class="map-search60"><select id="mapPref60" class="shell-set-sel29 enkeep117" onchange="renderMapList60()"><option value="">' + (en60() ? 'All prefectures' : '全ての都道府県') + '</option>' +
+        prefs.map(function (p) { return '<option class="enkeep117" value="' + esc60(p) + '"' + (curPref === p ? ' selected' : '') + '>' + esc60(p) + '</option>'; }).join('') + '</select>' +
+        '<input type="text" id="mapQ60" class="shell-set-sel29" placeholder="' + (en60() ? 'Search by shop name' : '店名で検索') + '" value="' + esc60(q) + '" oninput="renderMapList60()"></div>';
       var shown = 0;
       var rows = '';
       sts.forEach(function (st, i) {
@@ -23901,9 +23906,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
         if (q && st.n.indexOf(q) < 0 && st.a.indexOf(q) < 0) return;
         shown++;
         var click = (typeof st.lat === 'number') ? ' onclick="mapFly60(\'st:' + i + '\',' + st.lat + ',' + st.lon + ')"' : '';
-        rows += '<div class="map-item60"' + click + '><span class="nm">' + esc60(st.n) + '</span><div class="mt">' + esc60(st.p) + '　' + esc60(st.a) + (st.c ? ' ・ サーキット設置店' : '') + (typeof st.lat !== 'number' ? ' ・ 座標なし' : '') + '</div>' + (st.t ? '<div class="mt">TEL：' + esc60(st.t) + '</div>' : '') + '</div>';
+        rows += '<div class="map-item60"' + click + '><span class="nm enkeep117">' + esc60(st.n) + '</span><div class="mt"><span class="enkeep117">' + esc60(st.p) + '　' + esc60(st.a) + '</span>' + (st.c ? (en60() ? ' · Circuit available' : ' ・ サーキット設置店') : '') + (typeof st.lat !== 'number' ? (en60() ? ' · No coordinates' : ' ・ 座標なし') : '') + '</div>' + (st.t ? '<div class="mt">' + (en60() ? 'TEL: ' : 'TEL：') + esc60(st.t) + '</div>' : '') + '</div>';
       });
-      if (!shown) h += '<div class="map-item60"><span class="mt">条件に合う店舗がありません。</span></div>';
+      if (!shown) h += '<div class="map-item60"><span class="mt">' + (en60() ? 'No shops match the conditions.' : '条件に合う店舗がありません。') + '</span></div>';
       else h += '<div class="map-scroll60">' + rows + '</div>';
       h += '</div>';
     }
@@ -23925,7 +23930,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
     if (!map60) {
       map60 = L.map('mapEl60').setView([37.6, 138.0], 5);
-      baseStd60 = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '出典：地理院タイル（国土地理院）' });
+      baseStd60 = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', { maxZoom: 18, attribution: (en60() ? 'GSI Tiles (Geospatial Information Authority of Japan)' : '出典：地理院タイル（国土地理院）') });
       baseStd60.addTo(map60);
       layerMine60 = L.layerGroup().addTo(map60);
       layerSt60 = L.layerGroup().addTo(map60);
@@ -24339,9 +24344,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if (!offiLayer64) {
       offiLayer64 = L.layerGroup();
       officialEvents64().forEach(function (e) {
-        var html = '<b>' + esc64(e.title) + '</b><br>' + e.date.replace(/-/g, '/') + '<br>' + esc64(e.venue) +
-          (e.deadline ? '<br>申込締切：' + esc64(e.deadline) : '') + (e.memo ? '<br>' + esc64(e.memo) : '') +
-          '<br><button type="button" class="map-pop-btn60" onclick="mapGoCal62(\'' + e.date + '\')">カレンダーで見る</button>';
+        var html = '<b><span class="enkeep117">' + esc64(e.title) + '</span></b><br>' + e.date.replace(/-/g, '/') + '<br><span class="enkeep117">' + esc64(e.venue) + '</span>' +
+          (e.deadline ? '<br>' + (en64() ? 'Entry deadline: ' : '申込締切：') + esc64(e.deadline) : '') + (e.memo ? '<br><span class="enkeep117">' + esc64(e.memo) + '</span>' : '') +
+          '<br><button type="button" class="map-pop-btn60" onclick="mapGoCal62(\'' + e.date + '\')">' + (en64() ? 'View in calendar' : 'カレンダーで見る') + '</button>';
         var mk = L.marker([e.lat, e.lon], { icon: pinIcon64('#e5484d') }).bindPopup(html);
         offiMarkers64[e.key] = mk; offiLayer64.addLayer(mk);
       });
@@ -24388,6 +24393,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       }
     }, 100);
   };
+  function en64() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } } /* p1exp117 (item 938) */
   function renderOffiList64() {
     var box = document.getElementById('mapList60');
     if (!box) return;
@@ -24401,7 +24407,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     sec.className = 'map-sec60';
     var h = '<h4><span class="map-dot60" style="background:#e5484d"></span>公式イベント（' + evs.length + '件）</h4>';
     evs.forEach(function (e) {
-      h += '<div class="map-item60" onclick="mapFlyOffi64(\'' + e.key.replace(/'/g, "\\'") + '\')"><span class="nm">' + esc64(e.title) + '</span><div class="mt">' + e.date.replace(/-/g, '/') + '　' + esc64(e.venue) + '</div></div>';
+      h += '<div class="map-item60" onclick="mapFlyOffi64(\'' + e.key.replace(/'/g, "\\'") + '\')"><span class="nm enkeep117">' + esc64(e.title) + '</span><div class="mt">' + e.date.replace(/-/g, '/') + '　<span class="enkeep117">' + esc64(e.venue) + '</span></div></div>';
     });
     sec.innerHTML = h;
     box.appendChild(sec);
@@ -25098,6 +25104,7 @@ function csSvgHtml(pieces, heights, ghost, lanes) {
     closeDlg();
     refresh69();
   };
+  function en69f() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } } /* p1exp117 (item 938) */
   window.shellLocRename69 = function (id) {
     var l = locs().filter(function (x) { return x.id === id; })[0];
     if (!l) return;
@@ -25106,11 +25113,11 @@ function csSvgHtml(pieces, heights, ghost, lanes) {
     d.id = 'locRename69';
     d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
     d.innerHTML = '<div style="background:#1c1c1e;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:18px;width:100%;max-width:340px;color:#fff">' +
-      '<div style="font-weight:700;font-size:16px;margin-bottom:6px">場所の名前を変更</div>' +
-      '<div style="font-size:12.5px;color:#aeaeb2;margin-bottom:10px">今の名前：' + esc(shellLocDispName93(l)) + '</div>' +
-      '<input id="locRenameInp69" type="text" placeholder="例：○○サーキット" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#2c2c2e;color:#fff;font-size:16px;margin-bottom:12px">' +
-      '<div style="display:flex;gap:8px"><button type="button" onclick="shellLocRenameClose69()" style="flex:1;padding:11px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:15px">やめる</button>' +
-      '<button type="button" onclick="shellLocRenameSave69(\'' + id + '\')" style="flex:1;padding:11px;border-radius:8px;border:none;background:#ff7a00;color:#fff;font-weight:700;font-size:15px">保存</button></div></div>';
+      '<div style="font-weight:700;font-size:16px;margin-bottom:6px">' + (en69f() ? 'Rename location' : '場所の名前を変更') + '</div>' +
+      '<div style="font-size:12.5px;color:#aeaeb2;margin-bottom:10px">' + (en69f() ? 'Current name: ' : '今の名前：') + esc(shellLocDispName93(l)) + '</div>' +
+      '<input id="locRenameInp69" type="text" placeholder="' + (en69f() ? 'Example: ○○ Circuit' : '例：○○サーキット') + '" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#2c2c2e;color:#fff;font-size:16px;margin-bottom:12px">' +
+      '<div style="display:flex;gap:8px"><button type="button" onclick="shellLocRenameClose69()" style="flex:1;padding:11px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:15px">' + (en69f() ? 'Cancel' : 'やめる') + '</button>' +
+      '<button type="button" onclick="shellLocRenameSave69(\'' + id + '\')" style="flex:1;padding:11px;border-radius:8px;border:none;background:#ff7a00;color:#fff;font-weight:700;font-size:15px">' + (en69f() ? 'Save' : '保存') + '</button></div></div>';
     document.body.appendChild(d);
     var inp = document.getElementById('locRenameInp69');
     if (inp) { inp.value = (l.name && l.name !== '名称未設定') ? l.name : ''; setTimeout(function () { inp.focus(); }, 60); }
@@ -25151,7 +25158,7 @@ function csSvgHtml(pieces, heights, ghost, lanes) {
         var el = e.popup.getElement(); if (!el) return;
         var c = el.querySelector('.leaflet-popup-content'); if (!c || c.querySelector('.loc-rename69')) return;
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'map-pop-btn60 loc-rename69'; b.textContent = '名前を変更';
+        b.type = 'button'; b.className = 'map-pop-btn60 loc-rename69'; b.textContent = en69f() ? 'Rename' : '名前を変更';
         b.onclick = function () { try { map.closePopup(); } catch (e2) {} window.shellLocRename69(hit[0].id); };
         c.appendChild(document.createElement('br')); c.appendChild(b);
       } catch (e3) {}
@@ -30266,7 +30273,7 @@ function svgTop(pieces, rot) {
      direction a plain rotation would need), so the pattern spilled
      8.6cm outside the road on one side and left the other side bare.
      The direction arrow is the theme orange (#FF7A00), not green. */
-  {
+  if (pieces[0] && pieces[0].t === 'start') { /* p1exp116 (item 54 D): the checker and arrow belong to a leading start piece only -- the condition the 3D views already used; before this, the top view drew them at the first piece of every course */
     const p0 = pts[0], ch = Math.cos(p0.th), sh = Math.sin(p0.th);
     const L2W = ([lx, ly]) => [p0.x + lx * ch - ly * sh, p0.y + lx * sh + ly * ch];
     const sq = ROAD_W / 4;
@@ -30305,6 +30312,78 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   }
 }
 
+</script>
+<script>
+/* ===== p1exp116 (item 54, decided 2026-12-23): the
+   lane changer's bridge band -- one shared shape for
+   every view. Height from NOIR's 3D proportions: the
+   rise on NOIR's 3D video measures about 6.5% of one
+   lane-changer piece (71px of 1100px); applied to
+   this app's 162cm span that is 105.3mm, and the
+   user's word was that 105 is fine when the value
+   comes out near 105 -- so the band rises exactly
+   105mm. Outline transplanted from NOIR's form: a
+   straight climb, a flat top of a fifth of the span
+   centred on the span, a straight descent (the slope
+   that follows, 105mm over 0.4 x 162cm, is 0.162 --
+   the video's measured 0.16, about 9 degrees). The
+   two top corners carry the small round read from
+   the video; the feet stay exactly at ground level
+   so the band meets the neighbouring pieces flush.
+   The band is 53.55mm thick, so the opening under
+   it peaks at 0.49 x 105 = 51.45mm (the video's
+   measured ratio). Drawing only: the centreline,
+   the physics surface and the side view never see
+   this. liftAt() serves the sim dots and the viewer
+   car's surface probe: the crossing lane rides the
+   band, the two under-passing lanes stay at ground
+   height. */
+window.csLcBand116 = (function () {
+  var H = 105, THICK = 53.55, LEN = 162, HW = 5.75;
+  function ease(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+  function crossY(u) { return u <= 40.5 ? 11.5 : u >= 121.5 ? -11.5 : 11.5 - 23 * ease((u - 40.5) / 81); }
+  function laneAY(u) { return u <= 54 ? 0 : u >= 108 ? 11.5 : 11.5 * ease((u - 54) / 54); }
+  function laneBY(u) { return u <= 54 ? -11.5 : u >= 108 ? 0 : -11.5 + 11.5 * ease((u - 54) / 54); }
+  function rawProf(t) { return t < 0.4 ? t / 0.4 : t > 0.6 ? (1 - t) / 0.4 : 1; }
+  function prof(t) {
+    if (t <= 0 || t >= 1) return 0;
+    var w = 0.02, s, y, r = rawProf(t);
+    if (t > 0.4 - w && t < 0.4 + w) { s = (t - 0.4 + w) / (2 * w); y = 1 - 2.5 * w * (1 - s) * (1 - s); return y < r ? y : r; }
+    if (t > 0.6 - w && t < 0.6 + w) { s = (t - 0.6 + w) / (2 * w); y = 1 - 2.5 * w * s * s; return y < r ? y : r; }
+    return r;
+  }
+  function liftAt(spans, s, off) {
+    if (!spans || typeof off !== 'number' || !isFinite(off)) return 0;
+    for (var i = 0; i < spans.length; i++) {
+      var sp = spans[i];
+      if (!sp || (sp.t !== 'lc' && sp.t !== 'lcRev')) continue;
+      var len = sp.b - sp.a;
+      if (!(len > 0) || s < sp.a - 1e-9 || s > sp.b + 1e-9) continue;
+      var u = (s - sp.a) * LEN / len;
+      var mir = (sp.t === 'lcRev' || sp.f) ? 1 : -1;
+      var ly = mir * off;
+      var dc = Math.abs(ly - crossY(u));
+      if (dc <= Math.abs(ly - laneAY(u)) && dc <= Math.abs(ly - laneBY(u))) return H * prof(u / LEN);
+      return 0;
+    }
+    return 0;
+  }
+  function samples(step) {
+    var us = [], u;
+    for (u = 0; u < LEN - 1e-9; u += step) us.push(u);
+    us.push(LEN);
+    var cs = us.map(function (u) { return [u, crossY(u)]; });
+    return us.map(function (u, i) {
+      var p0 = cs[Math.max(0, i - 1)], p2 = cs[Math.min(cs.length - 1, i + 1)];
+      var dx = p2[0] - p0[0], dy = p2[1] - p0[1], mh = Math.hypot(dx, dy) || 1;
+      var nx = -dy / mh, ny = dx / mh;
+      return { u: u, lift: H * prof(u / LEN),
+        l: [u + HW * nx, cs[i][1] + HW * ny], r: [u - HW * nx, cs[i][1] - HW * ny] };
+    });
+  }
+  return { H: H, THICK: THICK, LEN: LEN, prof: prof, liftAt: liftAt, samples: samples,
+    crossY: crossY, laneAY: laneAY, laneBY: laneBY };
+})();
 </script>
 <script>
 /* ===== proto108: course creation is back — new v3 builder =====
@@ -32133,20 +32212,22 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
       b.querySelector('.dr113-nm').textContent = en ? m.en : m.ja;
       b.addEventListener('click', function () {
         /* p1exp31 (item 939): hide the drawer instantly FIRST,
-           then navigate on the next beat. p1exp28 navigated
-           first while the translucent drawer stayed fully
-           painted for the whole synchronous render, which the
-           user felt as a long dead wait after the tap. Hiding
-           first keeps p1exp28's guarantee -- the drawer can
-           never be painted over a switched screen, because it
-           is already gone before the destination's first
-           paint -- and the tap answers at once. */
+           then navigate. p1exp117 (item 939, second round):
+           the navigation now runs in the SAME task, right
+           after the hide. p1exp31 deferred it with a
+           setTimeout(0), which still cost a task round-trip
+           plus an intermediate paint of the old screen with
+           the drawer gone -- the wait the user kept feeling.
+           The class removals above happen before drGo runs
+           and no paint can intervene inside one task, so
+           p1exp28's guarantee (the drawer is never painted
+           over a switched screen) still holds. */
         if (drHideTimer) { clearTimeout(drHideTimer); drHideTimer = null; }
         drOpenState = false;
         wrap.classList.remove('shown');
         wrap.classList.remove('open');
         wrap.setAttribute('aria-hidden', 'true');
-        setTimeout(function () { try { drGo(k); } catch (e) {} }, 0);
+        try { drGo(k); } catch (e) {}
       });
       list.appendChild(b);
     });
@@ -33242,9 +33323,50 @@ function projT(p, sp, off) { return projP(p.x, p.y, G.zAt(p.s) + tiltZ128(sp, of
         for (var q2 = 0; q2 < ticks39.length; q2++) parts.push('<polyline points="' + toIso39([ticks39[q2][0], ticks39[q2][1]]) + '" fill="none" stroke="#8a8f98" stroke-width="1" vector-effect="non-scaling-stroke"/>');
         var unders39 = [[54, 0, 108, 11.5], [54, -11.5, 108, 0]];
         for (var q3 = 0; q3 < unders39.length; q3++) for (var q4 = 0; q4 < 2; q4++) parts.push('<polyline points="' + toIso39(makePath39(unders39[q3][0], unders39[q3][1], unders39[q3][2], unders39[q3][3], q4 ? -1 : 1)) + '" fill="none" stroke="#b6bac1" stroke-width="1" vector-effect="non-scaling-stroke"/>');
-        var bw39 = [makePath39(40.5, 11.5, 121.5, -11.5, 1), makePath39(40.5, 11.5, 121.5, -11.5, -1)];
-        parts.push('<polygon points="' + toIso39(bw39[0].concat(bw39[1].slice().reverse())) + '" fill="#f2f3f5" stroke="none"/>');
-        for (var q5 = 0; q5 < 2; q5++) parts.push('<polyline points="' + toIso39(bw39[q5]) + '" fill="none" stroke="#b6bac1" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+        /* p1exp116 (item 54 A-C): the band stands at
+           its NOIR-proportioned height now
+           (window.csLcBand116): the lifted top, the
+           front skirt down to the underside, and the
+           underside across the opening, so the two
+           lanes passing underneath show through the
+           opening. The plan path is the helper's edge
+           pair -- the same centre and normals as the
+           flat band's edges. Without the helper the
+           old flat band is drawn, unchanged. */
+        var B39 = window.csLcBand116;
+        var smp39 = B39 ? B39.samples(2.025) : null;
+        if (smp39) {
+          var toIso39P = function (q, lift) {
+            var ly = mir39 * q[1];
+            var wp = { x: e39.x + q[0] * ch39 - ly * sh39, y: e39.y + q[0] * sh39 + ly * ch39, s: r.sp.a + q[0] };
+            var pr = projT(wp, r.sp, ly);
+            return [pr[0], pr[1] - lift * ZS166];
+          };
+          var fmt39 = function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); };
+          var topL39 = smp39.map(function (m) { return toIso39P(m.l, m.lift); });
+          var topR39 = smp39.map(function (m) { return toIso39P(m.r, m.lift); });
+          var botL39 = smp39.map(function (m) { return toIso39P(m.l, Math.max(m.lift - B39.THICK, 0)); });
+          var botR39 = smp39.map(function (m) { return toIso39P(m.r, Math.max(m.lift - B39.THICK, 0)); });
+          var oi0 = -1, oi1 = -1;
+          for (var qi = 0; qi < smp39.length; qi++) if (smp39[qi].lift > B39.THICK) { if (oi0 < 0) oi0 = qi; oi1 = qi; }
+          if (oi0 >= 0 && oi1 > oi0) {
+            var und39 = [];
+            for (var qj = oi0; qj <= oi1; qj++) und39.push(fmt39(botL39[qj]));
+            for (var qk = oi1; qk >= oi0; qk--) und39.push(fmt39(botR39[qk]));
+            parts.push('<polygon points="' + und39.join(' ') + '" fill="#a9adb6" stroke="none"/>');
+          }
+          var midI39 = Math.floor(smp39.length / 2);
+          var frontL39 = topL39[midI39][1] >= topR39[midI39][1];
+          var skT39 = frontL39 ? topL39 : topR39, skB39 = frontL39 ? botL39 : botR39;
+          parts.push('<polygon points="' + skT39.map(fmt39).join(' ') + ' ' + skB39.slice().reverse().map(fmt39).join(' ') + '" fill="#dde0e4" stroke="none"/>');
+          parts.push('<polygon points="' + topL39.map(fmt39).join(' ') + ' ' + topR39.slice().reverse().map(fmt39).join(' ') + '" fill="#f2f3f5" stroke="none"/>');
+          parts.push('<polyline points="' + topL39.map(fmt39).join(' ') + '" fill="none" stroke="#b6bac1" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+          parts.push('<polyline points="' + topR39.map(fmt39).join(' ') + '" fill="none" stroke="#b6bac1" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+        } else {
+          var bw39 = [makePath39(40.5, 11.5, 121.5, -11.5, 1), makePath39(40.5, 11.5, 121.5, -11.5, -1)];
+          parts.push('<polygon points="' + toIso39(bw39[0].concat(bw39[1].slice().reverse())) + '" fill="#f2f3f5" stroke="none"/>');
+          for (var q5 = 0; q5 < 2; q5++) parts.push('<polyline points="' + toIso39(bw39[q5]) + '" fill="none" stroke="#b6bac1" stroke-width="1" vector-effect="non-scaling-stroke"/>');
+        }
       } else {
         [DIV, -DIV].forEach(function (off) {
           var dl = r.seg.map(function (p) { return offP(p, off); });
@@ -34411,7 +34533,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp115';
+    div.textContent = '2.0-p1exp117';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -35620,8 +35742,8 @@ if (typeof window.renderSwHistory === 'function') {
     h += '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">電池</div><select class="ml-sel" id="mlFBatt150" onchange="mlSync150()">' + opts(BATTERIES, st.battery) + '</select></div>'
       + '<div class="ml-cell"><div class="ml-lab">定格トルク（mN·m）</div><input type="number" step="0.1" class="ml-inp" id="mlFTorque150" placeholder="モーターで自動入力" value="' + (st.torque != null ? st.torque : '') + '" oninput="mlSync150()"></div></div>'; /* p1exp12 (TODO 272) */
     h += '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">重心の高さ（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlFCg150" placeholder="空欄＝タイヤ半径" value="' + (st.cgH != null ? st.cgH : '') + '" oninput="mlSync150()"></div>'
-      + '<div class="ml-cell"><div class="ml-lab">スラスト角（度）</div><select class="ml-sel" id="mlFThrust150" onchange="mlSync150()"><option value="">未設定（0度）</option>' + (function () { var o = ''; for (var d = -5; d <= 10; d++) { o += '<option value="' + d + '"' + (st.thrust === d ? ' selected' : '') + '>' + (d > 0 ? '+' : '') + d + '°</option>'; } return o; })() + '</select></div></div>';
-    h += '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">地上高（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlFRide150" placeholder="空欄＝未設定" value="' + (st.rideH != null ? st.rideH : '') + '" oninput="mlSync150()"></div><div class="ml-cell"></div></div>';
+      + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('スラスト角（度）', 'Thrust angle (deg)') + '</div><select class="ml-sel" id="mlFThrust150" onchange="mlSync150()"><option value="">未設定（0度）</option>' + (function () { var o = ''; for (var d = -5; d <= 10; d++) { o += '<option value="' + d + '"' + (st.thrust === d ? ' selected' : '') + '>' + (d > 0 ? '+' : '') + d + '°</option>'; } return o; })() + '</select></div></div>';
+    h += '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">地上高（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlFRide150" placeholder="' + mlDetT1('空欄＝未設定', 'Blank = not set') + '" value="' + (st.rideH != null ? st.rideH : '') + '" oninput="mlSync150()"></div><div class="ml-cell"></div></div>';
     h += '<div class="ml-lab">ブレーキ</div><input type="text" class="ml-inp" id="mlFBrake150" placeholder="例：前 2mm／後 3mm、スポンジ" value="' + esc(st.brake) + '" oninput="mlSync150()">';
     h += '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">レーン</div><select class="ml-sel" id="mlFLane150" onchange="mlSync150()">' + opts(LANES, st.lane) + '</select></div>'
       + '<div class="ml-cell"><div class="ml-lab">天気</div><select class="ml-sel" id="mlFWeather150" onchange="mlSync150()">' + opts(WEATHERS, st.weather) + '</select></div></div>';
@@ -36682,6 +36804,7 @@ if (typeof window.renderSwHistory === 'function') {
             z167 += window.csV3TiltAt190(G167.spans, s, off167);
           }
         }
+        if (window.csLcBand116 && typeof off167 === 'number' && isFinite(off167)) z167 += window.csLcBand116.liftAt(G167.spans, s, off167); /* p1exp116 (item 54): the iso sim dot rides the lane changer's bridge band on the crossing lane, like the canvas viewer's dot */
         return [(qx - qy) * 0.866, (qx + qy) * 0.5 - z167 * zs167];
       };
     }
@@ -39755,7 +39878,7 @@ return r170;
       var nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(function (node) {
-        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('#helpJa, #helpEn, script, style')) return;
+        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('#helpJa, #helpEn, script, style, .enkeep117')) return;
         var cur = node.nodeValue;
         if (!cur || !/[\u3040-\u30ff\u3400-\u9fff]/.test(cur)) return;
         var out = translate179(cur);
@@ -39831,7 +39954,7 @@ return r170;
       var nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(function (node) {
-        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('#helpJa, #helpEn, script, style')) return;
+        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('#helpJa, #helpEn, script, style, .enkeep117')) return;
         var cur = node.nodeValue;
         if (!cur || !/[\u3040-\u30ff\u3400-\u9fff]/.test(cur)) return;
         var norm = norm180(cur);
@@ -39887,7 +40010,7 @@ return r170;
       var nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(function (node) {
-        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('#helpJa, #helpEn, script, style')) return;
+        if (node.parentElement && node.parentElement.closest && node.parentElement.closest('#helpJa, #helpEn, script, style, .enkeep117')) return;
         var cur = node.nodeValue;
         if (!cur || !/[\u3040-\u30ff\u3400-\u9fff]/.test(cur)) return;
         var norm = norm181(cur);
@@ -40230,7 +40353,7 @@ return r170;
         acceptNode: function (n) {
           var p = n.parentElement;
           if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.tagName === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
-          if (p.closest && p.closest('#helpJa, #helpEn')) return NodeFilter.FILTER_REJECT;
+          if (p.closest && p.closest('#helpJa, #helpEn, script, style, .enkeep117')) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
       });
@@ -42171,8 +42294,44 @@ return r170;
       for (var q2 = 0; q2 < ticks272.length; q2++) items.push({ kind: 'line', pts: toSurf272([ticks272[q2][0], ticks272[q2][1]]), col: '#9aa0a8', w: 1.4 });
       var unders272 = [[54, 0, 108, 11.5], [54, -11.5, 108, 0]];
       for (var q3 = 0; q3 < unders272.length; q3++) for (var q4 = 0; q4 < 2; q4++) items.push({ kind: 'line', pts: toSurf272(makePath272(unders272[q3][0], unders272[q3][1], unders272[q3][2], unders272[q3][3], q4 ? -1 : 1)), col: '#b6bac1', w: 1.1 });
-      items.push({ kind: 'line', pts: toSurf272(makePath272(40.5, 11.5, 121.5, -11.5, 1)), col: '#b6bac1', w: 1.1 });
-      items.push({ kind: 'line', pts: toSurf272(makePath272(40.5, 11.5, 121.5, -11.5, -1)), col: '#b6bac1', w: 1.1 });
+      /* p1exp116 (item 54 A-C): the bridge band at
+         its NOIR-proportioned height
+         (window.csLcBand116): a filled top following
+         the crossing lane, skirts down both edges to
+         the underside, and the underside across the
+         opening, so the two lanes passing underneath
+         show through it. The plan path is the
+         helper's edge pair -- the same centre and
+         normals as the flat edge lines this replaces.
+         Without the helper the old flat lines are
+         drawn, unchanged. */
+      var B272 = window.csLcBand116;
+      if (B272) {
+        var smp272 = B272.samples(2.025);
+        var topL272 = [], topR272 = [], botL272 = [], botR272 = [];
+        for (var bq2 = 0; bq2 < smp272.length; bq2++) {
+          var m272 = smp272[bq2];
+          var gL272 = toSurf272([m272.l])[0], gR272 = toSurf272([m272.r])[0];
+          topL272.push([gL272[0], gL272[1], gL272[2] + m272.lift]);
+          topR272.push([gR272[0], gR272[1], gR272[2] + m272.lift]);
+          var d272 = Math.max(m272.lift - B272.THICK, 0);
+          botL272.push([gL272[0], gL272[1], gL272[2] + d272]);
+          botR272.push([gR272[0], gR272[1], gR272[2] + d272]);
+          if (gL272[2] + m272.lift > zMax) zMax = gL272[2] + m272.lift;
+          if (gR272[2] + m272.lift > zMax) zMax = gR272[2] + m272.lift;
+        }
+        for (var bq3 = 0; bq3 < smp272.length - 1; bq3++) {
+          items.push({ kind: 'quad', pts: [topL272[bq3], topR272[bq3], topR272[bq3 + 1], topL272[bq3 + 1]], fill: fillOf(lsp.t) });
+          items.push({ kind: 'quad', pts: [topL272[bq3], topL272[bq3 + 1], botL272[bq3 + 1], botL272[bq3]], fill: '#ccd0d6' });
+          items.push({ kind: 'quad', pts: [topR272[bq3], botR272[bq3], botR272[bq3 + 1], topR272[bq3 + 1]], fill: '#ccd0d6' });
+          if (smp272[bq3].lift > B272.THICK && smp272[bq3 + 1].lift > B272.THICK) items.push({ kind: 'quad', pts: [botL272[bq3], botR272[bq3], botR272[bq3 + 1], botL272[bq3 + 1]], fill: '#a9adb6' });
+        }
+        items.push({ kind: 'line', pts: topL272, col: '#8a8f98', w: 1.4 });
+        items.push({ kind: 'line', pts: topR272, col: '#8a8f98', w: 1.4 });
+      } else {
+        items.push({ kind: 'line', pts: toSurf272(makePath272(40.5, 11.5, 121.5, -11.5, 1)), col: '#b6bac1', w: 1.1 });
+        items.push({ kind: 'line', pts: toSurf272(makePath272(40.5, 11.5, 121.5, -11.5, -1)), col: '#b6bac1', w: 1.1 });
+      }
     }
     /* p1exp40 (course shape item 5, item 54): the LC
        jump's cross-line at +40.5, across the right-of-travel
@@ -42251,7 +42410,7 @@ return r170;
       G: G, spans: spans.map(function (sp) { return { a: sp.a, b: sp.b, t: sp.t }; }),
       samples: samples, items: items, total: total,
       mnx: mnx, mxx: mxx, mny: mny, mxy: mxy, zMax: zMax,
-      cx: (mnx + mxx) / 2, cy: (mny + mxy) / 2, surfAt: surfAt, ptAt: ptAt
+      cx: (mnx + mxx) / 2, cy: (mny + mxy) / 2, surfAt: surfAt, ptAt: ptAt, spans116: spans /* p1exp116: the viewer car's surface probe reads the band lift through these spans */
     };
   }
 
@@ -42645,6 +42804,7 @@ return r170;
       var cp = centreAt(s);
       var off = (cp.lx !== undefined && cp.ly !== undefined && (cp.lx * cp.lx + cp.ly * cp.ly) > 1e-12) ? ((mx - cp.x) * cp.lx + ((my) - cp.y) * cp.ly) / (cp.lx * cp.lx + cp.ly * cp.ly) : (mx - cp.x) * (-Math.sin(cp.th)) + ((my) - cp.y) * Math.cos(cp.th); /* p1exp47: L basis, as in latOff209 */
       var z = G.zAt(s) + (window.csV3TiltAt190 ? (window.csV3TiltAt190(G.spans, s, off) || 0) : 0);
+      if (window.csLcBand116) z += window.csLcBand116.liftAt(G.spans, s, off); /* p1exp116 (item 54): on the lane changer's crossing lane the dot rides the bridge band; the under-passing lanes stay at ground height */
       inst.setDot([mx * 10, my * 10, z]);
     }
     var btn = document.getElementById('csSimBtn-' + id);
@@ -47799,7 +47959,16 @@ chAdd231('コース作成', [
     var C = geom.ptAt(best.s);
     var off = ((xMm / 10) - C.x) * (-Math.sin(C.th)) + ((yMm / 10) - C.y) * Math.cos(C.th);
     var sp = geom.surfAt(best.s, off);
-    return sp ? sp[2] : null;
+    if (!sp) return null;
+    var z231 = sp[2];
+    /* p1exp116 (item 54): on the lane changer's
+       crossing lane the surface under the car is the
+       bridge band, not the ground -- otherwise the
+       car would read as flying while it rides the
+       band, and its shadow would fall to the ground
+       under the bridge. */
+    if (geom.spans116 && window.csLcBand116) z231 += window.csLcBand116.liftAt(geom.spans116, best.s, off);
+    return z231;
   }
   function drawViewerOverlay231(ctx, inst, st, p, frozen, project) {
     /* called from inside the viewer's draw() (see csCar231Draw):
@@ -52867,6 +53036,7 @@ body.dark-mode .upd250-cancel{background:#33333a;color:#eee}
   }
   var JP_RE250 = /[\u3040-\u30ff\u3400-\u9fff\uff01-\uff60]/;
   function fixOne250(el, attr, storeKey) {
+    if (el.closest && el.closest('.enkeep117')) return; /* p1exp117 (item 938): protected data keeps its written form */
     var cur = attr === 'text' ? el.textContent : el.getAttribute(attr);
     if (cur == null) return;
     var src = el.dataset[storeKey];
@@ -53369,7 +53539,7 @@ else if (key === 'rpm') { if (typeof shellGo === 'function') shellGo('rpm');}
 else if (key === 'analysis') { if (typeof shellGo === 'function') shellGo('analysis');}
 else if (key === 'runs') { if (typeof shellGoRuns === 'function') shellGoRuns();}
 else if (key === 'sw') { if (typeof shellGo === 'function') shellGo('sw');}
-else if (key === 'vlap') { if (typeof shellGo === 'function') shellGo('sw'); if (typeof window.vlOpen === 'function') setTimeout(function () { window.vlOpen();}, 60);}
+else if (key === 'vlap') { if (typeof shellGo === 'function') shellGo('sw'); if (typeof window.vlOpen === 'function') window.vlOpen(); /* p1exp117 (item 939): vlOpen runs synchronously now; the 60ms defer was dead wait */ }
 else if (key === 'machine') { if (typeof shellGo === 'function') shellGo('machine');}
 else if (key === 'tire') { if (typeof window.shellGoTire214 === 'function') window.shellGoTire214();}
 else if (key === 'settings') { if (typeof shellOpenSettings29 === 'function') shellOpenSettings29();}
@@ -53529,7 +53699,7 @@ c.setAttribute('data-navcell256', k);
 c.innerHTML = '<span class="navic256"></span><span></span>';
 c.querySelector('.navic256').textContent = m.icon;
 c.lastChild.textContent = nm256(m);
-c.addEventListener('click', function () { closeSheet256(); setTimeout(function () { go256(k); setTimeout(syncBar256, 350);}, 60);});
+c.addEventListener('click', function () { closeSheet256(); go256(k); setTimeout(syncBar256, 350); }); /* p1exp117 (item 939): the flat 60ms wait before go256 is gone -- closeSheet256 only removes a class and the panel's slide-out is a CSS transition that runs regardless, so the wait was pure dead time */
 grid.appendChild(c);
 });
 panel256.appendChild(grid);
@@ -61962,10 +62132,17 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
   function hintSeen() { try { return !!localStorage.getItem(HINT_KEY); } catch (e) { return true; } }
   var hint = document.createElement('div');
   hint.id = 'tidyHdrHint';
-  hint.innerHTML = '<div>ヘッダーのアイコンは、この画面とつながりが強いページです。</div>' +
-    '<div>アイコンの数は画面ごとに違います。つながりの強いページの数そのものです。</div>' +
-    '<div>アイコンを押すとそのページへ移り、戻るボタンで戻れます。</div>' +
-    '<button type="button" class="th-x" aria-label="close">×</button>';
+  /* p1exp117 (item 938): the hint bubble follows the app language */
+  var hintEn117 = false; try { hintEn117 = localStorage.getItem('rpmLang') === 'en'; } catch (e) {}
+  hint.innerHTML = hintEn117
+    ? '<div>The header icons are the pages most closely connected to this screen.</div>' +
+      '<div>The number of icons differs from screen to screen -- it is simply the number of connected pages.</div>' +
+      '<div>Tap an icon to go to that page, and use the back button to come back.</div>' +
+      '<button type="button" class="th-x" aria-label="close">×</button>'
+    : '<div>ヘッダーのアイコンは、この画面とつながりが強いページです。</div>' +
+      '<div>アイコンの数は画面ごとに違います。つながりの強いページの数そのものです。</div>' +
+      '<div>アイコンを押すとそのページへ移り、戻るボタンで戻れます。</div>' +
+      '<button type="button" class="th-x" aria-label="close">×</button>';
   document.body.appendChild(hint);
   var hintArmed = false, hintTimer = null;
   function hideHint() {
@@ -65232,92 +65409,102 @@ function mlDetStage1P1(rollers) {
   });
   return rollers.map(function (r, i) { return best[r.fb + r.lr] === i; });
 }
-function mlDetOptsP1(list, cur) {
+/* p1exp117 (item 938): the machine-detail section follows
+   the app language. Option values are stored data and stay
+   byte-identical; only the displayed labels branch. */
+function mlDetEn117() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+function mlDetT1(ja, en) { return mlDetEn117() ? en : ja; }
+window.mlDetEn117 = mlDetEn117; window.mlDetT1 = mlDetT1;
+var MLDET_MAT_EN117 = { 'アルミ': 'Aluminum', 'ゴム': 'Rubber', 'その他': 'Other' };
+var MLDET_COLOR_EN117 = { 'マルチテープ': 'Multi tape', '緑': 'Green', '青': 'Blue', '黒': 'Black', '赤': 'Red', 'ピンク': 'Pink', '白': 'White', 'その他': 'Other' };
+var MLDET_KIND_EN117 = { 'ローフリクション': 'Low friction', 'スーパーハード': 'Super hard', 'ハード': 'Hard', 'ノーマル': 'Normal', 'ソフト': 'Soft', 'スポンジ': 'Sponge' };
+function mlDetOptsP1(list, cur, map) {
   return list.map(function (v) {
-    return '<option value="' + mlDetEscP1(v) + '"' + (String(v) === String(cur == null ? '' : cur) ? ' selected' : '') + '>' + (v === '' ? '未設定' : mlDetEscP1(v)) + '</option>';
+    var lab = v === '' ? mlDetT1('未設定', 'Not set') : (mlDetEn117() && map && map[v] ? map[v] : v);
+    return '<option value="' + mlDetEscP1(v) + '"' + (String(v) === String(cur == null ? '' : cur) ? ' selected' : '') + '>' + mlDetEscP1(lab) + '</option>';
   }).join('');
 }
 function mlDetValP1(v) { return v == null ? '' : String(v); }
 function mlDetRollerRowsHtmlP1() {
   var st = mlDetP1; if (!st) return '';
   var stage = mlDetStage1P1(st.rollers);
-  if (!st.rollers.length) return '<div class="ml-rpmnote">ローラーはまだ登録されていません</div>';
+  if (!st.rollers.length) return '<div class="ml-rpmnote">' + mlDetT1('ローラーはまだ登録されていません', 'No rollers registered yet') + '</div>';
   var h = '';
   st.rollers.forEach(function (r, i) {
     h += '<div class="mlDRowP1" style="border:1px solid rgba(128,128,128,.45);border-radius:8px;padding:8px;margin:6px 0">'
-      + '<div class="ml-flex" style="align-items:center"><span style="flex:1">ローラー ' + (i + 1) + (stage[i] ? ' <span style="background:#ff7a00;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px">1段目（自動判定）</span>' : '') + '</span>'
-      + '<button type="button" class="ml-mini" onclick="__mlDDelRollerP1(' + i + ')">削除</button></div>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">前／後</div><select class="ml-sel mlDRFb" onchange="__mlDSyncP1(true)">' + mlDetOptsP1(['F', 'R'], r.fb).replace('>F<', '>前<').replace('>R<', '>後<') + '</select></div>'
-      + '<div class="ml-cell"><div class="ml-lab">左／右</div><select class="ml-sel mlDRLr" onchange="__mlDSyncP1(true)">' + mlDetOptsP1(['L', 'R'], r.lr).replace('>L<', '>左<').replace('>R<', '>右<') + '</select></div></div>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">地上からの高さ（mm）</div><input type="number" step="0.1" class="ml-inp mlDRH" value="' + mlDetValP1(r.h) + '" oninput="__mlDSyncP1(false)" onchange="__mlDSyncP1(true)"></div>'
-      + '<div class="ml-cell"><div class="ml-lab">車軸からの前後位置（mm、前が＋）</div><input type="number" step="0.1" class="ml-inp mlDRPos" value="' + mlDetValP1(r.pos) + '" oninput="__mlDSyncP1(false)"></div></div>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">直径（mm）</div><input type="number" step="0.1" class="ml-inp mlDRDia" value="' + mlDetValP1(r.dia) + '" oninput="__mlDSyncP1(false)"></div>'
-      + '<div class="ml-cell"><div class="ml-lab">材質</div><select class="ml-sel mlDRMat" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(MLDET_ROLLER_MATS, r.mat) + '</select></div></div>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">スラスト角（度）</div><input type="number" step="1" class="ml-inp mlDRTh" placeholder="空欄＝未設定" value="' + mlDetValP1(r.thrust) + '" oninput="__mlDSyncP1(false)"></div><div class="ml-cell"></div></div>'
+      + '<div class="ml-flex" style="align-items:center"><span style="flex:1">' + mlDetT1('ローラー ', 'Roller ') + (i + 1) + (stage[i] ? ' <span style="background:#ff7a00;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px">' + mlDetT1('1段目（自動判定）', 'First stage (auto)') + '</span>' : '') + '</span>'
+      + '<button type="button" class="ml-mini" onclick="__mlDDelRollerP1(' + i + ')">' + mlDetT1('削除', 'Delete') + '</button></div>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('前／後', 'Front / Rear') + '</div><select class="ml-sel mlDRFb" onchange="__mlDSyncP1(true)">' + mlDetOptsP1(['F', 'R'], r.fb).replace('>F<', '>' + mlDetT1('前', 'Front') + '<').replace('>R<', '>' + mlDetT1('後', 'Rear') + '<') + '</select></div>'
+      + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('左／右', 'Left / Right') + '</div><select class="ml-sel mlDRLr" onchange="__mlDSyncP1(true)">' + mlDetOptsP1(['L', 'R'], r.lr).replace('>L<', '>' + mlDetT1('左', 'Left') + '<').replace('>R<', '>' + mlDetT1('右', 'Right') + '<') + '</select></div></div>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('地上からの高さ（mm）', 'Height from the ground (mm)') + '</div><input type="number" step="0.1" class="ml-inp mlDRH" value="' + mlDetValP1(r.h) + '" oninput="__mlDSyncP1(false)" onchange="__mlDSyncP1(true)"></div>'
+      + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('車軸からの前後位置（mm、前が＋）', 'Position from the axle (mm, front is +)') + '</div><input type="number" step="0.1" class="ml-inp mlDRPos" value="' + mlDetValP1(r.pos) + '" oninput="__mlDSyncP1(false)"></div></div>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('直径（mm）', 'Diameter (mm)') + '</div><input type="number" step="0.1" class="ml-inp mlDRDia" value="' + mlDetValP1(r.dia) + '" oninput="__mlDSyncP1(false)"></div>'
+      + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('材質', 'Material') + '</div><select class="ml-sel mlDRMat" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(MLDET_ROLLER_MATS, r.mat, MLDET_MAT_EN117) + '</select></div></div>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('スラスト角（度）', 'Thrust angle (deg)') + '</div><input type="number" step="1" class="ml-inp mlDRTh" placeholder="' + mlDetT1('空欄＝未設定', 'Blank = not set') + '" value="' + mlDetValP1(r.thrust) + '" oninput="__mlDSyncP1(false)"></div><div class="ml-cell"></div></div>'
       + '</div>';
   });
   return h;
 }
 function mlDetBrakeRowsHtmlP1() {
   var st = mlDetP1; if (!st) return '';
-  if (!st.brakes.length) return '<div class="ml-rpmnote">ブレーキはまだ登録されていません</div>';
+  if (!st.brakes.length) return '<div class="ml-rpmnote">' + mlDetT1('ブレーキはまだ登録されていません', 'No brakes registered yet') + '</div>';
   var h = '';
   st.brakes.forEach(function (b, i) {
     h += '<div class="mlDRowP1" style="border:1px solid rgba(128,128,128,.45);border-radius:8px;padding:8px;margin:6px 0">'
-      + '<div class="ml-flex" style="align-items:center"><span style="flex:1">ブレーキ ' + (i + 1) + '</span>'
-      + '<button type="button" class="ml-mini" onclick="__mlDDelBrakeP1(' + i + ')">削除</button></div>'
-      + '<div class="ml-lab">位置の区間</div><select class="ml-sel mlDBZone" onchange="__mlDSyncP1(false)">'
-      + '<option value="F"' + (b.zone === 'F' ? ' selected' : '') + '>前輪より前</option>'
-      + '<option value="M"' + (b.zone === 'M' ? ' selected' : '') + '>前後輪の間</option>'
-      + '<option value="R"' + (b.zone === 'R' ? ' selected' : '') + '>後輪より後ろ</option></select>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">最寄り車軸からの距離（mm）</div><input type="number" step="0.1" class="ml-inp mlDBDist" value="' + mlDetValP1(b.dist) + '" oninput="__mlDSyncP1(false)"></div>'
-      + '<div class="ml-cell"><div class="ml-lab">下端の地上高（mm）</div><input type="number" step="0.1" class="ml-inp mlDBH" value="' + mlDetValP1(b.h) + '" oninput="__mlDSyncP1(false)"></div></div>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">下端の前後の長さ（mm）</div><input type="number" step="0.1" class="ml-inp mlDBLen" value="' + mlDetValP1(b.len) + '" oninput="__mlDSyncP1(false)"></div><div class="ml-cell"></div></div>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">大きさ</div><input type="text" class="ml-inp mlDBSize" placeholder="例：13mm幅テープ" value="' + mlDetEscP1(b.size) + '" oninput="__mlDSyncP1(false)"></div>'
-      + '<div class="ml-cell"><div class="ml-lab">色</div><select class="ml-sel mlDBColor" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(MLDET_BRAKE_COLORS, b.color) + '</select></div></div>'
-      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">シャーシ側の取り付け傾斜（度）</div><input type="number" step="0.5" class="ml-inp mlDBMount" value="' + mlDetValP1(b.mountTilt) + '" oninput="__mlDSyncP1(false)"></div>'
-      + '<div class="ml-cell"><div class="ml-lab">ブレーキ自体の傾斜（度）</div><input type="number" step="0.5" class="ml-inp mlDBTilt" value="' + mlDetValP1(b.tilt) + '" oninput="__mlDSyncP1(false)"></div></div>'
+      + '<div class="ml-flex" style="align-items:center"><span style="flex:1">' + mlDetT1('ブレーキ ', 'Brake ') + (i + 1) + '</span>'
+      + '<button type="button" class="ml-mini" onclick="__mlDDelBrakeP1(' + i + ')">' + mlDetT1('削除', 'Delete') + '</button></div>'
+      + '<div class="ml-lab">' + mlDetT1('位置の区間', 'Position zone') + '</div><select class="ml-sel mlDBZone" onchange="__mlDSyncP1(false)">'
+      + '<option value="F"' + (b.zone === 'F' ? ' selected' : '') + '>' + mlDetT1('前輪より前', 'Ahead of the front wheels') + '</option>'
+      + '<option value="M"' + (b.zone === 'M' ? ' selected' : '') + '>' + mlDetT1('前後輪の間', 'Between the front and rear wheels') + '</option>'
+      + '<option value="R"' + (b.zone === 'R' ? ' selected' : '') + '>' + mlDetT1('後輪より後ろ', 'Behind the rear wheels') + '</option></select>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('最寄り車軸からの距離（mm）', 'Distance from the nearest axle (mm)') + '</div><input type="number" step="0.1" class="ml-inp mlDBDist" value="' + mlDetValP1(b.dist) + '" oninput="__mlDSyncP1(false)"></div>'
+      + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('下端の地上高（mm）', 'Ground clearance of the lower edge (mm)') + '</div><input type="number" step="0.1" class="ml-inp mlDBH" value="' + mlDetValP1(b.h) + '" oninput="__mlDSyncP1(false)"></div></div>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('下端の前後の長さ（mm）', 'Length of the lower edge, front to back (mm)') + '</div><input type="number" step="0.1" class="ml-inp mlDBLen" value="' + mlDetValP1(b.len) + '" oninput="__mlDSyncP1(false)"></div><div class="ml-cell"></div></div>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('大きさ', 'Size') + '</div><input type="text" class="ml-inp mlDBSize" placeholder="' + mlDetT1('例：13mm幅テープ', 'e.g. 13 mm wide tape') + '" value="' + mlDetEscP1(b.size) + '" oninput="__mlDSyncP1(false)"></div>'
+      + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('色', 'Color') + '</div><select class="ml-sel mlDBColor" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(MLDET_BRAKE_COLORS, b.color, MLDET_COLOR_EN117) + '</select></div></div>'
+      + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('シャーシ側の取り付け傾斜（度）', 'Mounting tilt on the chassis side (deg)') + '</div><input type="number" step="0.5" class="ml-inp mlDBMount" value="' + mlDetValP1(b.mountTilt) + '" oninput="__mlDSyncP1(false)"></div>'
+      + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('ブレーキ自体の傾斜（度）', 'Tilt of the brake itself (deg)') + '</div><input type="number" step="0.5" class="ml-inp mlDBTilt" value="' + mlDetValP1(b.tilt) + '" oninput="__mlDSyncP1(false)"></div></div>'
       + '</div>';
   });
   return h;
 }
 function mlDetHtmlP1() {
   var st = mlDetP1; if (!st) return '';
-  var h = '<div class="ml-lab" style="margin-top:14px">マシンの詳細（実験ビルド）</div>'
-    + '<div class="ml-rpmnote">ローラーの材質とタイヤの種別は、疑似走行でマシンを選んだ時にコーナー倍率へ使います。ブレーキは、ホイールベースと位置と下端の地上高が入ったマシンでは、疑似走行の当たり判定（幾何判定）へ使います。ダンパーは入力と保存だけです。</div>'
-    + '<div class="ml-lab">ローラー</div>'
-    + '<div class="ml-flex"><input type="number" step="1" class="ml-inp" id="mlDRBulkP1" placeholder="スラスト角の一括入力（度）" style="flex:1">'
-    + '<button type="button" class="ml-mini" onclick="__mlDSetBulkThrustP1()">全ローラーへ書き込む</button></div>'
+  var h = '<div class="ml-lab" style="margin-top:14px">' + mlDetT1('マシンの詳細（実験ビルド）', 'Machine details (experimental build)') + '</div>'
+    + '<div class="ml-rpmnote">' + mlDetT1('ローラーの材質とタイヤの種別は、疑似走行でマシンを選んだ時にコーナー倍率へ使います。ブレーキは、ホイールベースと位置と下端の地上高が入ったマシンでは、疑似走行の当たり判定（幾何判定）へ使います。ダンパーは入力と保存だけです。', 'Roller materials and the tire type are used for the corner factor when you choose this machine in a pseudo-run. Brakes are used for the contact check (geometry check) in pseudo-runs, for machines that have the wheelbase, position and lower-edge ground height filled in. Dampers are input and save only.') + '</div>'
+    + '<div class="ml-lab">' + mlDetT1('ローラー', 'Rollers') + '</div>'
+    + '<div class="ml-flex"><input type="number" step="1" class="ml-inp" id="mlDRBulkP1" placeholder="' + mlDetT1('スラスト角の一括入力（度）', 'Set thrust angle for all rollers (deg)') + '" style="flex:1">'
+    + '<button type="button" class="ml-mini" onclick="__mlDSetBulkThrustP1()">' + mlDetT1('全ローラーへ書き込む', 'Apply to all rollers') + '</button></div>'
     + '<div id="mlDRRowsP1">' + mlDetRollerRowsHtmlP1() + '</div>'
-    + '<button type="button" class="ml-mini" style="width:100%;margin-top:4px" onclick="__mlDAddRollerP1()">＋ ローラーを追加</button>'
-    + '<div class="ml-rpmnote">1段目ローラーの自動判定：前後・左右の組ごとに、地上からの高さが入力されているローラーのうち最も低いものを1段目とします（同点は上の行を優先）。高さが未入力の組は判定しません。</div>'
-    + '<div class="ml-lab">ブレーキ登録</div>'
+    + '<button type="button" class="ml-mini" style="width:100%;margin-top:4px" onclick="__mlDAddRollerP1()">' + mlDetT1('＋ ローラーを追加', '+ Add roller') + '</button>'
+    + '<div class="ml-rpmnote">' + mlDetT1('1段目ローラーの自動判定：前後・左右の組ごとに、地上からの高さが入力されているローラーのうち最も低いものを1段目とします（同点は上の行を優先）。高さが未入力の組は判定しません。', 'How the first stage is judged: in each front/rear and left/right group, the lowest roller among those with a height entered is the first stage (ties go to the upper row). Groups with no height entered are not judged.') + '</div>'
+    + '<div class="ml-lab">' + mlDetT1('ブレーキ登録', 'Brakes') + '</div>'
     + '<div id="mlDBRowsP1">' + mlDetBrakeRowsHtmlP1() + '</div>'
-    + '<button type="button" class="ml-mini" style="width:100%;margin-top:4px" onclick="__mlDAddBrakeP1()">＋ ブレーキを追加</button>'
-    + '<div class="ml-lab">車体の実測（ブレーキ幾何判定用）</div>'
-    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">ホイールベース（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlDWheelbaseP1" placeholder="空欄＝幾何判定をしない" value="' + mlDetValP1(st.wheelbase) + '" oninput="__mlDSyncP1(false)"></div><div class="ml-cell"></div></div>'
-    + '<div class="ml-lab">電池下の最下点</div>'
-    + '<div class="ml-lab">位置の区間</div><select class="ml-sel" id="mlDLowBZ" onchange="__mlDSyncP1(false)">'
-    + '<option value="F"' + (st.lowBatt.zone === 'F' ? ' selected' : '') + '>前輪より前</option>'
-    + '<option value="M"' + (st.lowBatt.zone === 'M' ? ' selected' : '') + '>前後輪の間</option>'
-    + '<option value="R"' + (st.lowBatt.zone === 'R' ? ' selected' : '') + '>後輪より後ろ</option></select>'
-    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">最寄り車軸からの距離（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlDLowBD" value="' + mlDetValP1(st.lowBatt.dist) + '" oninput="__mlDSyncP1(false)"></div>'
-    + '<div class="ml-cell"><div class="ml-lab">最下点の地上高（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlDLowBH" value="' + mlDetValP1(st.lowBatt.h) + '" oninput="__mlDSyncP1(false)"></div></div>'
-    + '<div class="ml-lab">モーター下の最下点</div>'
-    + '<div class="ml-lab">位置の区間</div><select class="ml-sel" id="mlDLowMZ" onchange="__mlDSyncP1(false)">'
-    + '<option value="F"' + (st.lowMotor.zone === 'F' ? ' selected' : '') + '>前輪より前</option>'
-    + '<option value="M"' + (st.lowMotor.zone === 'M' ? ' selected' : '') + '>前後輪の間</option>'
-    + '<option value="R"' + (st.lowMotor.zone === 'R' ? ' selected' : '') + '>後輪より後ろ</option></select>'
-    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">最寄り車軸からの距離（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlDLowMD" value="' + mlDetValP1(st.lowMotor.dist) + '" oninput="__mlDSyncP1(false)"></div>'
-    + '<div class="ml-cell"><div class="ml-lab">最下点の地上高（mm）</div><input type="number" step="0.1" class="ml-inp" id="mlDLowMH" value="' + mlDetValP1(st.lowMotor.h) + '" oninput="__mlDSyncP1(false)"></div></div>'
-    + '<div class="ml-rpmnote">電池下とモーター下は、坂の出口で当たるかを幾何で見て、警告と記録だけに使います（減速には入れません）。</div>'
-    + '<div class="ml-lab">タイヤ</div>'
-    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">タイヤの種別</div><select class="ml-sel" id="mlDTireKindP1" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(MLDET_TIRE_KINDS, st.tireKind) + '</select></div>'
-    + '<div class="ml-cell"><div class="ml-lab">ホイール</div><input type="text" class="ml-inp" id="mlDWheelP1" placeholder="例：大径ナロー" value="' + mlDetEscP1(st.wheel) + '" oninput="__mlDSyncP1(false)"></div></div>'
-    + '<div class="ml-lab">ダンパー</div>'
-    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">有無</div><select class="ml-sel" id="mlDDHasP1" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(['', 'あり', 'なし'], st.damper.has) + '</select></div>'
-    + '<div class="ml-cell"><div class="ml-lab">位置</div><select class="ml-sel" id="mlDDPosP1" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(['', '前', '中', '後', '前後'], st.damper.pos) + '</select></div></div>'
-    + '<div class="ml-lab">ダンパーの種別</div><input type="text" class="ml-inp" id="mlDDKindP1" placeholder="例：マスダンパー（ボール）" value="' + mlDetEscP1(st.damper.kind) + '" oninput="__mlDSyncP1(false)">';
+    + '<button type="button" class="ml-mini" style="width:100%;margin-top:4px" onclick="__mlDAddBrakeP1()">' + mlDetT1('＋ ブレーキを追加', '+ Add brake') + '</button>'
+    + '<div class="ml-lab">' + mlDetT1('車体の実測（ブレーキ幾何判定用）', 'Body measurements (for the brake geometry check)') + '</div>'
+    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('ホイールベース（mm）', 'Wheelbase (mm)') + '</div><input type="number" step="0.1" class="ml-inp" id="mlDWheelbaseP1" placeholder="' + mlDetT1('空欄＝幾何判定をしない', 'Blank = no geometry check') + '" value="' + mlDetValP1(st.wheelbase) + '" oninput="__mlDSyncP1(false)"></div><div class="ml-cell"></div></div>'
+    + '<div class="ml-lab">' + mlDetT1('電池下の最下点', 'Lowest point under the battery') + '</div>'
+    + '<div class="ml-lab">' + mlDetT1('位置の区間', 'Position zone') + '</div><select class="ml-sel" id="mlDLowBZ" onchange="__mlDSyncP1(false)">'
+    + '<option value="F"' + (st.lowBatt.zone === 'F' ? ' selected' : '') + '>' + mlDetT1('前輪より前', 'Ahead of the front wheels') + '</option>'
+    + '<option value="M"' + (st.lowBatt.zone === 'M' ? ' selected' : '') + '>' + mlDetT1('前後輪の間', 'Between the front and rear wheels') + '</option>'
+    + '<option value="R"' + (st.lowBatt.zone === 'R' ? ' selected' : '') + '>' + mlDetT1('後輪より後ろ', 'Behind the rear wheels') + '</option></select>'
+    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('最寄り車軸からの距離（mm）', 'Distance from the nearest axle (mm)') + '</div><input type="number" step="0.1" class="ml-inp" id="mlDLowBD" value="' + mlDetValP1(st.lowBatt.dist) + '" oninput="__mlDSyncP1(false)"></div>'
+    + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('最下点の地上高（mm）', 'Ground height of the lowest point (mm)') + '</div><input type="number" step="0.1" class="ml-inp" id="mlDLowBH" value="' + mlDetValP1(st.lowBatt.h) + '" oninput="__mlDSyncP1(false)"></div></div>'
+    + '<div class="ml-lab">' + mlDetT1('モーター下の最下点', 'Lowest point under the motor') + '</div>'
+    + '<div class="ml-lab">' + mlDetT1('位置の区間', 'Position zone') + '</div><select class="ml-sel" id="mlDLowMZ" onchange="__mlDSyncP1(false)">'
+    + '<option value="F"' + (st.lowMotor.zone === 'F' ? ' selected' : '') + '>' + mlDetT1('前輪より前', 'Ahead of the front wheels') + '</option>'
+    + '<option value="M"' + (st.lowMotor.zone === 'M' ? ' selected' : '') + '>' + mlDetT1('前後輪の間', 'Between the front and rear wheels') + '</option>'
+    + '<option value="R"' + (st.lowMotor.zone === 'R' ? ' selected' : '') + '>' + mlDetT1('後輪より後ろ', 'Behind the rear wheels') + '</option></select>'
+    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('最寄り車軸からの距離（mm）', 'Distance from the nearest axle (mm)') + '</div><input type="number" step="0.1" class="ml-inp" id="mlDLowMD" value="' + mlDetValP1(st.lowMotor.dist) + '" oninput="__mlDSyncP1(false)"></div>'
+    + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('最下点の地上高（mm）', 'Ground height of the lowest point (mm)') + '</div><input type="number" step="0.1" class="ml-inp" id="mlDLowMH" value="' + mlDetValP1(st.lowMotor.h) + '" oninput="__mlDSyncP1(false)"></div></div>'
+    + '<div class="ml-rpmnote">' + mlDetT1('電池下とモーター下は、坂の出口で当たるかを幾何で見て、警告と記録だけに使います（減速には入れません）。', 'The points under the battery and under the motor are checked geometrically for contact at slope exits, and are used for warnings and records only. They are not included in deceleration.') + '</div>'
+    + '<div class="ml-lab">' + mlDetT1('タイヤ', 'Tire') + '</div>'
+    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('タイヤの種別', 'Tire type') + '</div><select class="ml-sel" id="mlDTireKindP1" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(MLDET_TIRE_KINDS, st.tireKind, MLDET_KIND_EN117) + '</select></div>'
+    + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('ホイール', 'Wheel') + '</div><input type="text" class="ml-inp" id="mlDWheelP1" placeholder="' + mlDetT1('例：大径ナロー', 'e.g. large-diameter narrow') + '" value="' + mlDetEscP1(st.wheel) + '" oninput="__mlDSyncP1(false)"></div></div>'
+    + '<div class="ml-lab">' + mlDetT1('ダンパー', 'Damper') + '</div>'
+    + '<div class="ml-row2"><div class="ml-cell"><div class="ml-lab">' + mlDetT1('有無', 'Fitted') + '</div><select class="ml-sel" id="mlDDHasP1" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(['', 'あり', 'なし'], st.damper.has, { 'あり': 'Yes', 'なし': 'No' }) + '</select></div>'
+    + '<div class="ml-cell"><div class="ml-lab">' + mlDetT1('位置', 'Position') + '</div><select class="ml-sel" id="mlDDPosP1" onchange="__mlDSyncP1(false)">' + mlDetOptsP1(['', '前', '中', '後', '前後'], st.damper.pos, { '前': 'Front', '中': 'Middle', '後': 'Rear', '前後': 'Front and rear' }) + '</select></div></div>'
+    + '<div class="ml-lab">' + mlDetT1('ダンパーの種別', 'Damper type') + '</div><input type="text" class="ml-inp" id="mlDDKindP1" placeholder="' + mlDetT1('例：マスダンパー（ボール）', 'e.g. mass damper (ball)') + '" value="' + mlDetEscP1(st.damper.kind) + '" oninput="__mlDSyncP1(false)">';
   return h;
 }
 function mlDetRerenderRowsP1() {
@@ -67146,7 +67333,7 @@ try {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'loc-del273';
-            b.textContent = 'この場所を削除';
+            b.textContent = (function () { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } })() ? 'Delete this location' : 'この場所を削除';
             b.style.cssText = 'flex:1;padding:11px;border-radius:8px;border:1px solid #5a2320;background:transparent;color:#ff6961;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit';
             b.addEventListener('click', function () {
               try { if (typeof window.shellLocRenameClose69 === 'function') window.shellLocRenameClose69(); } catch (e) {}
@@ -73175,6 +73362,8 @@ window.__p1exp112 = true;
 window.__p1exp113 = true;
 window.__p1exp114 = true;
 window.__p1exp115 = true;
+window.__p1exp116 = true;
+window.__p1exp117 = true;
 </script>
 
 <style>
@@ -73299,9 +73488,10 @@ window.__p1exp115 = true;
       steLayer300 = L.layerGroup();
       stechalleEvents300().forEach(function (e) {
         if (e.lat == null) return;
-        var html = '<b>' + esc300(e.title) + '</b><br>' + e.date.replace(/-/g, '/') + '<br>' + esc300(e.station || e.venue) +
-          (e.deadline ? '<br>申込締切：' + esc300(e.deadline) : '') + (e.memo ? '<br>' + esc300(e.memo) : '') +
-          '<br><button type="button" class="map-pop-btn60" onclick="mapGoCal62(\'' + e.date + '\')">カレンダーで見る</button>';
+        var en117s = false; try { en117s = localStorage.getItem('rpmLang') === 'en'; } catch (e) {}
+        var html = '<b><span class="enkeep117">' + esc300(e.title) + '</span></b><br>' + e.date.replace(/-/g, '/') + '<br><span class="enkeep117">' + esc300(e.station || e.venue) + '</span>' +
+          (e.deadline ? '<br>' + (en117s ? 'Entry deadline: ' : '申込締切：') + esc300(e.deadline) : '') + (e.memo ? '<br><span class="enkeep117">' + esc300(e.memo) + '</span>' : '') +
+          '<br><button type="button" class="map-pop-btn60" onclick="mapGoCal62(\'' + e.date + '\')">' + (en117s ? 'View in calendar' : 'カレンダーで見る') + '</button>';
         var mk = L.marker([e.lat, e.lon], { icon: pinIcon300() }).bindPopup(html);
         steMarkers300[e.key] = mk; steLayer300.addLayer(mk);
       });
@@ -74937,9 +75127,9 @@ window.__p1exp92snd = true;
       kojimaEvents303().forEach(function (e) {
         if (e.lat == null) return;
         var dl = kjDeadline303(e);
-        var html = '<b>' + esc303(e.title) + '</b><br>' + e.date.replace(/-/g, '/') + '<br>' + esc303(e.station || e.venue) +
-          (dl ? '<br>' + esc303(dl) : '') + (e.memo ? '<br>' + esc303(e.memo) : '') +
-          '<br><button type="button" class="map-pop-btn60" onclick="mapGoCal62(\'' + e.date + '\')">カレンダーで見る</button>';
+        var html = '<b><span class="enkeep117">' + esc303(e.title) + '</span></b><br>' + e.date.replace(/-/g, '/') + '<br><span class="enkeep117">' + esc303(e.station || e.venue) + '</span>' +
+          (dl ? '<br>' + esc303(dl) : '') + (e.memo ? '<br><span class="enkeep117">' + esc303(e.memo) + '</span>' : '') +
+          '<br><button type="button" class="map-pop-btn60" onclick="mapGoCal62(\'' + e.date + '\')">' + T303('カレンダーで見る', 'View in calendar') + '</button>';
         var mk = L.marker([e.lat, e.lon], { icon: pinIcon303() }).bindPopup(html);
         kjMarkers303[e.key] = mk; kjLayer303.addLayer(mk);
       });
@@ -76077,8 +76267,9 @@ p1exp72:
       kjShopLayer308 = L.layerGroup();
       kjShops308().forEach(function (st) {
         /* the station popup, in proto60's own shape */
-        var html = '<b>' + esc308(st.n) + '</b><br>' + esc308(st.p) + '　' + esc308(st.a) +
-          (st.t ? '<br>TEL：' + esc308(st.t) : '') + (st.c ? '<br>サーキット設置店' : '');
+        var en117k = false; try { en117k = localStorage.getItem('rpmLang') === 'en'; } catch (e) {}
+        var html = '<b><span class="enkeep117">' + esc308(st.n) + '</span></b><br><span class="enkeep117">' + esc308(st.p) + '　' + esc308(st.a) + '</span>' +
+          (st.t ? '<br>' + (en117k ? 'TEL: ' : 'TEL：') + esc308(st.t) : '') + (st.c ? '<br>' + (en117k ? 'Circuit available' : 'サーキット設置店') : '');
         var mk = L.marker([st.lat, st.lon], { icon: pinIconKjShop308() }).bindPopup(html);
         kjShopLayer308.addLayer(mk);
       });
@@ -77033,4 +77224,258 @@ p1exp72:
   else document.addEventListener('DOMContentLoaded', init);
 })();
 </script>
+
+<style id="p1exp117Css">
+/* ===== p1exp117 (2026-12-23): item 941 -- the video lap
+   timer's top-left icon row lands on the same rects as the
+   other screens' header strip icons. The row is laid out
+   inside .vl-inner (padding calc(18px + safe-area) 14px),
+   which put its icons 4px right and 15px low against the
+   strip (fixed, left 10px, icons at y 3). Portrait only:
+   the landscape form (vlLand206) has its own padding and
+   row rules and is not part of the report. ===== */
+@media (orientation: portrait) {
+  #vlBackRow164 { margin-top: -15px !important; margin-left: -4px !important; }
+}
+/* ===== p1exp117: item 940 -- fallback module button inside
+   the vlap wrap, shown only when the shell's own
+   #shellModBtn measurably fails to appear while vlap is
+   open. The form is the shell button's own: 38x38 circle,
+   1.5px solid #FF7A00, rgba(20,20,22,.92), top
+   calc(safe-area + 6px), right 12px; the face is copied
+   from #shellModBtn at runtime. ===== */
+#vlModBtn117 { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #FF7A00; background: rgba(20,20,22,.92); color: #fff; display: none; align-items: center; justify-content: center; z-index: 950; cursor: pointer; padding: 0; box-sizing: border-box; }
+/* ===== p1exp117: item 1011 -- machine-ledger photos: the
+   list card's first-photo thumb and the large viewer. ===== */
+#mlInner150 .ml-card { position: relative; }
+#mlInner150 .ml-card.ml-hasphoto117 { padding-right: 84px; }
+.ml-thumb117 { position: absolute; top: 12px; right: 14px; width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); cursor: pointer; }
+#mlViewer117 { position: fixed; inset: 0; z-index: 30000; background: rgba(8,8,10,.96); display: none; flex-direction: column; }
+#mlViewer117.open { display: flex; }
+body.shell-at-machine > #mlViewer117.open:not(#shellSwWrap):not(#shellHomeBtn):not(#shellModBtn) { display: flex !important; }
+.mlv-head117 { display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 8px; color: #fff; font-size: 15px; font-weight: 700; flex: none; }
+.mlv-close117 { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(30,30,34,.9); color: #fff; font-size: 17px; cursor: pointer; font-family: inherit; }
+.mlv-strip117 { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.mlv-slide117 { flex: 0 0 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 8px 12px calc(14px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
+.mlv-slide117 img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+</style>
+
+<script id="p1exp117Js">
+/* ===== p1exp117 (2026-12-23): items 940 + 1011 ===== */
+(function () {
+  'use strict';
+  if (window.__x117) return;
+  window.__x117 = true;
+
+  function en117() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+
+  /* ---------- item 940: vlap module-button guarantee ----------
+     On the base, the shell's #shellModBtn already renders
+     over the vlap layer in the standard state and opens the
+     drawer (measured in the harness on both platforms).
+     This watcher is the guarantee for states where it
+     measurably does not: while vlap is open it checks
+     whether the shell button is displayed, sized and
+     topmost at its centre; only then does the wrap-local
+     fallback (identical form, identical place) appear.
+     Tab nav mode and the stage fullscreen are excluded on
+     purpose -- the bottom bar / the fullscreen exits are
+     the decided forms there. */
+  var vlWrap = document.getElementById('shellVlapWrap');
+  var fbBtn = null;
+  function modBtnUsable117() {
+    var m = document.getElementById('shellModBtn');
+    if (!m) return false;
+    var cs = getComputedStyle(m);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    var r = m.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return false;
+    var el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return !!(el && (el === m || m.contains(el)));
+  }
+  function syncVlModBtn117() {
+    var show = false;
+    try {
+      if (document.body.classList.contains('vl-open') &&
+          !document.body.classList.contains('navtab256-on') &&
+          !(vlWrap && vlWrap.classList.contains('vlStageFs238')) &&
+          !modBtnUsable117()) show = true;
+    } catch (e) {}
+    if (!show) { if (fbBtn) fbBtn.style.display = 'none'; return; }
+    if (!fbBtn) {
+      if (!vlWrap) return;
+      fbBtn = document.createElement('button');
+      fbBtn.type = 'button';
+      fbBtn.id = 'vlModBtn117';
+      fbBtn.setAttribute('aria-label', 'modules');
+      var m = document.getElementById('shellModBtn');
+      if (m) fbBtn.innerHTML = m.innerHTML;
+      fbBtn.addEventListener('click', function () {
+        var b = document.getElementById('shellModBtn');
+        if (b) b.click();
+      });
+      vlWrap.appendChild(fbBtn);
+    }
+    fbBtn.style.display = 'flex';
+  }
+  setInterval(syncVlModBtn117, 300);
+  if (typeof window.vlOpen === 'function' && !window.vlOpen.__x117) {
+    var prevVlOpen117 = window.vlOpen;
+    var wrapVlOpen117 = function () { var r = prevVlOpen117.apply(this, arguments); setTimeout(syncVlModBtn117, 60); return r; };
+    wrapVlOpen117.__x117 = true;
+    window.vlOpen = wrapVlOpen117;
+  }
+
+  /* ---------- item 1011: machine-ledger photos ---------- */
+  function photoSrc117(ref) {
+    try { if (typeof window.swPhotoSrc === 'function') { var s = window.swPhotoSrc(ref); if (s) return s; } } catch (e) {}
+    try { if (typeof window.phThSrc222 === 'function') return window.phThSrc222(ref); } catch (e) {}
+    return '';
+  }
+  function machineRecs117() {
+    try { var a = JSON.parse(localStorage.getItem('shellMachineRecords150') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+
+  /* the large viewer: sideways swipe through the machine's
+     photos (scroll-snap), an n / m counter and a close
+     button. Viewing only -- adding and per-photo deleting
+     stay in the form, as decided. */
+  var viewer117 = null, viewSrcs117 = [], viewIdx117 = 0;
+  function paintCount117() {
+    if (!viewer117) return;
+    var c = viewer117.querySelector('.mlv-count117');
+    if (c) c.textContent = (viewIdx117 + 1) + ' / ' + viewSrcs117.length;
+  }
+  function ensureViewer117() {
+    if (viewer117) return viewer117;
+    viewer117 = document.createElement('div');
+    viewer117.id = 'mlViewer117';
+    viewer117.innerHTML = '<div class="mlv-head117"><span class="mlv-count117"></span><button type="button" class="mlv-close117" aria-label="close">✕</button></div><div class="mlv-strip117"></div>';
+    document.body.appendChild(viewer117);
+    viewer117.querySelector('.mlv-close117').addEventListener('click', function () { viewer117.classList.remove('open'); });
+    viewer117.querySelector('.mlv-strip117').addEventListener('scroll', function () {
+      var w = this.clientWidth || 1;
+      var i = Math.round(this.scrollLeft / w);
+      if (i !== viewIdx117 && i >= 0 && i < viewSrcs117.length) { viewIdx117 = i; paintCount117(); }
+    });
+    return viewer117;
+  }
+  function openViewer117(refs, idx) {
+    var srcs = (refs || []).map(function (r) {
+      return (typeof r === 'string' && r.indexOf('pool:') === 0) ? photoSrc117(r) : r;
+    }).filter(function (s) { return !!s; });
+    if (!srcs.length) return;
+    viewSrcs117 = srcs;
+    viewIdx117 = Math.min(Math.max(idx || 0, 0), srcs.length - 1);
+    var v = ensureViewer117();
+    var strip = v.querySelector('.mlv-strip117');
+    strip.innerHTML = srcs.map(function (s) { return '<div class="mlv-slide117"><img src="' + s + '" alt=""></div>'; }).join('');
+    v.classList.add('open');
+    requestAnimationFrame(function () { strip.scrollLeft = viewIdx117 * (strip.clientWidth || 1); paintCount117(); });
+  }
+  window.__mlViewer117 = { open: openViewer117, close: function () { if (viewer117) viewer117.classList.remove('open'); } };
+
+  /* the list: the first photo, small, on the record's card.
+     Tapping the thumb opens the viewer; the card itself
+     keeps its open-the-record tap. */
+  function paintListThumbs117(inner) {
+    var cards = inner.querySelectorAll('.ml-card');
+    if (!cards.length) return;
+    var byId = {};
+    machineRecs117().forEach(function (r) { if (r && r.id) byId[String(r.id)] = r; });
+    cards.forEach(function (card) {
+      if (card.querySelector('.ml-thumb117')) return;
+      var oc = card.getAttribute('onclick') || '';
+      var m = oc.match(/mlOpen150\('([^']+)'\)/);
+      if (!m) return;
+      var rec = byId[m[1]];
+      if (!rec || !rec.photos || !rec.photos.length) return;
+      var src = photoSrc117(rec.photos[0]);
+      if (!src) return;
+      card.classList.add('ml-hasphoto117');
+      var img = document.createElement('img');
+      img.className = 'ml-thumb117';
+      img.src = src;
+      img.alt = '';
+      img.addEventListener('click', function (ev) {
+        ev.stopPropagation(); ev.preventDefault();
+        openViewer117(rec.photos, 0);
+      });
+      card.appendChild(img);
+    });
+  }
+
+  /* the form: the photo row moves to the bottom of the card
+     (just above the save button), the strip's photos open
+     the viewer, and the 10-photo cap is enforced on the
+     add path (the pick button and the file handler both). */
+  function formFix117(inner) {
+    var strip = document.getElementById('mlPhotos150');
+    if (!strip || strip.parentNode !== inner) return;
+    var cam = document.getElementById('mlFileCam150');
+    var lib = document.getElementById('mlFileLib150');
+    var save = null;
+    inner.querySelectorAll('button.ml-btn').forEach(function (b) { if ((b.getAttribute('onclick') || '').indexOf('mlSave150') >= 0) save = b; });
+    if (cam && save && cam.parentNode === inner && save.parentNode === inner) {
+      var lab = cam.previousElementSibling;
+      var note = strip.nextElementSibling;
+      var already = note ? (note.nextElementSibling === save) : (strip.nextElementSibling === save);
+      if (!already) {
+        [lab, cam, lib, strip, note].forEach(function (n) { if (n && n.parentNode === inner) inner.insertBefore(n, save); });
+      }
+    }
+    var srcs = [];
+    strip.querySelectorAll('.ml-thumb img').forEach(function (im) { srcs.push(im.src); });
+    strip.querySelectorAll('.ml-thumb img').forEach(function (im, i) {
+      if (im.__view117) return;
+      im.__view117 = true;
+      im.style.cursor = 'pointer';
+      im.addEventListener('click', function () { openViewer117(srcs, i); });
+    });
+  }
+  function photoCount117() {
+    var s = document.getElementById('mlPhotos150');
+    return s ? s.querySelectorAll('.ml-thumb').length : 0;
+  }
+  function capMsg117() {
+    alert(en117() ? 'Up to 10 photos per machine.' : '写真は1台に10枚までです');
+  }
+  if (typeof window.mlPhotoPick150 === 'function' && !window.mlPhotoPick150.__x117) {
+    var prevPick117 = window.mlPhotoPick150;
+    var wrapPick117 = function (cam) {
+      if (document.getElementById('mlPhotos150') && photoCount117() >= 10) { capMsg117(); return; }
+      return prevPick117.apply(this, arguments);
+    };
+    wrapPick117.__x117 = true;
+    window.mlPhotoPick150 = wrapPick117;
+  }
+  if (typeof window.mlPhotoFile150 === 'function' && !window.mlPhotoFile150.__x117) {
+    var prevFile117 = window.mlPhotoFile150;
+    var wrapFile117 = function (input) {
+      if (document.getElementById('mlPhotos150') && photoCount117() >= 10) { capMsg117(); try { input.value = ''; } catch (e) {} return; }
+      return prevFile117.apply(this, arguments);
+    };
+    wrapFile117.__x117 = true;
+    window.mlPhotoFile150 = wrapFile117;
+  }
+
+  /* watch the machine module's inner box: list renders get
+     their thumbs, form renders get the moved photo row.
+     Both fix functions are idempotent, so the observer's
+     re-entry (the move itself mutates) settles at once. */
+  var mlInner = document.getElementById('mlInner150');
+  if (mlInner) {
+    var busy117 = false;
+    var kick117 = function () {
+      if (busy117) return;
+      busy117 = true;
+      try { paintListThumbs117(mlInner); formFix117(mlInner); } catch (e) {}
+      busy117 = false;
+    };
+    new MutationObserver(kick117).observe(mlInner, { childList: true, subtree: true });
+    kick117();
+  }
+})();
+</script>
+
 </html>
