@@ -34411,7 +34411,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp113';
+    div.textContent = '2.0-p1exp114';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -48496,6 +48496,29 @@ body.shell-at-ledger #shellHomeBtn, body.shell-at-ledger #shellModBtn, body.shel
    round ? buttons get a thinner circle line (the user's
    decision, 2026-12-22). Other pages are not touched. */
 #shellLedgerWrap .lgx-q301, #shellTireWrap214 .lgx-q301, #shellLedgerWrap .lgh19-help, #shellTireWrap214 .tlh19-help, #shellLedgerWrap .qmark, #shellTireWrap214 .qmark { border-width: 1px !important; }
+/* p1exp114 (items 1003/1006; the user's reports,
+   2026-12-23): inside the two ledgers' filter
+   sections only, the text steps down a size and
+   the filter sliders lose their bulk -- smaller
+   thumb, thinner track. Text outside the filter
+   sections and the settings-home sliders keep
+   the base sizes. */
+#lgHier19Box .lgh19-name, #tlHier19Box .tlh19-name { font-size: 13.5px !important; }
+#lgHier19Box .lgh19-num { font-size: 11px !important; }
+#tlHier19Box .tlh19-num { font-size: 12px !important; }
+#lgHier19Box .lgh19-count, #tlHier19Box .tlh19-count { font-size: 12px !important; }
+#lgHier19Box .lgh19-chip, #tlHier19Box .tlh19-chip { font-size: 12px !important; }
+#lgHier19Box .lgh19-arrow, #tlHier19Box .tlh19-arrow { font-size: 16px !important; }
+#lgHier19Box .lgh19-sval, #tlHier19Box .tlh19-sval { font-size: 13.5px !important; }
+#lgHier19Box .lgh19-scale, #tlHier19Box .tlh19-scale { font-size: 10.5px !important; }
+#lgHier19Box .lgh19-pop, #tlHier19Box .tlh19-pop { font-size: 12px !important; }
+#lgHier19Box .lgh19-reset, #tlHier19Box .tlh19-resetbtn { font-size: 12px !important; }
+#lgHier19Box .lgh19-sub { font-size: 11px !important; }
+.lgh19-empty { font-size: 12px !important; }
+#lgHier19Box .lgh19-srow input[type=range]::-webkit-slider-runnable-track, #tlHier19Box .tlh19-srow input[type=range]::-webkit-slider-runnable-track { height: 3px !important; border-radius: 2px !important; }
+#lgHier19Box .lgh19-srow input[type=range]::-webkit-slider-thumb, #tlHier19Box .tlh19-srow input[type=range]::-webkit-slider-thumb { width: 18px !important; height: 18px !important; margin-top: -7.5px !important; }
+#lgHier19Box .lgh19-srow input[type=range]::-moz-range-track, #tlHier19Box .tlh19-srow input[type=range]::-moz-range-track { height: 3px !important; border-radius: 2px !important; }
+#lgHier19Box .lgh19-srow input[type=range]::-moz-range-thumb, #tlHier19Box .tlh19-srow input[type=range]::-moz-range-thumb { width: 16px !important; height: 16px !important; }
 </style>
 <script>
 /* proto234: changelog entries (appended only; existing entries untouched) */
@@ -54393,7 +54416,18 @@ function apply259() {
   /* the user's own venue strip belongs to the records side:
      keep it just above Frame B */
   var venue = document.getElementById('calVenue74');
-  if (venue && tabs46 && venue.parentNode === panel && venue.nextElementSibling !== tabs46) panel.insertBefore(venue, tabs46);
+  if (venue && tabs46 && venue.parentNode === panel) {
+    /* p1exp114 (items 1007/1009): proto302 keeps the
+       filter bar directly above Frame B, so the venue
+       strip's place is directly above the filter bar.
+       Placing the strip directly above Frame B instead
+       made the two passes swap the strip and the bar
+       back and forth after a day tap: the bar jumped
+       and the calendar shook on venue days. */
+    var flt50 = document.getElementById('calFilter50');
+    var anchor259 = (flt50 && flt50.parentNode === panel && flt50.nextElementSibling === tabs46) ? flt50 : tabs46;
+    if (venue.nextElementSibling !== anchor259) panel.insertBefore(venue, anchor259);
+  }
 }
 if (typeof window.renderCalendar39 === 'function') {
   var prevCal259 = window.renderCalendar39;
@@ -71402,7 +71436,8 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
 #anPanelTable table.mt27-table thead th { color: #f4f4f2; background: #26272c; }
 #anPanelTable table.mt27-table tbody td { color: #f4f4f2; }
 .mt27-table th:first-child, .mt27-table td:first-child { position: sticky; left: 0; background: #1c1c1e; z-index: 2; text-align: left; font-weight: 700; }
-.mt27-table thead th:first-child { z-index: 3; }
+/* p1exp114 (item 1008): the global base rule gives every thead th z-index 3, so the name heading must sit higher or the scrolled item headings paint over it. */
+.mt27-table thead th:first-child { z-index: 6; }
 .mt27-table td.mt27-sel { text-align: left; }
 .mt27-sort { background: none; border: none; font: inherit; font-weight: 700; color: inherit; cursor: pointer; padding: 2px 0; min-height: 0; white-space: normal; text-align: right; line-height: 1.45; }
 .mt27-sort .arr { color: #ff7a00; font-size: 11px; }
@@ -71439,6 +71474,10 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
 .mt27-purpose { border: 1.5px solid #ff7a00; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; background: rgba(255,122,0,.07); color: #f4f4f2; }
 .mt27-purpose .pt { font-size: 15.5px; font-weight: 800; margin-bottom: 3px; }
 .mt27-purpose .pd { font-size: 12.5px; line-height: 1.65; opacity: .9; }
+.mt27-purposehead { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.mt27-purposehead .arr { color: #ff7a00; flex: none; }
+.mt27-purposehead .pt { margin-bottom: 0; }
+.mt27-purpose .pd { margin-top: 3px; }
 #anPanelTable .an-verdict .mt27-diff { color: #ff7a00; font-weight: 800; }
 .mt27-table tr.mt27-rank1 td:first-child { box-shadow: inset 3px 0 0 #ff7a00; }
 .mt27-table td.mt27-best { color: #ff7a00; font-weight: 800; }
@@ -71503,7 +71542,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
   var COLS27 = [
     { key: 'rpmAve', label: 'RPM AVE', head: 'RPM<br>AVE', help: '測った電圧でのRPMの平均です。' },
     { key: 'convRpm', label: '変換RPM', head: '変換<br>RPM', dynV: 1, help: '変換したいボルト数に直したRPMです。第3画面でボルト数を変えると追随します。' },
-    { key: 'accel', label: '加速度', head: '加速度<br><span class="mt27-unit">mm/s²</span>', help: '記録のRPMの立ち上がりの傾きから出す加速度です。モーターの傾きをギヤ比で割って車輪側の傾きに直し、タイヤの半径を掛けて、mm/s² に直します。そのため、第2画面で選ぶタイヤ径とギヤ比が計算の前提になります。記録は音を拾ってから始まるため、完全に止まった所からではなく、記録に残った範囲での加速度です。' },
+    { key: 'accel', label: '加速度', head: '加速度<br><span class="mt27-unit">mm/s²</span>', help: '記録のRPMの立ち上がりの傾きから出す加速度です。モーターの傾きをギヤ比で割って車輪側の傾きに直し、タイヤの半径を掛けて、mm/s² に直します。そのため、第2画面で選ぶタイヤ径とギヤ比が計算の前提になります。記録は音を拾ってから始まるため、完全に止まった所からではなく、記録に残った範囲での加速度です。値が出るのは、回転数のグラフが記録に残っている計測だけです。グラフが残っていない記録では、加速度は出ません。' },
     { key: 'speedAve', label: 'SPEED AVE', head: 'SPEED<br>AVE', help: '測った電圧でのSPEEDの平均です。RPM AVEと組で見ます。' },
     { key: 'convSpeed', label: '変換SPEED', head: '変換<br>SPEED', dynV: 1, help: '変換したいボルト数に直したSPEEDです。変換RPMと組で見ます。' },
     { key: 'voltMeas', label: '測定時ボルト', head: '測定時<br><span class="mt27-unit">V</span>', help: '測った時の電圧です。' },
@@ -71530,7 +71569,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
   var COLS27_EN = {
     rpmAve: { label: 'RPM AVE', head: 'RPM<br>AVE', help: 'The average RPM at the measured voltage.' },
     convRpm: { label: 'Converted RPM', head: 'Converted<br>RPM', help: 'The RPM converted to the target voltage. It follows when you change the voltage on screen 3.' },
-    accel: { label: 'Acceleration', head: 'Accel.<br><span class="mt27-unit">mm/s\u00b2</span>', help: 'Acceleration from the rising slope of the recorded RPM. The motor slope is divided by the gear ratio to get the wheel-side slope, then multiplied by the tire radius to give mm/s\u00b2. That is why the tire diameter and gear ratio chosen on screen 2 are the premise of the calculation. Recording starts after the sound is picked up, so this is acceleration within the recorded range, not from a complete standstill.' },
+    accel: { label: 'Acceleration', head: 'Accel.<br><span class="mt27-unit">mm/s\u00b2</span>', help: 'Acceleration from the rising slope of the recorded RPM. The motor slope is divided by the gear ratio to get the wheel-side slope, then multiplied by the tire radius to give mm/s\u00b2. That is why the tire diameter and gear ratio chosen on screen 2 are the premise of the calculation. Recording starts after the sound is picked up, so this is acceleration within the recorded range, not from a complete standstill. Values are shown only for measurements whose RPM graph remains in the record. For records without a remaining graph, no acceleration is shown.' },
     speedAve: { label: 'SPEED AVE', head: 'SPEED<br>AVE', help: 'The average SPEED at the measured voltage. Read together with RPM AVE.' },
     convSpeed: { label: 'Converted SPEED', head: 'Converted<br>SPEED', help: 'The SPEED converted to the target voltage. Read together with Converted RPM.' },
     voltMeas: { label: 'Measured Volts', head: 'Measured<br><span class="mt27-unit">V</span>', help: 'The voltage when measured.' },
@@ -71576,7 +71615,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
     }
   } catch (e) {}
   function save27() { try { localStorage.setItem(KEY27, JSON.stringify(store27)); } catch (e) {} }
-  var ui27 = { screen: 1, sortKey: null, sortDir: 1, filtersOpen: false, filt: null, openGroups: null, foldItems: false, foldCond: false, gpickOpen: false, selCount: 0, foldBigT: true, foldMiniT: true, foldTrendT: true };
+  var ui27 = { screen: 1, sortKey: null, sortDir: 1, filtersOpen: false, filt: null, openGroups: null, foldItems: false, foldCond: false, gpickOpen: false, selCount: 0, foldBigT: true, foldMiniT: true, foldTrendT: true, foldPurpose: false };
   var cur27 = null; // { rows, sel: [{row, agg}], bounds, disp: [{row, agg}] }
   var rowsCache27 = null;
   function mt27KeyOfIdx(idx) { var rows = rowsCache27 || mt27Rows(); var r = rows[parseInt(idx, 10)]; return r ? r.key : null; }
@@ -71820,7 +71859,11 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
      folded headings whose right end carries a summary of the
      current selection. The step buttons are gone. */
   function mt27PurposeHtml() {
-    return '<div class="mt27-purpose"><div class="pt">' + T27('モーターを、同じ条件で比べる表です', 'A table for comparing motors under the same conditions') + '</div><div class="pd">' + T27('測った電圧が違う記録を、同じボルト数に直して並べます。どのモーターが速いか、慣らしやタイヤでどれだけ変わったかを、1つの表で見比べる所です。', 'Records measured at different voltages are converted to the same voltage and lined up side by side. This is where you compare, in one table, which motor is fastest and how much break-in and tires changed each motor.') + '</div></div>';
+    /* p1exp114 (item 1005; the user's decision, 2026-12-23):
+       the purpose card keeps only its title; the body is
+       folded and starts closed. Tapping the title opens it. */
+    var open = !!ui27.foldPurpose;
+    return '<div class="mt27-purpose"><button type="button" class="mt27-purposehead" data-mt27-fold="purpose" aria-expanded="' + open + '"><span class="arr">' + (open ? '▾' : '▸') + '</span><span class="pt">' + T27('モーターを、同じ条件で比べる表です', 'A table for comparing motors under the same conditions') + '</span></button>' + (open ? '<div class="pd">' + T27('測った電圧が違う記録を、同じボルト数に直して並べます。どのモーターが速いか、慣らしやタイヤでどれだけ変わったかを、1つの表で見比べる所です。', 'Records measured at different voltages are converted to the same voltage and lined up side by side. This is where you compare, in one table, which motor is fastest and how much break-in and tires changed each motor.') + '</div>' : '') + '</div>';
   }
   /* p1exp98: the verdict line was removed from
      both views by the user's decision (2026-12-22);
@@ -72379,6 +72422,7 @@ table.mt27-table { border-collapse: separate; border-spacing: 0; min-width: 100%
         else if (fk === 'bigt') ui27.foldBigT = !ui27.foldBigT;
         else if (fk === 'minit') ui27.foldMiniT = !ui27.foldMiniT;
         else if (fk === 'trendt') ui27.foldTrendT = !ui27.foldTrendT;
+        else if (fk === 'purpose') ui27.foldPurpose = !ui27.foldPurpose;
         if (fk === 'gpick' || fk === 'bigt' || fk === 'minit' || fk === 'trendt') mt27RefreshTableZone(); else mt27Render();
         return;
       }
@@ -73129,6 +73173,7 @@ window.__p1exp110 = true;
 window.__p1exp111 = true;
 window.__p1exp112 = true;
 window.__p1exp113 = true;
+window.__p1exp114 = true;
 </script>
 
 <style>
