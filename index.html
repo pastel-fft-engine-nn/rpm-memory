@@ -34555,7 +34555,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp119';
+    div.textContent = '2.0-p1exp120';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -73433,6 +73433,7 @@ window.__p1exp116 = true;
 window.__p1exp117 = true;
 window.__p1exp118 = true;
 window.__p1exp119 = true;
+window.__p1exp120 = true;
 </script>
 
 <style>
@@ -77979,4 +77980,62 @@ body.shell-at-machine > #mlViewer117.open:not(#shellSwWrap):not(#shellHomeBtn):n
 })();
 </script>
 
+<style id="p1exp120Css">
+/* ===== p1exp120 (2026-12-23): in the TAB form only,
+   pin the dark-following colours to their light-screen
+   values (the user's decided candidate 1). The tab
+   form's background is fixed to off-white #f7f7f5
+   whether dark mode is on or off (proto256, the
+   2026-12-05 three-colour decision), so colours that
+   follow dark mode would turn near-white on a white
+   ground and dissolve. While the tab form is in use,
+   the dark toggle therefore no longer recolours these
+   screens; the drawer form is untouched. The values
+   below are the exact values in effect with dark mode
+   OFF, measured on p1exp119. ===== */
+body.navtab256-on.dark-mode {
+  --bg: #f4f2ee; --bg2: #faf9f6; --ink: #161616; --mute: #5c5c5c;
+  --line: #111111; --hot: #b55248; --soft: #efece6;
+}
+body.theme-classic.navtab256-on.dark-mode {
+  --bg: #faf9f7; --bg2: #fffcfb; --ink: #7eb6d8; --mute: #a9cbe2;
+  --line: #f3c4d2; --ice: #7eb6d8; --hot: #ff3b30; --soft: #fff5f7; --card-bg: #fffafb;
+  --text-main: #7eb6d8; --text-sub: #a9cbe2; --border-soft: #f3c4d2;
+  --shadow-soft: none; --accent-blue: #7eb6d8; --accent-blue-deep: #6aa4c8;
+  --accent-pink: #f3c4d2;
+}
+body.theme-plain.navtab256-on.dark-mode {
+  --bg: #f0f0ee; --bg2: #f8f8f6; --ink: #3d3d3b; --mute: #8a8a86;
+  --line: #e2e2dc; --hot: #6b6b66; --ice: #55554f; --soft: #e9e9e4;
+}
+/* direct dark-following colours (not variables), each
+   restored to its own light-mode value */
+body.navtab256-on.dark-mode .cal-title39 { color: #26221f; }
+body.navtab256-on.dark-mode .cal-sname302 { color: #26221f; }
+body.navtab256-on.dark-mode .phg222-day-h { color: #26221c; }
+body.navtab256-on.dark-mode .cal-fa-date259 { color: #26221f; }
+body.navtab256-on.dark-mode .cal-fa-label259 { color: #b05a00; }
+body.navtab256-on.dark-mode .cal-fa-count259 { color: #8a8378; }
+body.navtab256-on.dark-mode .cal-bcount261 { color: #8a8378; }
+body.navtab256-on.dark-mode .cal-week39 { color: #6a6e75; }
+body.navtab256-on.dark-mode .cal-none39 { color: #6a6e75; }
+body.navtab256-on.dark-mode .fav-name.is-fav { color: #2f6fed; }
+body.theme-classic.navtab256-on.dark-mode .fav-name.is-fav { color: #2f9e6b; }
+body.theme-plain.navtab256-on.dark-mode .fav-name.is-fav { color: #2f6fed; }
+/* the history cards' dark faces would meet the pinned
+   dark text, so their faces take each theme's own
+   light values, as with dark mode off */
+body.navtab256-on.dark-mode .hist-card:nth-child(4n+1) { background: #fff; }
+body.navtab256-on.dark-mode .hist-card:nth-child(4n+2) { background: #fff1e4; }
+body.navtab256-on.dark-mode .hist-card:nth-child(4n+3) { background: #f4f2ee; }
+body.navtab256-on.dark-mode .hist-card:nth-child(4n) { background: #f7f3ea; }
+body.theme-classic.navtab256-on.dark-mode .hist-card:nth-child(4n+1) { background: #fffafb; }
+body.theme-classic.navtab256-on.dark-mode .hist-card:nth-child(4n+2) { background: #fdeef2; }
+body.theme-classic.navtab256-on.dark-mode .hist-card:nth-child(4n+3) { background: #f3f8fc; }
+body.theme-classic.navtab256-on.dark-mode .hist-card:nth-child(4n) { background: #fff5f7; }
+body.theme-plain.navtab256-on.dark-mode .hist-card:nth-child(4n+1) { background: #fafaf8; }
+body.theme-plain.navtab256-on.dark-mode .hist-card:nth-child(4n+2) { background: #f1f1ee; }
+body.theme-plain.navtab256-on.dark-mode .hist-card:nth-child(4n+3) { background: #f5f5f2; }
+body.theme-plain.navtab256-on.dark-mode .hist-card:nth-child(4n) { background: #ececea; }
+</style>
 </html>
