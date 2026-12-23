@@ -22519,7 +22519,8 @@ try {
     });
     setInterval(function () {
       var show = !!window.__calFrom57 && !document.body.classList.contains('shell-at-calendar');
-      backBtn.style.display = show ? 'block' : 'none';
+      var wantD119 = show ? 'block' : 'none';
+      if (backBtn.style.display !== wantD119) backBtn.style.display = wantD119;
     }, 400);
   }
   if (typeof shellHome === 'function') {
@@ -32189,11 +32190,32 @@ window.csLcBand116 = (function () {
   var drOpenState = false;
   var drHideTimer = null;
 
+  var drSig119 = null;
   function drBuild() {
     var en = drEn();
     head.textContent = '';
     var st = drLayout();
     var cur = drCurrent();
+    /* p1exp119 plan 3: the rows are built once per
+       (language, order, hidden) signature and reused on
+       later opens; only the current-screen highlight is
+       refreshed. Rebuilding on every open re-created
+       every row and re-registered its handlers (about
+       13 per open), and the rows could still be settling
+       into their grouped shape when a tap landed. A
+       signature change (language switch, layout edit)
+       rebuilds in full, exactly as before. Foreign
+       children other payloads keep in the list (the nav
+       switch wrap, the release button) are untouched by
+       the reuse path and are re-added by their own
+       keepers after a full rebuild, as before. */
+    var sig119 = (en ? 'en' : 'ja') + '|' + st.order.join(',') + '|' + st.hidden.join(',');
+    if (sig119 === drSig119 && list.querySelector('.dr113-row')) {
+      var rows119 = list.querySelectorAll('.dr113-row');
+      for (var ri119 = 0; ri119 < rows119.length; ri119++) rows119[ri119].classList.toggle('on', rows119[ri119].getAttribute('data-dr113') === cur);
+      return;
+    }
+    drSig119 = sig119;
     list.innerHTML = '';
     /* proto116 ITEM 1: settings is always the LAST drawer row,
        whatever the layout order says (drawer only) */
@@ -34533,7 +34555,7 @@ try {
     var div = document.createElement('div');
     div.id = 'shellVerStamp133';
     div.style.cssText = 'text-align:center;font-size:11px;color:#9a9ea6;margin-top:14px;';
-    div.textContent = '2.0-p1exp117';
+    div.textContent = '2.0-p1exp119';
     card.appendChild(div);
   }
   if (typeof window.shellOpenSettings29 === 'function') {
@@ -37701,6 +37723,36 @@ if (typeof window.renderSwHistory === 'function') {
 </script>
 
 <script>
+/* ===== p1exp119 plan 1: the screen gate for resident
+   syncs. window.__gate119(key) answers "may this sync
+   run now?": yes while its screen is current, and ONE
+   final time after the screen closes, so the state a
+   sync leaves behind settles exactly as it did when the
+   sync ran unconditionally; after that it answers no
+   and the sync's timer does nothing but this check.
+   Keys: 'vl' = the video-lap screen is open;
+   'vlph' = the video-lap screen is open OR the photos
+   screen is current (syncBack161 serves both). ===== */
+(function () {
+  'use strict';
+  if (window.__gate119) return;
+  var last119 = {};
+  function on119(key) {
+    var cl = document.body && document.body.classList;
+    if (!cl) return true;
+    if (key === 'vl') return cl.contains('vl-open');
+    if (key === 'vlph') return cl.contains('vl-open') || cl.contains('shell-at-photos');
+    return true;
+  }
+  window.__gate119 = function (key) {
+    if (on119(key)) { last119[key] = 1; return true; }
+    if (last119[key]) { last119[key] = 0; return true; }
+    return false;
+  };
+})();
+</script>
+
+<script>
 /* ===== proto161: video-lap round-6 fixes + photos back-button move =====
 User device reports on proto153 (2026-11-28), verified in the lab
 against proto153/proto160. NOTE: every selector in this block is
@@ -37867,6 +37919,7 @@ window.__vlPinFlash161 = pinFlash161;
 /* ---------- (5) + (7) カレンダーに戻る: detail placement / vlap hide ---------- */
 var bb = document.getElementById('calBack57');
 function syncBack161() {
+if (window.__gate119 && !window.__gate119('vlph')) return;
 if (!bb) return;
 /* (7) while the video-lap screen is active, keep the pill out
 of the way of the control rows (visibility only — the show /
@@ -38574,6 +38627,7 @@ the gate while the bubble is up; re-apply when it closes if
 the user still has not chosen */
 var guideLift169 = false;
 setInterval(function () {
+if (window.__gate119 && !window.__gate119('vl')) return;
 var g169 = document.getElementById('vlGuide159');
 var gOn169 =!!(g169 && g169.classList.contains('on159'));
 if (gOn169 &&!revealed169 && wrap169.classList.contains('vlGate169')) {
@@ -40873,6 +40927,7 @@ return r170;
     /* the live clock owns the top-right corner during live capture */
     var clock = document.getElementById('vlLiveClock');
     var syncFs191 = function () {
+      if (window.__gate119 && !window.__gate119('vl')) return;
       var clockOn = false;
       try { clockOn = !!(clock && getComputedStyle(clock).display !== 'none'); } catch (e) {}
       /* proto239: while the stage fullscreen is up, the
@@ -50075,6 +50130,7 @@ try {
      unchanged. */
 
   function syncShell239() {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     var stg = document.getElementById('vlStage');
     var on = !!(stg && stg.classList.contains('vlStageFs238'));
     ['shellModBtn', 'shellHomeBtn', 'helpPill86'].forEach(function (id239) { /* proto240: the help pill joins the hide marks -- body-level (z-index 9998), it stayed painted over the stage fullscreen on device (diag240, part 1) */
@@ -50211,6 +50267,7 @@ try {
       && document.body && document.body.classList.contains('vl-open'));
   }
   function syncFs240() {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     var b = document.getElementById('vlFsExit240');
     if (!b) return;
     if (fsOn240()) b.style.setProperty('display', 'block', 'important');
@@ -50689,6 +50746,7 @@ try {
 
   var stuck243 = { src: null, since: 0, done: false };
   setInterval(function () {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     var v = vid243();
     if (!v) return;
     var src = v.getAttribute('src');
@@ -51273,6 +51331,7 @@ try {
   /* ---------- BUG 2: strengthened far-seek watchdog ---------- */
   var wd245 = { src: null, ct: -1, since: 0 };
   setInterval(function () {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     try {
       var v = vid245(); if (!v) return;
       var src = v.getAttribute('src');
@@ -51345,6 +51404,7 @@ try {
     return 0;
   }
   function syncSeek245() {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     try {
       var v = vid245(); if (!v || !seek245) return;
       var span = seekSpan245(v);
@@ -51367,6 +51427,7 @@ try {
 
   /* ---------- R5: recording class on the stage ---------- */
   setInterval(function () {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     try {
       var st = $('vlStage'); if (!st) return;
       var rec = isRec245();
@@ -52252,6 +52313,7 @@ try {
   /* ---------- FIX 1: index-based go-pin cycle ---------- */
   var idx249 = -1;
   function syncIdx249() {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     try {
       var api = window.VL126; if (!api || !api.state) return;
       var S = api.state, pins = S.pins;
@@ -52400,6 +52462,7 @@ try {
     } catch (e) { return false; }
   }
   function syncFocus249() {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     try {
       var wrap = $('shellVlapWrap'); if (!wrap) return;
       var want = focusWanted249();
@@ -53177,6 +53240,7 @@ body.dark-mode .upd250-cancel{background:#33333a;color:#eee}
      observer's own bookkeeping so it leaves the nodes
      alone between syncs. */
   function syncVlTitle250() {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     var acc = document.querySelector('#shellVlapWrap .vl-title .vl-accent');
     if (!acc) return;
     var tail = acc.nextSibling;
@@ -53703,6 +53767,7 @@ c.addEventListener('click', function () { closeSheet256(); go256(k); setTimeout(
 grid.appendChild(c);
 });
 panel256.appendChild(grid);
+if (window.__tabRel119) { try { window.__tabRel119(); } catch (e) {} }
 if (lastCell256) act.style.height = Math.max(26, Math.round(lastCell256.offsetHeight / 2)) + 'px';
 } else {
 var h2 = document.createElement('div'); h2.className = 'navsh-h256'; h2.textContent = en? 'Edit the bottom bar': '下部バーの編集'; panel256.appendChild(h2);
@@ -62171,9 +62236,11 @@ body > #csQrView281#csQrView281#csQrView281#csQrView281{display:flex !important;
       if (stripMod !== key) { strip.innerHTML = ''; stripMod = key; }
     } else if (key && key !== 'vlap' && key !== 'sw' && LINKS[key] && key !== stripMod) buildStrip(key);
     if (key === 'sw') { try { buildSwStrip(); } catch (e) {} try { watchSwPanel(); } catch (e) {} }
-    try { vlapRuns(); } catch (e) {}
-    try { vlapSwOff(); } catch (e) {}
-    try { vlapPhotos(); } catch (e) {}
+    if (!window.__gate119 || window.__gate119('vl')) {
+      try { vlapRuns(); } catch (e) {}
+      try { vlapSwOff(); } catch (e) {}
+      try { vlapPhotos(); } catch (e) {}
+    }
     try { hintTick(key); } catch (e) {}
   }
   hdrTick();
@@ -66580,7 +66647,7 @@ body #shellVlapWrap:not(.vlLand206) .vl-modes{align-items:flex-start;}
    can push the layout wider than the screen. */
 body #shellMachineWrap150{overflow-x:hidden;overflow-x:clip;touch-action:pan-y;}
 #shellMachineWrap150 .ml-inner{overflow-x:hidden;overflow-x:clip;}
-#mlFDate150{min-width:0;max-width:calc((100% - 16px)/3);}
+#mlFDate150{min-width:0;}
 /* Item 11: reaction + remote share one row as halves; the
    video lap button wraps to two lines in its third cell. */
 .sw-reactrow270 > button{flex:1 1 0;min-width:0;}
@@ -73364,6 +73431,8 @@ window.__p1exp114 = true;
 window.__p1exp115 = true;
 window.__p1exp116 = true;
 window.__p1exp117 = true;
+window.__p1exp118 = true;
+window.__p1exp119 = true;
 </script>
 
 <style>
@@ -77294,6 +77363,7 @@ body.shell-at-machine > #mlViewer117.open:not(#shellSwWrap):not(#shellHomeBtn):n
     return !!(el && (el === m || m.contains(el)));
   }
   function syncVlModBtn117() {
+    if (window.__gate119 && !window.__gate119('vl')) return;
     var show = false;
     try {
       if (document.body.classList.contains('vl-open') &&
@@ -77475,6 +77545,437 @@ body.shell-at-machine > #mlViewer117.open:not(#shellSwWrap):not(#shellHomeBtn):n
     new MutationObserver(kick117).observe(mlInner, { childList: true, subtree: true });
     kick117();
   }
+})();
+</script>
+
+
+<style id="p1exp118Css">
+/* ===== p1exp118 (2026-12-23): item 1013 -- the release
+   button in the drawer, directly under the settings module
+   row. The wrapper carries the divider line (proto256's
+   drawer-bottom wrapper precedent); the button itself
+   takes the drawer rows' form so it reads as one of the
+   drawer's own controls. ===== */
+#shellReleaseWrap118 { border-top: 1px solid #2b2c33; margin-top: 6px; padding-top: 6px; }
+#shellRelease118 { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 10px; margin: 0 0 2px; border: 0; border-radius: 10px; background: transparent; color: #e8e8ec; font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; box-sizing: border-box; }
+#shellRelease118 .rel118-ic { font-size: 19px; width: 26px; text-align: center; flex: none; }
+#shellRelease118:disabled { opacity: .45; cursor: default; }
+</style>
+
+<script id="p1exp118Js">
+/* ===== p1exp118 (2026-12-23): item 1013 -- the release button ===== */
+(function () {
+  'use strict';
+  if (window.__x118) return;
+  window.__x118 = true;
+
+  function en118() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+
+  /* measuring = the mic engine is running. RPM measurement
+     and the break-in both drive the same engine through the
+     same #startBtn toggle (nrClickStart112 clicks it), so
+     the engine's own two signals cover both: the start
+     button's red measuring form, and the FFT label reading
+     ACTIVE. Either signal is enough. */
+  function measuring118() {
+    try {
+      var b = document.getElementById('startBtn');
+      if (b && b.classList.contains('red')) return true;
+      var f = document.getElementById('fftStatusLabel');
+      if (f && f.textContent === 'ACTIVE') return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function doRelease118() {
+    if (measuring118()) return;
+    /* stop the engines the shell can reach, each in its own
+       try: the mic (stopMic ends the stream's tracks and
+       suspends the audio context), the video lap timer's
+       camera / recorder (vlClose), the stopwatch (swStop). */
+    try { if (typeof window.stopMic === 'function') window.stopMic(); } catch (e) {}
+    try { if (typeof window.vlClose === 'function') window.vlClose(); } catch (e) {}
+    try { if (typeof window.swStop === 'function') window.swStop(); } catch (e) {}
+    /* then reload the WebView: every remaining timer,
+       animation loop (pseudo-run rendering included),
+       sensor listener and watcher dies with the page, and
+       the app comes back on its startup screen. Records
+       and settings live in localStorage, which a reload
+       does not touch, so nothing saved is deleted. */
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, 150);
+  }
+  window.__release118 = { run: doRelease118, measuring: measuring118 };
+
+  /* ---------- placement: directly under the settings row ----------
+     drBuild rebuilds #shellDrawer113List from scratch on
+     every drawer open (and proto116 keeps the settings row
+     last among the module rows), so the button is
+     (re)inserted by a MutationObserver plus a light
+     interval -- always as the element right after the
+     settings row. The same sync keeps the disabled state
+     fresh while the drawer sits open. */
+  var wrap118 = null, btn118 = null;
+  function ensureRelease118() {
+    var list = document.getElementById('shellDrawer113List');
+    if (!list) return;
+    if (!wrap118) {
+      wrap118 = document.createElement('div');
+      wrap118.id = 'shellReleaseWrap118';
+      btn118 = document.createElement('button');
+      btn118.type = 'button';
+      btn118.id = 'shellRelease118';
+      btn118.innerHTML = '<span class="rel118-ic">🔄</span><span class="rel118-nm"></span>';
+      btn118.addEventListener('click', function () { doRelease118(); });
+      wrap118.appendChild(btn118);
+    }
+    btn118.querySelector('.rel118-nm').textContent = en118() ? 'Release' : '解放する';
+    var setRow = list.querySelector('[data-dr113="settings"]');
+    var inPlace = wrap118.parentNode === list &&
+      (setRow ? wrap118.previousSibling === setRow : list.lastElementChild === wrap118);
+    if (!inPlace) {
+      if (setRow && setRow.parentNode === list) list.insertBefore(wrap118, setRow.nextSibling);
+      else list.appendChild(wrap118);
+    }
+    btn118.disabled = measuring118();
+  }
+  try {
+    var list118 = document.getElementById('shellDrawer113List');
+    if (list118) new MutationObserver(ensureRelease118).observe(list118, { childList: true });
+  } catch (e) {}
+  setInterval(ensureRelease118, 500);
+  ensureRelease118();
+
+  /* ---------- the header strip, plan A (the user's
+     2026-12-23 decision): the strip row stays exactly as
+     it is, but where a strip mark covers a tappable
+     element below, the press goes to the element below.
+     A press's click is delivered to the element the
+     press started on, so simply making the mark
+     transparent mid-press does not hand the click down
+     (measured in the harness). Instead: when a press
+     starts on a mark, peek underneath (the mark is made
+     transparent for that read only and restored at
+     once). If a tappable element is underneath, the
+     press's click is caught on its way in, stopped, and
+     handed to that element (focused first if it is a
+     form field; a date field is opened with showPicker
+     where the platform offers it). If nothing tappable
+     is underneath, nothing is caught and the mark takes
+     the press exactly as before (the mark works).
+     Nothing about the strip's look or its own
+     navigation code changes. */
+  var stripPass118 = null;
+  document.addEventListener('pointerdown', function (e) {
+    stripPass118 = null;
+    try {
+      if (e.isPrimary === false) return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var icn = t.closest('#tidyHdrStrip .hdr-icn');
+      if (!icn) return;
+      icn.style.pointerEvents = 'none';
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      icn.style.pointerEvents = '';
+      if (!under || !under.closest) return;
+      var hit = under.closest('button, a, input, select, textarea, label, [onclick]');
+      if (!hit || (hit.closest && hit.closest('#tidyHdrStrip'))) return;
+      stripPass118 = { hit: hit };
+      setTimeout(function () { stripPass118 = null; }, 1500);
+    } catch (err) {}
+  }, true);
+  /* the catch sits on window, not document: the strip's
+     own navigation listener is itself a capture listener
+     on document (registered by the tidy block), so a
+     document-level catch would run after it; the window
+     level is the start of the capture path and always
+     runs first, and stopping the event there keeps it
+     from ever reaching the strip's listener. */
+  window.addEventListener('click', function (e) {
+    if (!stripPass118) return;
+    var hit = stripPass118.hit;
+    stripPass118 = null;
+    try {
+      var t = e.target;
+      if (!t || !t.closest || !t.closest('#tidyHdrStrip .hdr-icn')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(hit.tagName) && hit.focus) { try { hit.focus(); } catch (err) {} }
+      if (hit.tagName === 'INPUT' && typeof hit.showPicker === 'function') {
+        try { hit.showPicker(); return; } catch (err) {}
+      }
+      hit.click();
+    } catch (err) {}
+  }, true);
+})();
+</script>
+
+
+<script id="p1exp119Js">
+/* ===== p1exp119 plan 6 (2026-12-23): while a transition
+   runs, the leaving screen stops accepting taps =====
+   The heaviness investigation measured the mechanism:
+   a tap is hit-tested when the main thread gets to it,
+   not when the finger lands, so under load a second tap
+   issued during a screen switch is delivered to whatever
+   is under that point when it is finally processed --
+   the previous screen if the switch has not happened
+   yet, the new screen's same-place button if it has.
+   This guard engages the moment a tap lands on a shell
+   navigation surface (drawer rows, the module sheet /
+   tab tiles, header-strip icons, the tidy return bar,
+   the home button) and swallows every later tap until
+   the switch has settled: the body-class signature
+   changed, the settings overlay appeared, or the drawer
+   / sheet that carried the tap has closed -- plus two
+   painted frames and a hold past the settle moment
+   (400ms for screen switches; the tap queue drains
+   slower than the switch settles when the app is
+   heavy, measured up to about 910ms at 4x CPU, and a
+   settle-only release dropped the guard moments
+   before one queued tap was processed). A quiet path
+   (the tap consumed, three frames painted, 250ms
+   gone) covers switches that change nothing, and a
+   2000ms hard cap bounds the guard whatever happens.
+   The navigation tap itself always passes, and a tap
+   on another navigation surface is never eaten
+   either: it transfers the guard to itself and starts
+   a fresh, guarded transition. Only non-navigation
+   taps that follow are swallowed, and only for the
+   length of the switch.
+   Measurement screens are untouched: nothing here arms
+   on their controls, and a stop tap is never a
+   navigation surface. */
+(function () {
+  'use strict';
+  if (window.__x119g) return;
+  window.__x119g = true;
+
+  var TRIG119 = '.dr113-row, [data-navslot256], .navsh-cell256, .hdr-icn, [data-hdrgo], #tidyReturnBar, #shellHomeBtn, #shellModBtn, #navOther256';
+  var active = false, trigEl = null, clickPending = false, fromBox = '';
+  var sig0 = '', t0 = 0, frames = 0, settleFrame = -1, capTimer = null, rafId = 0;
+  var settleStamp = 0, holdMs = 400;
+  var engageX = -1, engageY = -1;
+  /* clicks that belong to swallowed taps: under load a
+     tap's own event sequence is processed piecemeal, so
+     its click can arrive just after the guard releases;
+     the click is counted when its pointerdown is
+     swallowed and eaten whenever it turns up (within
+     1000ms), even if the guard has already released */
+  var swallowClicks = 0, swallowUntil = 0;
+  var dbg119 = [];
+  function log119(evName, extra) {
+    try {
+      dbg119.push({ ev: evName, t: Math.round(performance.now()), x: extra || '' });
+      if (dbg119.length > 80) dbg119.shift();
+    } catch (e) {}
+  }
+
+  function sig119() {
+    var out = [], cl = document.body.classList;
+    for (var i = 0; i < cl.length; i++) if (cl[i].indexOf('shell-at-') === 0) out.push(cl[i]);
+    if (cl.contains('vl-open')) out.push('vl-open');
+    return out.join(' ');
+  }
+  function release119() {
+    if (!active) return;
+    active = false; trigEl = null; clickPending = false;
+    log119('release', 'after ' + Math.round(performance.now() - t0) + 'ms frames=' + frames);
+    if (capTimer) { clearTimeout(capTimer); capTimer = null; }
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+  function settled119() {
+    if (sig119() !== sig0) return true;
+    if (document.getElementById('shellOverlay29')) return true;
+    /* only the container that carried the tap counts:
+       checking both made the signal true at once (the
+       other container is closed by definition) */
+    if (fromBox === 'drawer') {
+      var w = document.getElementById('shellDrawer113Wrap');
+      if (w && !w.classList.contains('open')) return true;
+    } else if (fromBox === 'sheet') {
+      var sh = document.getElementById('navSheet256');
+      if (sh && !sh.classList.contains('open256')) return true;
+    }
+    if (!clickPending && frames >= 3 && performance.now() - t0 >= 250) return true;
+    return false;
+  }
+  function frameLoop119() {
+    if (!active) return;
+    frames++;
+    if (settleFrame < 0 && settled119()) { settleFrame = frames; settleStamp = performance.now(); }
+    /* the release needs the settle signal, two painted
+       frames past it, and a hold past the settle
+       moment: under load the tap queue drains slower
+       than the switch settles (measured: a second
+       tap's pointerdown was processed up to ~910ms
+       after the navigation tap at 4x CPU, and a
+       settle-only release dropped the guard moments
+       before one queued tap was processed). The hold
+       is 400ms for screen switches; the two panel
+       openers (the module button and the tab bar's
+       Other button) switch no screen, so their hold
+       is 0. A 2000ms hard cap bounds the guard
+       whatever happens. */
+    if (settleFrame >= 0 && frames - settleFrame >= 2 && performance.now() - settleStamp >= holdMs) { release119(); return; }
+    rafId = requestAnimationFrame(frameLoop119);
+  }
+  function inTrig119(e) {
+    var t = e.target;
+    return !!(t && t.closest && trigEl && (t === trigEl || trigEl.contains(t)));
+  }
+  /* the engaging tap's own click can be retargeted to
+     the element under the tap point (the header strip's
+     pass-through flickers the mark's pointer-events at
+     press time, and the click then belongs to the
+     button underneath -- p1exp118's plan A depends on
+     that click reaching the button). The click carries
+     the tap's own coordinates, so the pending click is
+     also recognised by its point. */
+  function nearPoint119(e) {
+    return engageX >= 0 && typeof e.clientX === 'number' &&
+      Math.abs(e.clientX - engageX) <= 2 && Math.abs(e.clientY - engageY) <= 2;
+  }
+  function engage119(trig, e) {
+    log119('engage', (trig.id || trig.className || '') + '');
+    active = true; trigEl = trig; clickPending = true; fromBox = '';
+    engageX = (e && typeof e.clientX === 'number') ? e.clientX : -1;
+    engageY = (e && typeof e.clientY === 'number') ? e.clientY : -1;
+    t0 = performance.now(); frames = 0; settleFrame = -1; settleStamp = 0;
+    holdMs = (trig.id === 'shellModBtn' || trig.id === 'navOther256') ? 0 : 400;
+    sig0 = sig119();
+    try {
+      if (trig.closest && trig.closest('#shellDrawer113Wrap')) fromBox = 'drawer';
+      else if (trig.closest && trig.closest('#navSheet256')) fromBox = 'sheet';
+    } catch (err) {}
+    if (capTimer) clearTimeout(capTimer);
+    capTimer = setTimeout(release119, 2000);
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(frameLoop119);
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target;
+    if (active) {
+      /* a tap on another navigation surface is never
+         eaten: it transfers the guard to the new tap
+         and starts a fresh, guarded transition */
+      var trigA = (t && t.closest) ? t.closest(TRIG119) : null;
+      if (trigA) { engage119(trigA, e); return; }
+      log119('pd-block', (e.target && (e.target.id || e.target.className)) || '');
+      swallowClicks++;
+      swallowUntil = performance.now() + 1000;
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    if (!t || !t.closest) return;
+    var trig = t.closest(TRIG119);
+    if (!trig) return;
+    swallowClicks = 0; swallowUntil = 0;
+    engage119(trig, e);
+  }, true);
+  /* companion events of the engaging tap itself (its
+     touchstart / mousedown follow the pointerdown that
+     armed the guard) pass while its click is still
+     pending and they land on the same surface; anything
+     else during the guard is swallowed */
+  function companion119(e) {
+    if (!active) return;
+    if (clickPending && (inTrig119(e) || nearPoint119(e))) return;
+    /* a fresh tap on a navigation surface is the start
+       of a transfer (its pointerdown re-engages the
+       guard), so its companion events pass too */
+    if (e.target && e.target.closest && e.target.closest(TRIG119)) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  document.addEventListener('touchstart', companion119, { capture: true, passive: false });
+  document.addEventListener('mousedown', companion119, true);
+  document.addEventListener('click', function (e) {
+    /* programmatic clicks (an element's .click()) always
+       report coordinates 0,0 and are generated by the
+       app's own code running now -- they are not queued
+       user taps, so the guard never blocks them. The
+       header strip's pass-through (p1exp118) hands a
+       press down with exactly such a click; that click
+       also stands in for the engaging tap's own click
+       (which the strip stopped on its way in), so it
+       clears the pending flag and lets the guard settle
+       on its normal path. */
+    if (e.clientX === 0 && e.clientY === 0) { if (clickPending) clickPending = false; return; }
+    if (clickPending && active && (inTrig119(e) || nearPoint119(e))) { clickPending = false; log119('click-pass', 'trigger'); return; }
+    if (swallowClicks > 0) {
+      if (performance.now() <= swallowUntil) {
+        swallowClicks--;
+        log119('click-swallow', (e.target && (e.target.id || e.target.className)) || '');
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      swallowClicks = 0;
+    }
+    if (!active) return;
+    log119('click-block', ((e.target && (e.target.id || e.target.className)) || '') + ' @' + e.clientX + ',' + e.clientY + ' vs ' + engageX + ',' + engageY);
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  window.__guard119 = { release: release119, active: function () { return active; }, log: dbg119 };
+})();
+</script>
+
+<style id="p1exp119TabCss">
+/* ===== p1exp119: the release button in the TAB form
+   (item 1013 follow-up; the user's instruction, with
+   his photo: the sheet's top row -- Back to drawer /
+   Reorder side by side -- becomes THREE across, and
+   the release button is the third one). The button
+   takes the same half-button form as the other two
+   (.navsh-half256) with the plain black-outline look
+   of the Reorder button. ===== */
+#shellReleaseTab119 { border: 2px solid #111111; background: #ffffff; color: #111111; }
+#shellReleaseTab119:disabled { opacity: .45; cursor: default; }
+</style>
+<script id="p1exp119TabJs">
+/* ===== p1exp119: the tab-form release button =====
+   Wired to the very same release processing as the
+   drawer's release button: window.__release118.run()
+   (stop the mic, the video lap camera and the
+   stopwatch, then reload; the measuring check lives
+   inside it too, and this button mirrors the measuring
+   state as its disabled state, like the drawer's).
+   The sheet panel is rebuilt from scratch on every
+   open, so buildSheet256 calls window.__tabRel119()
+   right after it appends the module grid; the function
+   (re)places the button as the third button of the
+   sheet's top action row. No new resident timers or
+   observers are added. */
+(function () {
+  'use strict';
+  if (window.__x119t) return;
+  window.__x119t = true;
+  var btn = null;
+  function en119t() { try { return localStorage.getItem('rpmLang') === 'en'; } catch (e) { return false; } }
+  window.__tabRel119 = function () {
+    try {
+      if (!document.body.classList.contains('navtab256-on')) return;
+      var panel = document.getElementById('navSheetPanel256');
+      if (!panel) return;
+      var act = panel.querySelector('#navSheetAct256');
+      if (!act) return; /* the bar edit form has no action row */
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'shellReleaseTab119';
+        btn.className = 'navsh-half256 rel119t-half';
+        btn.innerHTML = '<span class="rel119t-ic">🔄</span><span class="rel119t-nm"></span>';
+        btn.addEventListener('click', function () {
+          if (window.__release118 && typeof window.__release118.run === 'function') window.__release118.run();
+        });
+      }
+      btn.querySelector('.rel119t-nm').textContent = en119t() ? 'Release' : '解放する';
+      btn.disabled = !!(window.__release118 && typeof window.__release118.measuring === 'function' && window.__release118.measuring());
+      if (btn.parentNode !== act) act.appendChild(btn);
+    } catch (e) {}
+  };
 })();
 </script>
 
