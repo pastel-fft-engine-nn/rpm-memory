@@ -1,0 +1,241 @@
+{
+ "format": 1,
+ "id": "kojima-fu",
+ "name": "コジマ風コース",
+ "kind": "コジマ",
+ "note": "コジマのレイアウトを再現したコース",
+ "laps": 3,
+ "lanes": 3,
+ "rot": 0,
+ "pieces": [
+  {
+   "t": "start"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "lc"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "wave",
+   "f": true
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "slopeDown"
+  }
+ ]
+}

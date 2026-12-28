@@ -1,0 +1,240 @@
+{
+ "format": 1,
+ "id": "nagai-oval",
+ "name": "長いオーバル",
+ "kind": "その他",
+ "note": "投稿された長いオーバルのコース。長い直線が主体で、レーンチェンジが1つ入る",
+ "laps": 3,
+ "lanes": 3,
+ "rot": 0,
+ "pieces": [
+  {
+   "t": "start"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "lc"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  }
+ ]
+}

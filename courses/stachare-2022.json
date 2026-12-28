@@ -1,0 +1,376 @@
+{
+ "format": 1,
+ "id": "stachare-2022",
+ "name": "ステチャレ2022風",
+ "kind": "ステチャレ",
+ "note": "ステチャレ2022の再現コース",
+ "laps": 3,
+ "lanes": 3,
+ "rot": 4,
+ "pieces": [
+  {
+   "t": "start"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straightQuarter"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "lc"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "wave",
+   "f": true
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  }
+ ]
+}

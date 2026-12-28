@@ -1,0 +1,361 @@
+{
+ "format": 1,
+ "id": "stachare-2026",
+ "name": "ステチャレ2026風",
+ "kind": "ステチャレ",
+ "note": "ステーションチャンピオン決定戦2026の再現コース",
+ "laps": 3,
+ "lanes": 3,
+ "rot": 4,
+ "pieces": [
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "lc"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "slopeUp"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "slopeDown"
+  },
+  {
+   "t": "straight"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "bank20out"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "cornerL"
+  },
+  {
+   "t": "bank20in"
+  },
+  {
+   "t": "wave"
+  },
+  {
+   "t": "wave",
+   "f": true
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "straightEighth"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "cornerR"
+  },
+  {
+   "t": "straight"
+  }
+ ]
+}
