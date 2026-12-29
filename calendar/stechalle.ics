@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ステチャレ
+X-WR-TIMEZONE:Asia/Tokyo
+X-WR-CALDESC:RPM Memory 配布用カレンダー（個人予定は入れない）
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+DTSTAMP:20261229T112835Z
+UID:n5ssrtspjvrdb7r560k3loktjk@google.com
+CREATED:20261229T080102Z
+DESCRIPTION:集合9:00。ストッククラス。エントリー代は大人1\,000円、小人500円。エントリーは店頭、もしくはWEBエントリー。エン
+ トリー締切は2027-02-12。定員は27名。出典：https://www.rc-champ.co.jp/Champ_Web_Main/Circui
+ t/2027/2027_Station_stock0214.pdf
+LAST-MODIFIED:20261229T080102Z
+LOCATION:RCアドバイザーチャンプ 大阪本店 1Fサーキット（大阪府大阪市平野区長吉川辺3-18-37）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆ステーションチャレンジ・ストッククラス（チャンプ大阪本店）
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
