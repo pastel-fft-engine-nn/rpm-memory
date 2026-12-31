@@ -6,4 +6,22 @@ METHOD:PUBLISH
 X-WR-CALNAME:公式
 X-WR-TIMEZONE:Asia/Tokyo
 X-WR-CALDESC:RPM Memory 配布用カレンダー（個人予定は入れない）
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+DTSTAMP:20261231T180616Z
+UID:3lvm13qglg4tgmqu9no1p4ldjo@google.com
+CREATED:20261231T180441Z
+DESCRIPTION:13:00 から 16:00。対象は小学5年生から中学3年生
+ 。定員は先着50名。参加費は無料。デザイナーの根津孝
+ 太さんからデザインを学び、ライザンの製作を体験す
+ る行事。出典 https://www.teapaw.org/tamiyainc/media
+LAST-MODIFIED:20261231T180441Z
+LOCATION:静岡県庁別館8階 第一会議室
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:根津孝太さんに学ぶ「未来を創るデザイン」ミニ
+ 四駆「ライザン」製作体験
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR
