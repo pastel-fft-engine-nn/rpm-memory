@@ -448,4 +448,26 @@ STATUS:CONFIRMED
 SUMMARY:イーバ蒲郡 月例大会
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270124T050000Z
+DTEND:20270124T070000Z
+DTSTAMP:20270101T041042Z
+UID:lfmevf364ifulnj08rn77qc3o0@google.com
+CREATED:20270101T040935Z
+DESCRIPTION:2027年1月ヴィーナスタウンフェスの中のミニ四
+ 駆大会。2F特設会場（ジーパラ前）で14:00から開催。申
+ 込方法は当日会場で開催時間まで受付。定員は未確認
+ 。決勝終了後に子どもビンゴ大会あり。出典：ヴィー
+ ナスタウン花北の公式ページ https://www.venus-town-himejihanak
+ ita.com/2026/12/27/%e3%80%90%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88%e3%80%91%
+ ef%bc%92%ef%bc%90%ef%bc%92%ef%bc%97%e5%b9%b4%ef%bc%91%e6%9c%88%e3%83%b4%e3
+ %82%a3%e3%83%bc%e3%83%8a%e3%82%b9%e3%82%bf%e3%82%a6%e3%83%b3%e3%83%95/
+LAST-MODIFIED:20270101T040935Z
+LOCATION:ヴィーナスタウン花北 2F特設会場（兵庫県姫路市
+ ）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆大会（ヴィーナスタウンフェス、姫路）
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

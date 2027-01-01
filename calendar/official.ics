@@ -24,4 +24,26 @@ SUMMARY:根津孝太さんに学ぶ「未来を創るデザイン」ミニ
  四駆「ライザン」製作体験
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+DTSTAMP:20270101T041042Z
+UID:mq6tupmo3tbtue7kjhf22rrvo0@google.com
+CREATED:20270101T040936Z
+DESCRIPTION:タミヤ公式の大会。前日2027-02-13に前日練習あ
+ り（同じ申込）。申込方法はタミヤのWebフォームでの
+ 事前申込。申込締切は2027-01-31到着分。申込開始は未確
+ 認。定員は未確認（申込多数の場合は抽選の場合あり
+ 、当落確認は2027-02-05夕刻予定）。参加費はトライアル
+ ・オープン・チャンピオンズ500円、ジュニア・ファミ
+ リー無料。コースはHeadlongNeedleCIRCUIT2027。出典：タミヤ
+ 公式の大会ページ https://www.tamiya.com/japan/event/m4gpny2027_ehi
+ me_270214
+LAST-MODIFIED:20270101T040936Z
+LOCATION:テクスポート今治（愛媛県今治市）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 ニューイヤー愛媛大会
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR
