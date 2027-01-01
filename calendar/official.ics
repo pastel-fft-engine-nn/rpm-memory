@@ -46,4 +46,44 @@ STATUS:CONFIRMED
 SUMMARY:ミニ四駆グランプリ2027 ニューイヤー愛媛大会
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:81h65lbcohpe9v6bo7krq29g2g@google.com
+DTSTAMP:20270101T075621Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:ミニ四駆グランプリ2027 ニューイヤー仙台大会
+LOCATION:仙台サンフェスタ（仙台市若林区）
+DESCRIPTION:タミヤ公式大会。申込はタミヤのWebフォームで
+ 事前申込、締切2027-01-05到着分。前日2027-01-16に前日練習
+ あり（同じ申込）。参加費：トライアル・オープン・
+ チャンピオンズ500円、ジュニア・ファミリー無料。出
+ 典：https://www.tamiya.com/japan/event/m4gpny2027_sendai_270117
+END:VEVENT
+BEGIN:VEVENT
+UID:o0tc1li3a3ucdpppr167sbm9p0@google.com
+DTSTAMP:20270101T075621Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:ミニ四駆グランプリ2027 ニューイヤー東京大会D
+LOCATION:品川シーサイドフォレスト 1階ジュネーブ広場（
+ 東京都品川区）
+DESCRIPTION:タミヤ公式大会。開催クラスはオープンとチャ
+ ンピオンズのみ。申込はタミヤのWebフォームで事前申
+ 込、締切2027-01-11到着分。参加費500円。出典：https://www.t
+ amiya.com/japan/event/m4gpny2027_tokyod_270123
+END:VEVENT
+BEGIN:VEVENT
+UID:b7n412bpq6146mhqg92cu25bgg@google.com
+DTSTAMP:20270101T075621Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:ミニ四駆グランプリ2027 ニューイヤー東京大会
+LOCATION:品川シーサイドフォレスト 1階ジュネーブ広場（
+ 東京都品川区）
+DESCRIPTION:タミヤ公式大会。開催クラスはトライアル・オ
+ ープン・ジュニア・ファミリー。申込はタミヤのWebフ
+ ォームで事前申込、締切2027-01-11到着分。参加費：トラ
+ イアル・オープン500円、ジュニア・ファミリー無料。
+ 出典：https://www.tamiya.com/japan/event/m4gpny2027_tokyo_270124
+END:VEVENT
 END:VCALENDAR
