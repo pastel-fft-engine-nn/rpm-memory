@@ -204,4 +204,63 @@ STATUS:CONFIRMED
 SUMMARY:ミニ四駆DAY（多里地域振興センター）
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:kcidaakrig8gkoq7mki1tkn0bk@google.com
+DTSTAMP:20270101T081306Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:親子ミニ四駆制作教室（秋田市）
+LOCATION:中央シルバーエリア（秋田県秋田市御所野）
+DESCRIPTION:主催は有志のTeam Modify Panoramagic（秋田市ミニ四
+ 駆人気再燃計画）。9:30から。申込は先着順で事前予約
+ 必須、電話（中央エリア 018-829-2151）。出典：https://amebl
+ o.jp/sevensaints86/entry-12988651289.html
+END:VEVENT
+BEGIN:VEVENT
+UID:8eivhp0f3vvvttjsql25tepo9g@google.com
+DTSTAMP:20270101T081306Z
+DTSTART:20270116T040000Z
+DTEND:20270116T080000Z
+SUMMARY:ミニ四駆競技大会（中札内村・上札内交流館）
+LOCATION:上札内交流館（北海道河西郡中札内村上札内133番
+ 地）
+DESCRIPTION:月1開催の定期大会。タイムアタック形式、マ
+ シンとモーターはタミヤ製限定。参加無料。開催日が
+ 変更になる場合あり。問い合わせ：上札内交流館 0155-69
+ -4338。出典：https://matoka-tokachi.jp/miniyonkutaikai-nakasatunai/
+END:VEVENT
+BEGIN:VEVENT
+UID:7gp3nhcb94aa1tbelkuasqmrbc@google.com
+DTSTAMP:20270101T081306Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:宮崎最終決戦 MINI 4WD RACE
+LOCATION:宮交シティ 3階 紫陽花ホール（宮崎市）
+DESCRIPTION:地域のレース。出典：宮崎県内ミニ四駆レース
+ 情報 https://g-presents.sakura.ne.jp/mini4wd/
+END:VEVENT
+BEGIN:VEVENT
+UID:d2h8qbi0maqdu68bjrm8vr81b4@google.com
+DTSTAMP:20270101T081306Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:立体レース（宮崎ミニ四駆クラブ）
+LOCATION:宮崎ミニ四駆クラブ（宮崎県佐土原町）
+DESCRIPTION:主催は宮崎ミニ四駆クラブ。地域のレース。出
+ 典：宮崎県内ミニ四駆レース情報 https://g-presents.sakura.ne
+ .jp/mini4wd/
+END:VEVENT
+BEGIN:VEVENT
+UID:ej4u2pm0hgo6oqkcgm2718ccig@google.com
+DTSTAMP:20270101T081306Z
+DTSTART:20270220T040000Z
+DTEND:20270220T080000Z
+SUMMARY:ミニ四駆競技大会（中札内村・上札内交流館）
+LOCATION:上札内交流館（北海道河西郡中札内村上札内133番
+ 地）
+DESCRIPTION:月1開催の定期大会。タイムアタック形式、マ
+ シンとモーターはタミヤ製限定。参加無料。開催日が
+ 変更になる場合あり。問い合わせ：上札内交流館 0155-69
+ -4338。出典：https://matoka-tokachi.jp/miniyonkutaikai-nakasatunai/
+END:VEVENT
 END:VCALENDAR

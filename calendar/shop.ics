@@ -470,4 +470,44 @@ STATUS:CONFIRMED
 SUMMARY:ミニ四駆大会（ヴィーナスタウンフェス、姫路）
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:oipfcafrriij5te3mt95kgcimc@google.com
+DTSTAMP:20270101T081306Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:ミニ四駆 新春レース（ONE’S HOBBY 熊本）
+LOCATION:ONE’S HOBBY（熊本県熊本市、住所は未確認）
+DESCRIPTION:お店のInstagramの2027年1月の予定で確認。出典：h
+ ttps://www.instagram.com/p/Dhh-KmXEz3f/
+END:VEVENT
+BEGIN:VEVENT
+UID:nht9e9amdjffldn8m270omqknk@google.com
+DTSTAMP:20270101T081306Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:ミニ四駆 サタデーレース（ONE’S HOBBY 熊本）
+LOCATION:ONE’S HOBBY（熊本県熊本市、住所は未確認）
+DESCRIPTION:お店のInstagramの2027年1月の予定で確認。出典：h
+ ttps://www.instagram.com/p/Dhh-KmXEz3f/
+END:VEVENT
+BEGIN:VEVENT
+UID:tb5051cs2mvggb112k2oonh84s@google.com
+DTSTAMP:20270101T081306Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:ミニ四駆 ノービスレース（ONE’S HOBBY 熊本）
+LOCATION:ONE’S HOBBY（熊本県熊本市、住所は未確認）
+DESCRIPTION:お店のInstagramの2027年1月の予定で確認。出典：h
+ ttps://www.instagram.com/p/Dhh-KmXEz3f/
+END:VEVENT
+BEGIN:VEVENT
+UID:rqhjov712hktdp4t4sgnkqiq7k@google.com
+DTSTAMP:20270101T081306Z
+DTSTART:20270207T050000Z
+DTEND:20270207T070000Z
+SUMMARY:親子ミニ四駆体験教室（ネッツテラス新三田）
+LOCATION:ネッツテラス新三田（ネッツトヨタ神戸、兵庫県
+ 三田市、所在地は未確認）
+DESCRIPTION:14:00から約2時間。出典：https://netzkobefam.com/
+END:VEVENT
 END:VCALENDAR
