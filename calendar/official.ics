@@ -7,38 +7,30 @@ X-WR-CALNAME:公式
 X-WR-TIMEZONE:Asia/Tokyo
 X-WR-CALDESC:RPM Memory 配布用カレンダー（個人予定は入れない）
 BEGIN:VEVENT
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-DTSTAMP:20261231T180616Z
-UID:3lvm13qglg4tgmqu9no1p4ldjo@google.com
-CREATED:20261231T180441Z
-DESCRIPTION:13:00 から 16:00。対象は小学5年生から中学3年生
- 。定員は先着50名。参加費は無料。デザイナーの根津孝
- 太さんからデザインを学び、ライザンの製作を体験す
- る行事。出典 https://www.teapaw.org/tamiyainc/media
-LAST-MODIFIED:20261231T180441Z
-LOCATION:静岡県庁別館8階 第一会議室
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+DTSTAMP:20270102T012135Z
+UID:6m7n7kk9mqdsvkfah45un8m64o@google.com
+CREATED:20270102T012124Z
+DESCRIPTION:タミヤ公式大会。前日練習は2027-04-03。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：http
+ s://www.tamiya.com/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012124Z
+LOCATION:おもちゃ王国（岡山県玉野市）
 SEQUENCE:0
 STATUS:CONFIRMED
-SUMMARY:根津孝太さんに学ぶ「未来を創るデザイン」ミニ
- 四駆「ライザン」製作体験
+SUMMARY:ミニ四駆グランプリ2027 スプリング岡山大会
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
-DTSTAMP:20270101T041042Z
+DTSTAMP:20270102T012135Z
 UID:mq6tupmo3tbtue7kjhf22rrvo0@google.com
 CREATED:20270101T040936Z
-DESCRIPTION:タミヤ公式の大会。前日2027-02-13に前日練習あ
- り（同じ申込）。申込方法はタミヤのWebフォームでの
- 事前申込。申込締切は2027-01-31到着分。申込開始は未確
- 認。定員は未確認（申込多数の場合は抽選の場合あり
- 、当落確認は2027-02-05夕刻予定）。参加費はトライアル
- ・オープン・チャンピオンズ500円、ジュニア・ファミ
- リー無料。コースはHeadlongNeedleCIRCUIT2027。出典：タミヤ
- 公式の大会ページ https://www.tamiya.com/japan/event/m4gpny2027_ehi
- me_270214
+DESCRIPTION:タミヤ公式の大会。前日2027-02-13に前日練習あり（同じ申込）。申込方法はタミヤのWebフォームでの事前申込。申込締切は
+ 2027-01-31到着分。申込開始は未確認。定員は未確認（申込多数の場合は抽選の場合あり、当落確認は2027-02-05夕刻予定）。参加費はトライア
+ ル・オープン・チャンピオンズ500円、ジュニア・ファミリー無料。コースはHeadlongNeedleCIRCUIT2027。出典：タミヤ公式の大会ペー
+ ジ https://www.tamiya.com/japan/event/m4gpny2027_ehime_270214
 LAST-MODIFIED:20270101T040936Z
 LOCATION:テクスポート今治（愛媛県今治市）
 SEQUENCE:0
@@ -47,43 +39,200 @@ SUMMARY:ミニ四駆グランプリ2027 ニューイヤー愛媛大会
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:81h65lbcohpe9v6bo7krq29g2g@google.com
-DTSTAMP:20270101T075621Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:ミニ四駆グランプリ2027 ニューイヤー仙台大会
-LOCATION:仙台サンフェスタ（仙台市若林区）
-DESCRIPTION:タミヤ公式大会。申込はタミヤのWebフォームで
- 事前申込、締切2027-01-05到着分。前日2027-01-16に前日練習
- あり（同じ申込）。参加費：トライアル・オープン・
- チャンピオンズ500円、ジュニア・ファミリー無料。出
- 典：https://www.tamiya.com/japan/event/m4gpny2027_sendai_270117
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+DTSTAMP:20270102T012135Z
+UID:jrqv7mfrc15pdvchmcinfhifp0@google.com
+CREATED:20270102T012121Z
+DESCRIPTION:タミヤ公式大会。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：https://www.tamiya.c
+ om/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012122Z
+LOCATION:品川シーサイドフォレスト（東京都品川区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング東京大会1D
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:o0tc1li3a3ucdpppr167sbm9p0@google.com
-DTSTAMP:20270101T075621Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:ミニ四駆グランプリ2027 ニューイヤー東京大会D
-LOCATION:品川シーサイドフォレスト 1階ジュネーブ広場（
- 東京都品川区）
-DESCRIPTION:タミヤ公式大会。開催クラスはオープンとチャ
- ンピオンズのみ。申込はタミヤのWebフォームで事前申
- 込、締切2027-01-11到着分。参加費500円。出典：https://www.t
- amiya.com/japan/event/m4gpny2027_tokyod_270123
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+DTSTAMP:20270102T012135Z
+UID:3lvm13qglg4tgmqu9no1p4ldjo@google.com
+CREATED:20261231T180441Z
+DESCRIPTION:13:00 から 16:00。対象は小学5年生から中学3年生。定員は先着50名。参加費は無料。デザイナーの根津孝太さんからデザ
+ インを学び、ライザンの製作を体験する行事。出典 https://www.teapaw.org/tamiyainc/media
+LAST-MODIFIED:20261231T180441Z
+LOCATION:静岡県庁別館8階 第一会議室
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:根津孝太さんに学ぶ「未来を創るデザイン」ミニ四駆「ライザン」製作体験
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:b7n412bpq6146mhqg92cu25bgg@google.com
-DTSTAMP:20270101T075621Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+DTSTAMP:20270102T012135Z
+UID:4k0fmbishrl5ppvj3jdkhieg70@google.com
+CREATED:20270102T012127Z
+DESCRIPTION:タミヤ公式大会。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：https://www.tamiya.c
+ om/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012127Z
+LOCATION:品川シーサイドフォレスト（東京都品川区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング東京大会2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
+DTSTAMP:20270102T012135Z
+UID:b7n412bpq6146mhqg92cu25bgg@google.com
+CREATED:20270101T075500Z
+DESCRIPTION:タミヤ公式大会。開催クラスはトライアル・オープン・ジュニア・ファミリー。申込はタミヤのWebフォームで事前申込、締切2027-
+ 01-11到着分。参加費：トライアル・オープン500円、ジュニア・ファミリー無料。出典：https://www.tamiya.com/japan/ev
+ ent/m4gpny2027_tokyo_270124
+LAST-MODIFIED:20270101T075501Z
+LOCATION:品川シーサイドフォレスト 1階ジュネーブ広場（東京都品川区）
+SEQUENCE:0
+STATUS:CONFIRMED
 SUMMARY:ミニ四駆グランプリ2027 ニューイヤー東京大会
-LOCATION:品川シーサイドフォレスト 1階ジュネーブ広場（
- 東京都品川区）
-DESCRIPTION:タミヤ公式大会。開催クラスはトライアル・オ
- ープン・ジュニア・ファミリー。申込はタミヤのWebフ
- ォームで事前申込、締切2027-01-11到着分。参加費：トラ
- イアル・オープン500円、ジュニア・ファミリー無料。
- 出典：https://www.tamiya.com/japan/event/m4gpny2027_tokyo_270124
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+DTSTAMP:20270102T012135Z
+UID:81h65lbcohpe9v6bo7krq29g2g@google.com
+CREATED:20270101T075459Z
+DESCRIPTION:タミヤ公式大会。申込はタミヤのWebフォームで事前申込、締切2027-01-05到着分。前日2027-01-16に前日練習あり
+ （同じ申込）。参加費：トライアル・オープン・チャンピオンズ500円、ジュニア・ファミリー無料。出典：https://www.tamiya.com/ja
+ pan/event/m4gpny2027_sendai_270117
+LAST-MODIFIED:20270101T075459Z
+LOCATION:仙台サンフェスタ（仙台市若林区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 ニューイヤー仙台大会
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+DTSTAMP:20270102T012135Z
+UID:o0tc1li3a3ucdpppr167sbm9p0@google.com
+CREATED:20270101T075500Z
+DESCRIPTION:タミヤ公式大会。開催クラスはオープンとチャンピオンズのみ。申込はタミヤのWebフォームで事前申込、締切2027-01-11到着
+ 分。参加費500円。出典：https://www.tamiya.com/japan/event/m4gpny2027_tokyod_270123
+LAST-MODIFIED:20270101T075500Z
+LOCATION:品川シーサイドフォレスト 1階ジュネーブ広場（東京都品川区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 ニューイヤー東京大会D
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+DTSTAMP:20270102T012135Z
+UID:b0fooc0t0t8i989d4fbqr5eoh0@google.com
+CREATED:20270102T012123Z
+DESCRIPTION:タミヤ公式大会。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：https://www.tamiya.c
+ om/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012123Z
+LOCATION:品川シーサイドフォレスト（東京都品川区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング東京大会1G
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+DTSTAMP:20270102T012135Z
+UID:oq7aifgk452mgdftnq3350qvro@google.com
+CREATED:20270102T012125Z
+DESCRIPTION:タミヤ公式大会。前日練習は2027-04-10。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：http
+ s://www.tamiya.com/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012125Z
+LOCATION:マイドームおおさか（大阪市中央区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング大阪大会
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+DTSTAMP:20270102T012135Z
+UID:orl2ojadcpne0ups2ssi8qo2ao@google.com
+CREATED:20270102T011525Z
+DESCRIPTION:タミヤ公式大会。前日練習は2027-02-20。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：http
+ s://www.tamiya.com/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T011525Z
+LOCATION:グリーンランド（熊本県荒尾市）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 ニューイヤー熊本大会
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+DTSTAMP:20270102T012135Z
+UID:j1j1m8qpaa60ip1uktsr82iv5k@google.com
+CREATED:20270102T012120Z
+DESCRIPTION:タミヤ公式大会。前日練習は2027-03-06。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：http
+ s://www.tamiya.com/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012120Z
+LOCATION:つま恋リゾート彩の郷（静岡県掛川市）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング掛川大会
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+DTSTAMP:20270102T012135Z
+UID:uiqu3err544l14pbj9ujo999po@google.com
+CREATED:20270102T012121Z
+DESCRIPTION:タミヤ公式大会。前日練習は2027-03-13。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：http
+ s://www.tamiya.com/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012121Z
+LOCATION:シャトレーゼガトーキングダムサッポロ（北海道札幌市）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング北海道大会
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+DTSTAMP:20270102T012135Z
+UID:8lkv0mbchli424mv1s2pc6t8ug@google.com
+CREATED:20270102T012122Z
+DESCRIPTION:タミヤ公式大会。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：https://www.tamiya.c
+ om/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012123Z
+LOCATION:品川シーサイドフォレスト（東京都品川区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング東京大会1
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+DTSTAMP:20270102T012135Z
+UID:7dg1aifvgjsqbegrjndtqcig9o@google.com
+CREATED:20270102T012125Z
+DESCRIPTION:タミヤ公式大会。申込締切は未発表（大会だけの案内ページはまだ公開されていない）。出典：https://www.tamiya.c
+ om/japan/mini4wd/eventinfomation
+LAST-MODIFIED:20270102T012126Z
+LOCATION:品川シーサイドフォレスト（東京都品川区）
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ミニ四駆グランプリ2027 スプリング東京大会2D
+TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR
